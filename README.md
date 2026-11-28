@@ -2,6 +2,8 @@
 
 Collection of useful services.
 
+- [Documentation](docs/_index.md)
+  
 - [create](apps/@baldeweg/create/README.md): A simple project generator with profile-based configuration for creating a monorepo.
 - [ui](packages/@baldeweg/ui/README.md): A collection of UI components and utilities for building user interfaces.
 - [http_api](packages/http_api/README.md): http_api offers a simple abstraction around existing tools to run an HTTP API server, with router and CORS.
