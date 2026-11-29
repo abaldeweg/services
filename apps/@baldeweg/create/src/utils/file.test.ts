@@ -6,14 +6,7 @@ import { copy, create, read } from "./file.js"
 
 const base = "__test_output__/utils_file"
 const templatesSubDir = "__test_utils_file__"
-const templatesDir = join(
-  __dirname,
-  "..",
-  "..",
-  "..",
-  "templates",
-  templatesSubDir,
-)
+const templatesDir = join(__dirname, "..", "..", "templates", templatesSubDir)
 const abs = (rel: string) => join(process.cwd(), base, rel)
 
 describe("file", () => {

@@ -4,7 +4,7 @@ import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getTargetPath } from "./paths.js"
 
-const TIMEOUT_MS = 120_000
+const TIMEOUT_MS = 600_000
 
 /**
  * Runs a command in the given working directory (default `.`).
@@ -43,7 +43,7 @@ export const run = async (
         reject(
           new UtilError(
             "COMMAND_TIMEOUT",
-            `Command "${command}" timed out after ${TIMEOUT_MS / 1000} seconds`,
+            `Command "${command}" timed out after ${TIMEOUT_MS / 60_000} minutes`,
           ),
         ),
       )

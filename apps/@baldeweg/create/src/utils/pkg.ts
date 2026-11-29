@@ -1,6 +1,6 @@
-import { readdir } from "node:fs/promises"
+import { readdir, stat } from "node:fs/promises"
 import type { Dirent } from "node:fs"
-import { join } from "path"
+import { isAbsolute, join } from "path"
 import { UtilError } from "./errors.js"
 import { getTargetPath } from "./paths.js"
 
@@ -42,28 +42,28 @@ export const exists = async (
   rootDir: string,
   packageName: string,
 ): Promise<boolean> => {
-  if (packageName.length === 0 || /[\\/]/.test(packageName)) {
+  if (packageName.length === 0) {
+    throw new UtilError("INVALID_INPUT", "Package name must not be empty")
+  }
+
+  if (isAbsolute(packageName) || packageName.split(/[\\/]/).includes("..")) {
     throw new UtilError(
-      "INVALID_INPUT",
-      `Invalid package name: "${packageName}"`,
+      "PATH_TRAVERSAL",
+      `Package name leaves the package directory: "${packageName}"`,
     )
   }
 
-  const base = getTargetPath(rootDir)
-
   for (const dir of await dirs(rootDir)) {
-    let entries: Dirent[]
+    const target = getTargetPath(join(rootDir, dir, packageName))
     try {
-      entries = await readdir(join(base, dir), { withFileTypes: true })
+      const stats = await stat(target)
+      if (stats.isDirectory()) return true
     } catch (err) {
-      if ((err as NodeJS.ErrnoException | null)?.code === "ENOENT") continue
-      throw new UtilError("IO_ERROR", `Failed to list ${join(base, dir)}`, {
+      const code = (err as NodeJS.ErrnoException | null)?.code
+      if (code === "ENOENT" || code === "ENOTDIR") continue
+      throw new UtilError("IO_ERROR", `Failed to inspect ${target}`, {
         cause: err,
       })
-    }
-
-    if (entries.some((e) => e.isDirectory() && e.name === packageName)) {
-      return true
     }
   }
 

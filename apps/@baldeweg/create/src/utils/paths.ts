@@ -32,7 +32,7 @@ const resolveWithin = (baseDir: string, path: string): string => {
  */
 export const getSourcePath = (path: string): string => {
   const currentDir = dirname(fileURLToPath(import.meta.url))
-  const templatesDir = join(currentDir, "..", "..", "..", "templates")
+  const templatesDir = join(currentDir, "..", "..", "templates")
   return resolveWithin(templatesDir, path)
 }
 

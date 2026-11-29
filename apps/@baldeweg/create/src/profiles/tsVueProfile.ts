@@ -1,16 +1,14 @@
 import { text } from "@clack/prompts"
-import {
-  copyFile,
-  copyTemplate,
-  createDirs,
-  createFiles,
-  mergeYaml,
-  runCommand,
-  writeJson,
-  makeSlug,
-  writeYaml,
-  canCreatePackage,
-} from "../helpers/index.js"
+import { mergeYaml } from "../helpers/mergeYaml.js"
+import { writeJson } from "../helpers/writeJson.js"
+import { writeYaml } from "../helpers/writeYaml.js"
+import { run as runCommand } from "../utils/command.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile } from "../utils/file.js"
+import { exists as existsPkg } from "../utils/pkg.js"
+import { slug } from "../utils/string.js"
+import { render as renderTemplate } from "../utils/template.js"
+import { copyFile } from "../helpers/index.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -82,47 +80,54 @@ export const tsVueProfile: Profile = {
     return { name, shortName, license, repo, color, description }
   },
   run: async (options) => {
-    if ((await canCreatePackage(".", String(options.name))) === false) {
+    const name = String(options.name)
+    const shortName = String(options.shortName)
+    const description = String(options.description)
+    const color = String(options.color)
+
+    if (await existsPkg(".", name)) {
       throw new Error(
-        `A package with the name ${String(options.name)} already exists! Can't have have a package with same name in any of the packages dirs.`,
+        `A package with the name ${name} already exists! Can't have have a package with same name in any of the packages dirs.`,
       )
     }
 
-    await createDirs([
+    const dirs = [
       ".github",
-      `apps/${options.name}`,
-      `apps/${options.name}/src`,
-      `apps/${options.name}/src/i18n/locales`,
-      `apps/${options.name}/public`,
-      `apps/${options.name}/docker`,
-      `apps/${options.name}/src/composables/`,
-    ])
+      ".github/workflows",
+      `apps/${name}`,
+      `apps/${name}/src`,
+      `apps/${name}/src/components`,
+      `apps/${name}/src/composables`,
+      `apps/${name}/src/i18n`,
+      `apps/${name}/src/i18n/locales`,
+      `apps/${name}/src/layouts`,
+      `apps/${name}/src/router`,
+      `apps/${name}/src/types`,
+      `apps/${name}/src/views`,
+      `apps/${name}/public`,
+      `apps/${name}/docker`,
+    ]
+    for (const path of dirs) {
+      await createDir(path, { recursive: true })
+    }
 
     // root
-    await createFiles([
-      { path: `apps/${options.name}/.env`, content: "VITE_BASE_URL=/\n" },
-    ])
+    await createFile(`apps/${name}`, ".env", "VITE_BASE_URL=/\n")
 
-    await copyTemplate(
-      "ts_vue/Dockerfile.ejs",
-      `apps/${options.name}/Dockerfile`,
-      { name: options.name },
-    )
+    await renderTemplate("ts_vue/Dockerfile.ejs", `apps/${name}/Dockerfile`, {
+      name,
+    })
 
-    await copyTemplate("ts_vue/env.d.ts.ejs", `apps/${options.name}/env.d.ts`)
+    await renderTemplate("ts_vue/env.d.ts.ejs", `apps/${name}/env.d.ts`)
 
-    await copyTemplate(
-      "ts_vue/index.html.ejs",
-      `apps/${options.name}/index.html`,
-      {
-        name: options.name,
-        color: options.color,
-        description: options.description,
-      },
-    )
+    await renderTemplate("ts_vue/index.html.ejs", `apps/${name}/index.html`, {
+      name,
+      color,
+      description,
+    })
 
-    await writeJson(`apps/${options.name}/package.json`, {
-      name: options.name,
+    await writeJson(`apps/${name}/package.json`, {
+      name,
       version: "0.0.0",
       type: "module",
       scripts: {
@@ -172,9 +177,9 @@ export const tsVueProfile: Profile = {
       },
     })
 
-    await copyTemplate("ts_vue/npmrc.ejs", `apps/${options.name}/.npmrc`)
+    await renderTemplate("ts_vue/npmrc.ejs", `apps/${name}/.npmrc`)
 
-    await writeJson(`apps/${options.name}/tsconfig.app.json`, {
+    await writeJson(`apps/${name}/tsconfig.app.json`, {
       extends: "@vue/tsconfig/tsconfig.dom.json",
       include: ["env.d.ts", "src/**/*", "src/**/*.vue"],
       exclude: ["src/**/*.test.ts"],
@@ -186,7 +191,7 @@ export const tsVueProfile: Profile = {
       },
     })
 
-    await writeJson(`apps/${options.name}/tsconfig.json`, {
+    await writeJson(`apps/${name}/tsconfig.json`, {
       files: [],
       references: [
         {
@@ -201,7 +206,7 @@ export const tsVueProfile: Profile = {
       ],
     })
 
-    await writeJson(`apps/${options.name}/tsconfig.node.json`, {
+    await writeJson(`apps/${name}/tsconfig.node.json`, {
       extends: "@tsconfig/node24/tsconfig.json",
       include: ["vite.config.*", "vitest.config.*", "eslint.config.*"],
       compilerOptions: {
@@ -213,7 +218,7 @@ export const tsVueProfile: Profile = {
       },
     })
 
-    await writeJson(`apps/${options.name}/tsconfig.vitest.json`, {
+    await writeJson(`apps/${name}/tsconfig.vitest.json`, {
       extends: "./tsconfig.app.json",
       include: ["src/**/*.test.ts", "env.d.ts"],
       exclude: [],
@@ -224,144 +229,131 @@ export const tsVueProfile: Profile = {
       },
     })
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/vite.config.ts.ejs",
-      `apps/${options.name}/vite.config.ts`,
+      `apps/${name}/vite.config.ts`,
       {
-        name: options.name,
-        color: options.color,
-        description: options.description,
-        short_name: options.shortName,
+        name,
+        color,
+        description,
+        short_name: shortName,
       },
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/cloudbuild.yaml.ejs",
-      `apps/${options.name}/cloudbuild.yaml`,
-      { name: options.name },
+      `apps/${name}/cloudbuild.yaml`,
+      {
+        name,
+      },
     )
 
-    await createFiles([
-      {
-        path: `apps/${options.name}/README.md`,
-        content: `# ${options.name}\n\n`,
-      },
-    ])
+    await createFile(`apps/${name}`, "README.md", `# ${name}\n\n`)
 
-    await createFiles([
-      { path: `apps/${options.name}/CHANGELOG.md`, content: `# Changelog\n\n` },
-    ])
+    await createFile(`apps/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
     // src
-    await copyTemplate("ts_vue/App.vue.ejs", `apps/${options.name}/src/App.vue`)
+    await renderTemplate("ts_vue/App.vue.ejs", `apps/${name}/src/App.vue`)
 
-    await copyTemplate(
-      "ts_vue/main.ts.ejs",
-      `apps/${options.name}/src/main.ts`,
-      { name: options.name },
-    )
+    await renderTemplate("ts_vue/main.ts.ejs", `apps/${name}/src/main.ts`, {
+      name,
+    })
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/unit.setup.ts.ejs",
-      `apps/${options.name}/src/unit.setup.ts`,
+      `apps/${name}/src/unit.setup.ts`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/HomeWelcome.test.ts.ejs",
-      `apps/${options.name}/src/components/HomeWelcome.test.ts`,
+      `apps/${name}/src/components/HomeWelcome.test.ts`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/HomeWelcome.vue.ejs",
-      `apps/${options.name}/src/components/HomeWelcome.vue`,
+      `apps/${name}/src/components/HomeWelcome.vue`,
     )
 
-    await writeJson(`apps/${options.name}/src/i18n/locales/de.json`, {
+    await writeJson(`apps/${name}/src/i18n/locales/de.json`, {
       welcome: "Willkommen",
     })
 
-    await writeJson(`apps/${options.name}/src/i18n/locales/en.json`, {
+    await writeJson(`apps/${name}/src/i18n/locales/en.json`, {
       welcome: "Welcome",
     })
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/i18n_index.ts.ejs",
-      `apps/${options.name}/src/i18n/index.ts`,
+      `apps/${name}/src/i18n/index.ts`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/DefaultLayout.vue",
-      `apps/${options.name}/src/layouts/DefaultLayout.vue`,
+      `apps/${name}/src/layouts/DefaultLayout.vue`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/router_index.ts.ejs",
-      `apps/${options.name}/src/router/index.ts`,
+      `apps/${name}/src/router/index.ts`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/baldeweg-ui.d.ts.ejs",
-      `apps/${options.name}/src/types/baldeweg-ui.d.ts`,
+      `apps/${name}/src/types/baldeweg-ui.d.ts`,
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/HomeView.vue.ejs",
-      `apps/${options.name}/src/views/HomeView.vue`,
+      `apps/${name}/src/views/HomeView.vue`,
     )
 
     // public
     await copyFile(
       "ts_vue/android-chrome-192x192.png",
-      `apps/${options.name}/public/android-chrome-192x192.png`,
+      `apps/${name}/public/android-chrome-192x192.png`,
     )
 
     await copyFile(
       "ts_vue/android-chrome-512x512.png",
-      `apps/${options.name}/public/android-chrome-512x512.png`,
+      `apps/${name}/public/android-chrome-512x512.png`,
     )
 
     await copyFile(
       "ts_vue/apple-touch-icon.png",
-      `apps/${options.name}/public/apple-touch-icon.png`,
+      `apps/${name}/public/apple-touch-icon.png`,
     )
 
-    await copyFile(
-      "ts_vue/favicon.ico",
-      `apps/${options.name}/public/favicon.ico`,
-    )
+    await copyFile("ts_vue/favicon.ico", `apps/${name}/public/favicon.ico`)
 
-    await copyFile(
-      "ts_vue/favicon.svg",
-      `apps/${options.name}/public/favicon.svg`,
-    )
+    await copyFile("ts_vue/favicon.svg", `apps/${name}/public/favicon.svg`)
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/robots.txt.ejs",
-      `apps/${options.name}/public/robots.txt`,
+      `apps/${name}/public/robots.txt`,
     )
 
     // docker
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/httpd.conf.ejs",
-      `apps/${options.name}/docker/httpd.conf`,
+      `apps/${name}/docker/httpd.conf`,
     )
 
     // ci
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/release.yaml.ejs",
-      `.github/workflows/release_${makeSlug(String(options.name))}.yaml`,
-      { name: options.name },
+      `.github/workflows/release_${slug(name)}.yaml`,
+      { name },
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_vue/ci.yaml.ejs",
-      `.github/workflows/ci_${makeSlug(String(options.name))}.yaml`,
-      { name: options.name },
+      `.github/workflows/ci_${slug(name)}.yaml`,
+      { name },
     )
 
     await writeYaml("pnpm-workspace.yaml", { packages: [] })
     await mergeYaml(`pnpm-workspace.yaml`, {
-      packages: [`apps/${options.name}/`],
+      packages: [`apps/${name}/`],
     })
 
     await runCommand("pnpm", ["install"])
