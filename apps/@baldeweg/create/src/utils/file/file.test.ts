@@ -79,7 +79,9 @@ describe("file", () => {
     })
 
     it("throws INVALID_INPUT for a name with a path separator", async () => {
-      await expect(create(base, "sub/file.txt", "content")).rejects.toMatchObject({
+      await expect(
+        create(base, "sub/file.txt", "content"),
+      ).rejects.toMatchObject({
         code: "INVALID_INPUT",
       })
     })
