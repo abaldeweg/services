@@ -1,8 +1,8 @@
 import { readdir } from "node:fs/promises"
 import type { Dirent } from "node:fs"
 import { join } from "path"
-import { UtilError } from "../shared/errors.js"
-import { getTargetPath } from "../shared/paths.js"
+import { UtilError } from "./errors.js"
+import { getTargetPath } from "./paths.js"
 
 const PRIMARY_DIRS = ["apps", "packages"] as const
 const PACKAGE_DIR_PATTERN = /^packages-.+$/

@@ -1,4 +1,4 @@
-import { UtilError } from "../shared/errors.js"
+import { UtilError } from "./errors.js"
 
 const UMLAUTS: Record<string, string> = {
   Ä: "ae",

@@ -1,6 +1,6 @@
 import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
-import { run } from "./index.js"
+import { run } from "./command.js"
 
 describe("command.run", () => {
   afterEach(() => {

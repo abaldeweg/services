@@ -6,8 +6,8 @@ import {
 } from "node:fs/promises"
 import { join } from "path"
 import { log } from "@clack/prompts"
-import { UtilError } from "../shared/errors.js"
-import { getSourcePath, getTargetPath } from "../shared/paths.js"
+import { UtilError } from "./errors.js"
+import { getSourcePath, getTargetPath } from "./paths.js"
 
 /**
  * Reads the content of a file.

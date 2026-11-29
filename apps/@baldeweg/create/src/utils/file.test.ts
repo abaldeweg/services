@@ -2,7 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { join } from "path"
 import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
-import { copy, create, read } from "./index.js"
+import { copy, create, read } from "./file.js"
 
 const base = "__test_output__/utils_file"
 const templatesSubDir = "__test_utils_file__"

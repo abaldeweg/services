@@ -1,8 +1,8 @@
 import { mkdir, stat } from "node:fs/promises"
 import type { Stats } from "node:fs"
 import { log } from "@clack/prompts"
-import { UtilError } from "../shared/errors.js"
-import { getTargetPath } from "../shared/paths.js"
+import { UtilError } from "./errors.js"
+import { getTargetPath } from "./paths.js"
 
 /**
  * Creates a directory at the given path.

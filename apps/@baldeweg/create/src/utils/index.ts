@@ -1,6 +1,0 @@
-export * as pkg from "./pkg/index.js"
-export * as dir from "./dir/index.js"
-export * as file from "./file/index.js"
-export * as template from "./template/index.js"
-export * as string from "./string/index.js"
-export * as command from "./command/index.js"

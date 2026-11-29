@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises"
 import { join } from "path"
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
-import { dirs, exists } from "./index.js"
+import { dirs, exists } from "./pkg.js"
 
 const base = "__test_output__/utils_pkg"
 const abs = (rel: string) => join(process.cwd(), base, rel)
