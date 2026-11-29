@@ -1,0 +1,90 @@
+import { constants } from "node:fs"
+import {
+  copyFile as copyFileAsync,
+  readFile,
+  writeFile,
+} from "node:fs/promises"
+import { join } from "path"
+import { log } from "@clack/prompts"
+import { UtilError } from "../shared/errors.js"
+import { getSourcePath, getTargetPath } from "../shared/paths.js"
+
+/**
+ * Reads the content of a file.
+ */
+export const read = async (dir: string, name: string): Promise<string> => {
+  const target = getTargetPath(join(dir, name))
+  try {
+    return await readFile(target, "utf8")
+  } catch (err) {
+    const code =
+      (err as NodeJS.ErrnoException | null)?.code === "ENOENT"
+        ? "ENOENT"
+        : "IO_ERROR"
+    throw new UtilError(code, `Failed to read file ${target}`, {
+      cause: err,
+    })
+  }
+}
+
+/**
+ * Creates a file in `dir` with the given name and content.
+ */
+export const create = async (
+  dir: string,
+  name: string,
+  content: string,
+  opts: { overwrite?: boolean } = {},
+): Promise<void> => {
+  if (
+    name.length === 0 ||
+    name === "." ||
+    name === ".." ||
+    /[\\/]/.test(name)
+  ) {
+    throw new UtilError("INVALID_INPUT", `Invalid file name: "${name}"`)
+  }
+
+  const target = getTargetPath(join(dir, name))
+  const flag = opts.overwrite === true ? "w" : "wx"
+
+  try {
+    await writeFile(target, content, { encoding: "utf8", flag })
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
+      log.info(`File ${target} already exists. Skipping creation.`)
+      return
+    }
+    const code =
+      (err as NodeJS.ErrnoException | null)?.code === "ENOENT"
+        ? "ENOENT"
+        : "IO_ERROR"
+    throw new UtilError(code, `Failed to create file ${target}`, {
+      cause: err,
+    })
+  }
+}
+
+/**
+ * Copies a file from `templates/` to the target path. Useful for binaries and images.
+ */
+export const copy = async (source: string, target: string): Promise<void> => {
+  const absSource = getSourcePath(source)
+  const absTarget = getTargetPath(target)
+
+  try {
+    await copyFileAsync(absSource, absTarget, constants.COPYFILE_EXCL)
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
+      log.info(`File ${absTarget} already exists. Skipping copy.`)
+      return
+    }
+    const code =
+      (err as NodeJS.ErrnoException | null)?.code === "ENOENT"
+        ? "ENOENT"
+        : "IO_ERROR"
+    throw new UtilError(code, `Failed to copy ${absSource} to ${absTarget}`, {
+      cause: err,
+    })
+  }
+}
