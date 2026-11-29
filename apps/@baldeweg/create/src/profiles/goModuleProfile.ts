@@ -1,14 +1,11 @@
 import { existsSync } from "fs"
 import { text, select } from "@clack/prompts"
-import {
-  canCreatePackage,
-  copyTemplate,
-  createDirs,
-  createFiles,
-  listPackageDirs,
-  runCommand,
-  writeYaml,
-} from "../helpers/index.js"
+import { writeYaml } from "../helpers/writeYaml.js"
+import { run as runCommand } from "../utils/command.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile } from "../utils/file.js"
+import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
+import { render as renderTemplate } from "../utils/template.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -31,7 +28,7 @@ export const goModuleProfile: Profile = {
       },
     })
 
-    const packageDirs = await listPackageDirs(".")
+    const packageDirs = await listPkgDirs(".")
     const pkgDir = await select({
       message: "Which package directory should the module be created in?",
       options: packageDirs.map((d) => ({ value: d, label: d })),
@@ -49,44 +46,39 @@ export const goModuleProfile: Profile = {
     return { name, importPath, pkgDir }
   },
   run: async (options) => {
-    const outputDir = options.pkgDir
+    const name = String(options.name)
+    const outputDir = String(options.pkgDir)
 
-    if ((await canCreatePackage(".", String(options.name))) === false) {
+    if (await existsPkg(".", name)) {
       throw new Error(
-        `A package with the name ${String(options.name)} already exists! Can't have have a package with same name in any of the packages dirs.`,
+        `A package with the name ${name} already exists! Can't have have a package with same name in any of the packages dirs.`,
       )
     }
 
-    await createDirs([
+    const dirs = [
       ".github",
-      `${outputDir}/${options.name}`,
-      `${outputDir}/${options.name}/cmd`,
-      `${outputDir}/${options.name}/internal`,
-    ])
+      ".github/workflows",
+      `${outputDir}/${name}`,
+      `${outputDir}/${name}/cmd`,
+      `${outputDir}/${name}/internal`,
+    ]
+    for (const path of dirs) {
+      await createDir(path, { recursive: true })
+    }
 
-    await copyTemplate("go/main.go.ejs", `${outputDir}/${options.name}/main.go`)
+    await renderTemplate("go/main.go.ejs", `${outputDir}/${name}/main.go`)
 
-    await createFiles([
-      {
-        path: `${outputDir}/${options.name}/README.md`,
-        content: `# ${options.name}\n\n`,
-      },
-    ])
+    await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
 
-    await createFiles([
-      {
-        path: `${outputDir}/${options.name}/CHANGELOG.md`,
-        content: `# Changelog\n\n`,
-      },
-    ])
+    await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
-    if (options.pkgDir === "apps") {
-      await writeYaml(`${outputDir}/${options.name}/openapi.yaml`, {
+    if (outputDir === "apps") {
+      await writeYaml(`${outputDir}/${name}/openapi.yaml`, {
         openapi: "3.0.0",
         info: {
-          title: options.name,
+          title: name,
           version: "v1",
-          description: `OpenAPI specification for ${options.name}.`,
+          description: `OpenAPI specification for ${name}.`,
         },
         servers: [
           {
@@ -121,45 +113,43 @@ export const goModuleProfile: Profile = {
     await runCommand(
       "go",
       ["mod", "init", String(options.importPath)],
-      `${outputDir}/${options.name}`,
+      `${outputDir}/${name}`,
     )
 
-    await createFiles([
-      { path: `${outputDir}/${options.name}/go.sum`, content: null },
-    ])
+    await createFile(`${outputDir}/${name}`, "go.sum", "")
 
-    if (options.pkgDir === "apps") {
-      await copyTemplate(
+    if (outputDir === "apps") {
+      await renderTemplate(
         "go/Dockerfile.ejs",
-        `${outputDir}/${options.name}/Dockerfile`,
-        { name: options.name },
+        `${outputDir}/${name}/Dockerfile`,
+        { name },
       )
     }
 
-    await copyTemplate(
+    await renderTemplate(
       "go/release.yaml.ejs",
-      `.github/workflows/release_${options.name}.yaml`,
-      { outputDir: outputDir, name: options.name },
+      `.github/workflows/release_${name}.yaml`,
+      { outputDir, name },
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "go/ci.yaml.ejs",
-      `.github/workflows/ci_${options.name}.yaml`,
-      { outputDir: outputDir, name: options.name },
+      `.github/workflows/ci_${name}.yaml`,
+      { outputDir, name },
     )
 
-    if (options.pkgDir === "apps") {
-      await copyTemplate(
+    if (outputDir === "apps") {
+      await renderTemplate(
         "go/cloudbuild.yaml.ejs",
-        `${outputDir}/${options.name}/cloudbuild.yaml`,
-        { name: options.name },
+        `${outputDir}/${name}/cloudbuild.yaml`,
+        { name },
       )
     }
 
     if (!existsSync("go.work")) {
-      await runCommand("go", ["work", "init", `${outputDir}/${options.name}`])
+      await runCommand("go", ["work", "init", `${outputDir}/${name}`])
     }
 
-    await runCommand("go", ["work", "use", `${outputDir}/${options.name}`])
+    await runCommand("go", ["work", "use", `${outputDir}/${name}`])
   },
 }

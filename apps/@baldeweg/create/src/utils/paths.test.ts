@@ -5,7 +5,7 @@ import { getSourcePath, getTargetPath } from "./paths.js"
 describe("shared/paths", () => {
   it("getSourcePath resolves inside templates", () => {
     const rel = "base/file.txt"
-    const expected = join(__dirname, "..", "..", "..", "templates", rel)
+    const expected = join(process.cwd(), "templates", rel)
     expect(getSourcePath(rel)).toBe(expected)
   })
 

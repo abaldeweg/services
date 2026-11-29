@@ -1,11 +1,9 @@
 import { log, text } from "@clack/prompts"
-import {
-  copyTemplate,
-  createDirs,
-  createFiles,
-  writeJson,
-  writeYaml,
-} from "../helpers/index.js"
+import { writeJson } from "../helpers/writeJson.js"
+import { writeYaml } from "../helpers/writeYaml.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile } from "../utils/file.js"
+import { render as renderTemplate } from "../utils/template.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -40,9 +38,12 @@ export const baseProfile: Profile = {
     return { name, description, license }
   },
   run: async (options) => {
-    await createDirs(["apps", "packages", "notebooks", "scripts"])
+    const dirs = ["apps", "packages", "notebooks", "scripts"]
+    for (const path of dirs) {
+      await createDir(path, { recursive: true })
+    }
 
-    await createFiles([{ path: "README.md", content: `# ${options.name}` }])
+    await createFile(".", "README.md", `# ${options.name}`)
 
     await writeJson("renovate.json", {
       extends: ["config:base", ":disableDependencyDashboard"],
@@ -67,7 +68,7 @@ export const baseProfile: Profile = {
       ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
     })
 
-    await createFiles([{ path: "LICENSE", content: null }])
+    await createFile(".", "LICENSE", "")
     log.info(
       "Created LICENSE file, please update it with the correct license text. https://opensource.org/licenses",
     )
@@ -92,17 +93,17 @@ export const baseProfile: Profile = {
       },
     })
 
-    await copyTemplate("base/eslint.config.ts.ejs", `eslint.config.ts`)
-    await copyTemplate("base/.prettierignore.ejs", `.prettierignore`)
+    await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
+    await renderTemplate("base/.prettierignore.ejs", ".prettierignore")
 
     await writeJson(`.prettierrc.json`, {
       $schema: "https://json.schemastore.org/prettierrc",
       semi: false,
     })
 
-    await copyTemplate("base/.gitignore.ejs", ".gitignore")
+    await renderTemplate("base/.gitignore.ejs", ".gitignore")
 
-    await copyTemplate("base/.editorconfig.ejs", ".editorconfig")
+    await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
 
     await writeYaml("pnpm-workspace.yaml", {
       packages: [],

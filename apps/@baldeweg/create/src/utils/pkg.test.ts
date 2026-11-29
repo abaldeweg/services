@@ -84,9 +84,22 @@ describe("pkg", () => {
       })
     })
 
-    it("throws INVALID_INPUT for a name with a path separator", async () => {
-      await expect(exists(base, "a/b")).rejects.toMatchObject({
-        code: "INVALID_INPUT",
+    it("returns true for a scoped package", async () => {
+      await mkdir(abs("packages/@scope/pkg-scoped"), { recursive: true })
+      expect(await exists(base, "@scope/pkg-scoped")).toBe(true)
+    })
+
+    it("returns false for a scoped package that does not exist", async () => {
+      await mkdir(abs("packages/@scope"), { recursive: true })
+      expect(await exists(base, "@scope/pkg-missing")).toBe(false)
+    })
+
+    it("throws PATH_TRAVERSAL for names that leave the package directory", async () => {
+      await expect(exists(base, "../outside")).rejects.toMatchObject({
+        code: "PATH_TRAVERSAL",
+      })
+      await expect(exists(base, "/etc")).rejects.toMatchObject({
+        code: "PATH_TRAVERSAL",
       })
     })
   })

@@ -40,7 +40,7 @@ describe("command.run", () => {
     })
   })
 
-  it("throws COMMAND_TIMEOUT after 120 seconds", async () => {
+  it("throws COMMAND_TIMEOUT after 10 minutes", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
 
     let done = false
@@ -53,7 +53,7 @@ describe("command.run", () => {
     })
 
     for (let i = 0; i < 300 && !done; i++) {
-      await vi.advanceTimersByTimeAsync(1_000)
+      await vi.advanceTimersByTimeAsync(10_000)
       await new Promise<void>((resolve) => setImmediate(resolve))
     }
 
