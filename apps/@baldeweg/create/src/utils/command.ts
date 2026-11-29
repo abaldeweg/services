@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process"
 import { stat } from "node:fs/promises"
 import { log } from "@clack/prompts"
-import { UtilError } from "../shared/errors.js"
-import { getTargetPath } from "../shared/paths.js"
+import { UtilError } from "./errors.js"
+import { getTargetPath } from "./paths.js"
 
 const TIMEOUT_MS = 120_000
 

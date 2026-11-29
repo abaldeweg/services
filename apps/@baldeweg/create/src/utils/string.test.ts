@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { slug } from "./index.js"
+import { slug } from "./string.js"
 
 describe("string.slug", () => {
   it.each([

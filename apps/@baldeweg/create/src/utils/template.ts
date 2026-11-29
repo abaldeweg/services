@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises"
 import { log } from "@clack/prompts"
 import ejs from "ejs"
-import { UtilError } from "../shared/errors.js"
-import { getSourcePath, getTargetPath } from "../shared/paths.js"
+import { UtilError } from "./errors.js"
+import { getSourcePath, getTargetPath } from "./paths.js"
 
 /**
  * Renders an EJS template from `templates/` into the target path and substitutes variables.

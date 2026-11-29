@@ -2,7 +2,7 @@ import { mkdir, rm, stat, writeFile } from "node:fs/promises"
 import { join } from "path"
 import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
-import { create } from "./index.js"
+import { create } from "./dir.js"
 
 const base = "__test_output__/utils_dir"
 const abs = (rel: string) => join(process.cwd(), base, rel)
