@@ -1,6 +1,6 @@
 import { existsSync } from "fs"
 import { text, select } from "@clack/prompts"
-import { writeYaml } from "../helpers/writeYaml.js"
+import { stringify } from "yaml"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
 import { create as createFile } from "../utils/file.js"
@@ -73,41 +73,45 @@ export const goModuleProfile: Profile = {
     await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
     if (outputDir === "apps") {
-      await writeYaml(`${outputDir}/${name}/openapi.yaml`, {
-        openapi: "3.0.0",
-        info: {
-          title: name,
-          version: "v1",
-          description: `OpenAPI specification for ${name}.`,
-        },
-        servers: [
-          {
-            url: "http://localhost:8080",
+      await createFile(
+        `${outputDir}/${name}`,
+        "openapi.yaml",
+        stringify({
+          openapi: "3.0.0",
+          info: {
+            title: name,
+            version: "v1",
+            description: `OpenAPI specification for ${name}.`,
           },
-        ],
-        tags: [
-          {
-            name: "example",
-            description: `Example`,
-          },
-        ],
-        paths: {},
-        components: {
-          securitySchemes: {
-            bearerAuth: {
-              type: "http",
-              scheme: "bearer",
-              bearerFormat: "JWT",
+          servers: [
+            {
+              url: "http://localhost:8080",
             },
+          ],
+          tags: [
+            {
+              name: "example",
+              description: `Example`,
+            },
+          ],
+          paths: {},
+          components: {
+            securitySchemes: {
+              bearerAuth: {
+                type: "http",
+                scheme: "bearer",
+                bearerFormat: "JWT",
+              },
+            },
+            schemas: {},
           },
-          schemas: {},
-        },
-        security: [
-          {
-            bearerAuth: [],
-          },
-        ],
-      })
+          security: [
+            {
+              bearerAuth: [],
+            },
+          ],
+        }) + "\n",
+      )
     }
 
     await runCommand(

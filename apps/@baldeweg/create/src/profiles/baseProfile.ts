@@ -1,6 +1,5 @@
 import { log, text } from "@clack/prompts"
-import { writeJson } from "../helpers/writeJson.js"
-import { writeYaml } from "../helpers/writeYaml.js"
+import { stringify } from "yaml"
 import { create as createDir } from "../utils/dir.js"
 import { create as createFile } from "../utils/file.js"
 import { render as renderTemplate } from "../utils/template.js"
@@ -45,68 +44,104 @@ export const baseProfile: Profile = {
 
     await createFile(".", "README.md", `# ${options.name}`)
 
-    await writeJson("renovate.json", {
-      extends: ["config:base", ":disableDependencyDashboard"],
-      minimumReleaseAge: "1 day",
-      minimumReleaseAgeBehaviour: "timestamp-optional",
-      packageRules: [
+    await createFile(
+      ".",
+      "renovate.json",
+      JSON.stringify(
         {
-          updateTypes: ["patch"],
-          automerge: true,
-          requiredStatusChecks: ["ci/tests"],
+          extends: ["config:base", ":disableDependencyDashboard"],
+          minimumReleaseAge: "1 day",
+          minimumReleaseAgeBehaviour: "timestamp-optional",
+          packageRules: [
+            {
+              updateTypes: ["patch"],
+              automerge: true,
+              requiredStatusChecks: ["ci/tests"],
+            },
+          ],
         },
-      ],
-    })
+        null,
+        2,
+      ) + "\n",
+    )
 
-    await writeJson("knip.json", {
-      $schema: "https://unpkg.com/knip@5/schema.json",
-      workspaces: {
-        "apps/**": {},
-        "packages/**": {},
-      },
-      ignoreDependencies: ["vue-tsc"],
-      ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
-    })
+    await createFile(
+      ".",
+      "knip.json",
+      JSON.stringify(
+        {
+          $schema: "https://unpkg.com/knip@5/schema.json",
+          workspaces: {
+            "apps/**": {},
+            "packages/**": {},
+          },
+          ignoreDependencies: ["vue-tsc"],
+          ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await createFile(".", "LICENSE", "")
     log.info(
       "Created LICENSE file, please update it with the correct license text. https://opensource.org/licenses",
     )
 
-    await writeJson("package.json", {
-      name: "root",
-      version: "0.0.0",
-      description: options.description,
-      type: "module",
-      license: options.license,
-      devDependencies: {
-        "@baldeweg/create": "0.3.0",
-        "@eslint/js": "9.39.2",
-        "@vitest/eslint-plugin": "1.6.6",
-        "@vue/eslint-config-typescript": "14.6.0",
-        eslint: "9.39.2",
-        "eslint-config-prettier": "10.1.8",
-        "eslint-plugin-import": "2.32.0",
-        "eslint-plugin-vue": "10.7.0",
-        globals: "17.0.0",
-        "typescript-eslint": "8.53.0",
-      },
-    })
+    await createFile(
+      ".",
+      "package.json",
+      JSON.stringify(
+        {
+          name: "root",
+          version: "0.0.0",
+          description: options.description,
+          type: "module",
+          license: options.license,
+          devDependencies: {
+            "@baldeweg/create": "0.3.0",
+            "@eslint/js": "9.39.2",
+            "@vitest/eslint-plugin": "1.6.6",
+            "@vue/eslint-config-typescript": "14.6.0",
+            eslint: "9.39.2",
+            "eslint-config-prettier": "10.1.8",
+            "eslint-plugin-import": "2.32.0",
+            "eslint-plugin-vue": "10.7.0",
+            globals: "17.0.0",
+            "typescript-eslint": "8.53.0",
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
     await renderTemplate("base/.prettierignore.ejs", ".prettierignore")
 
-    await writeJson(`.prettierrc.json`, {
-      $schema: "https://json.schemastore.org/prettierrc",
-      semi: false,
-    })
+    await createFile(
+      ".",
+      ".prettierrc.json",
+      JSON.stringify(
+        {
+          $schema: "https://json.schemastore.org/prettierrc",
+          semi: false,
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate("base/.gitignore.ejs", ".gitignore")
 
     await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
 
-    await writeYaml("pnpm-workspace.yaml", {
-      packages: [],
-    })
+    await createFile(
+      ".",
+      "pnpm-workspace.yaml",
+      stringify({
+        packages: [],
+      }) + "\n",
+    )
   },
 }

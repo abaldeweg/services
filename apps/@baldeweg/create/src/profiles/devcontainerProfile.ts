@@ -1,5 +1,6 @@
 import { multiselect } from "@clack/prompts"
-import { writeJson } from "../helpers/writeJson.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile } from "../utils/file.js"
 import type { Devcontainer, Profile } from "../types/types.js"
 
 /**
@@ -93,6 +94,11 @@ export const devcontainerProfile: Profile = {
       ...new Set(devcontainer.customizations.vscode.extensions),
     ]
 
-    await writeJson(".devcontainer/devcontainer.json", devcontainer)
+    await createDir(".devcontainer", { recursive: true })
+    await createFile(
+      ".devcontainer",
+      "devcontainer.json",
+      JSON.stringify(devcontainer, null, 2) + "\n",
+    )
   },
 }

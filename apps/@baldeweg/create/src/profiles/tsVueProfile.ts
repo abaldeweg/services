@@ -1,14 +1,16 @@
 import { text } from "@clack/prompts"
 import { parse, stringify } from "yaml"
-import { writeJson } from "../helpers/writeJson.js"
-import { writeYaml } from "../helpers/writeYaml.js"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
-import { create as createFile, read as readFile } from "../utils/file.js"
+import {
+  copy as copyFile,
+  create as createFile,
+  read as readFile,
+} from "../utils/file.js"
+import { UtilError } from "../utils/errors.js"
 import { exists as existsPkg } from "../utils/pkg.js"
 import { slug } from "../utils/string.js"
 import { render as renderTemplate } from "../utils/template.js"
-import { copyFile } from "../helpers/index.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -126,108 +128,148 @@ export const tsVueProfile: Profile = {
       description,
     })
 
-    await writeJson(`apps/${name}/package.json`, {
-      name,
-      version: "0.0.0",
-      type: "module",
-      scripts: {
-        dev: "vite",
-        build: "vite build",
-        preview: "vite preview",
-        test: "vitest",
-        knip: "knip",
-        lint: "eslint",
-        "lint-fix": "eslint --fix",
-        prettier: "prettier --check .",
-        "prettier-fix": "prettier --write .",
-      },
-      dependencies: {
-        vue: "3.5.24",
-        "vue-router": "4.6.3",
-      },
-      devDependencies: {
-        "@baldeweg/ui": "0.18.1",
-        "@tsconfig/node24": "24.0.1",
-        "@types/ejs": "3.1.5",
-        "@types/jsdom": "27.0.0",
-        "@types/js-yaml": "4.0.9",
-        "@types/node": "24.10.0",
-        "@unhead/vue": "2.0.19",
-        "@vitejs/plugin-vue": "6.0.1",
-        "@vue/eslint-config-prettier": "10.2.0",
-        "@vue/test-utils": "2.4.6",
-        "@vue/tsconfig": "0.8.1",
-        axios: "1.13.2",
-        jsdom: "27.1.0",
-        knip: "5.82.0",
-        prettier: "3.6.2",
-        typescript: "5.9.3",
-        vite: "7.2.2",
-        "vite-plugin-pwa": "1.1.0",
-        "vite-plugin-vue-devtools": "8.0.5",
-        "vite-plugin-webfont-dl": "3.11.1",
-        vitest: "4.0.8",
-        "vue-i18n": "11.1.12",
-        "vue-tsc": "3.1.3",
-      },
-      license: options.license || undefined,
-      repository: {
-        type: "git",
-        url: options.repo,
-      },
-    })
+    await createFile(
+      `apps/${name}`,
+      "package.json",
+      JSON.stringify(
+        {
+          name,
+          version: "0.0.0",
+          type: "module",
+          scripts: {
+            dev: "vite",
+            build: "vite build",
+            preview: "vite preview",
+            test: "vitest",
+            knip: "knip",
+            lint: "eslint",
+            "lint-fix": "eslint --fix",
+            prettier: "prettier --check .",
+            "prettier-fix": "prettier --write .",
+          },
+          dependencies: {
+            vue: "3.5.24",
+            "vue-router": "4.6.3",
+          },
+          devDependencies: {
+            "@baldeweg/ui": "0.18.1",
+            "@tsconfig/node24": "24.0.1",
+            "@types/ejs": "3.1.5",
+            "@types/jsdom": "27.0.0",
+            "@types/js-yaml": "4.0.9",
+            "@types/node": "24.10.0",
+            "@unhead/vue": "2.0.19",
+            "@vitejs/plugin-vue": "6.0.1",
+            "@vue/eslint-config-prettier": "10.2.0",
+            "@vue/test-utils": "2.4.6",
+            "@vue/tsconfig": "0.8.1",
+            axios: "1.13.2",
+            jsdom: "27.1.0",
+            knip: "5.82.0",
+            prettier: "3.6.2",
+            typescript: "5.9.3",
+            vite: "7.2.2",
+            "vite-plugin-pwa": "1.1.0",
+            "vite-plugin-vue-devtools": "8.0.5",
+            "vite-plugin-webfont-dl": "3.11.1",
+            vitest: "4.0.8",
+            "vue-i18n": "11.1.12",
+            "vue-tsc": "3.1.3",
+          },
+          license: options.license || undefined,
+          repository: {
+            type: "git",
+            url: options.repo,
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate("ts_vue/npmrc.ejs", `apps/${name}/.npmrc`)
 
-    await writeJson(`apps/${name}/tsconfig.app.json`, {
-      extends: "@vue/tsconfig/tsconfig.dom.json",
-      include: ["env.d.ts", "src/**/*", "src/**/*.vue"],
-      exclude: ["src/**/*.test.ts"],
-      compilerOptions: {
-        tsBuildInfoFile: "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-        paths: {
-          "@/*": ["./src/*"],
-        },
-      },
-    })
-
-    await writeJson(`apps/${name}/tsconfig.json`, {
-      files: [],
-      references: [
+    await createFile(
+      `apps/${name}`,
+      "tsconfig.app.json",
+      JSON.stringify(
         {
-          path: "./tsconfig.node.json",
+          extends: "@vue/tsconfig/tsconfig.dom.json",
+          include: ["env.d.ts", "src/**/*", "src/**/*.vue"],
+          exclude: ["src/**/*.test.ts"],
+          compilerOptions: {
+            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+            paths: {
+              "@/*": ["./src/*"],
+            },
+          },
         },
-        {
-          path: "./tsconfig.app.json",
-        },
-        {
-          path: "./tsconfig.vitest.json",
-        },
-      ],
-    })
+        null,
+        2,
+      ) + "\n",
+    )
 
-    await writeJson(`apps/${name}/tsconfig.node.json`, {
-      extends: "@tsconfig/node24/tsconfig.json",
-      include: ["vite.config.*", "vitest.config.*", "eslint.config.*"],
-      compilerOptions: {
-        noEmit: true,
-        tsBuildInfoFile: "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-        module: "ESNext",
-        moduleResolution: "Bundler",
-        types: ["node"],
-      },
-    })
+    await createFile(
+      `apps/${name}`,
+      "tsconfig.json",
+      JSON.stringify(
+        {
+          files: [],
+          references: [
+            {
+              path: "./tsconfig.node.json",
+            },
+            {
+              path: "./tsconfig.app.json",
+            },
+            {
+              path: "./tsconfig.vitest.json",
+            },
+          ],
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
-    await writeJson(`apps/${name}/tsconfig.vitest.json`, {
-      extends: "./tsconfig.app.json",
-      include: ["src/**/*.test.ts", "env.d.ts"],
-      exclude: [],
-      compilerOptions: {
-        tsBuildInfoFile: "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
-        lib: [],
-        types: ["node", "jsdom", "vitest/globals"],
-      },
-    })
+    await createFile(
+      `apps/${name}`,
+      "tsconfig.node.json",
+      JSON.stringify(
+        {
+          extends: "@tsconfig/node24/tsconfig.json",
+          include: ["vite.config.*", "vitest.config.*", "eslint.config.*"],
+          compilerOptions: {
+            noEmit: true,
+            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+            module: "ESNext",
+            moduleResolution: "Bundler",
+            types: ["node"],
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
+
+    await createFile(
+      `apps/${name}`,
+      "tsconfig.vitest.json",
+      JSON.stringify(
+        {
+          extends: "./tsconfig.app.json",
+          include: ["src/**/*.test.ts", "env.d.ts"],
+          exclude: [],
+          compilerOptions: {
+            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
+            lib: [],
+            types: ["node", "jsdom", "vitest/globals"],
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate(
       "ts_vue/vite.config.ts.ejs",
@@ -274,13 +316,29 @@ export const tsVueProfile: Profile = {
       `apps/${name}/src/components/HomeWelcome.vue`,
     )
 
-    await writeJson(`apps/${name}/src/i18n/locales/de.json`, {
-      welcome: "Willkommen",
-    })
+    await createFile(
+      `apps/${name}/src/i18n/locales`,
+      "de.json",
+      JSON.stringify(
+        {
+          welcome: "Willkommen",
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
-    await writeJson(`apps/${name}/src/i18n/locales/en.json`, {
-      welcome: "Welcome",
-    })
+    await createFile(
+      `apps/${name}/src/i18n/locales`,
+      "en.json",
+      JSON.stringify(
+        {
+          welcome: "Welcome",
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate(
       "ts_vue/i18n_index.ts.ejs",
@@ -351,10 +409,12 @@ export const tsVueProfile: Profile = {
       { name },
     )
 
-    await writeYaml("pnpm-workspace.yaml", { packages: [] })
-
-    const workspace = (parse(await readFile(".", "pnpm-workspace.yaml")) ??
-      {}) as { packages?: string[] }
+    let workspace: { packages?: string[] } = {}
+    try {
+      workspace = parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
+    } catch (err) {
+      if (!(err instanceof UtilError && err.code === "ENOENT")) throw err
+    }
     await createFile(
       ".",
       "pnpm-workspace.yaml",
