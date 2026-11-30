@@ -1,10 +1,9 @@
 import { text, select } from "@clack/prompts"
 import { parse, stringify } from "yaml"
-import { writeJson } from "../helpers/writeJson.js"
-import { writeYaml } from "../helpers/writeYaml.js"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
 import { create as createFile, read as readFile } from "../utils/file.js"
+import { UtilError } from "../utils/errors.js"
 import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
 import { slug } from "../utils/string.js"
 import { render as renderTemplate } from "../utils/template.js"
@@ -67,57 +66,73 @@ export const tsLibProfile: Profile = {
       await createDir(path, { recursive: true })
     }
 
-    await writeJson(`${outputDir}/${name}/package.json`, {
-      name,
-      type: "module",
-      version: "0.0.0",
-      main: "dist/index.js",
-      types: "dist/index.d.ts",
-      scripts: {
-        build: "tsc",
-        test: "vitest",
-        knip: "knip",
-        lint: "eslint",
-        "lint-fix": "eslint --fix",
-        prettier: "prettier --check .",
-        "prettier-fix": "prettier --write .",
-      },
-      devDependencies: {
-        "@types/ejs": "3.1.5",
-        "@types/js-yaml": "4.0.9",
-        "@types/node": "24.8.1",
-        knip: "5.82.0",
-        prettier: "3.8.0",
-        typescript: "5.9.3",
-        vitest: "3.2.4",
-      },
-      repository: {
-        type: "git",
-        url: options.repo,
-      },
-    })
+    await createFile(
+      `${outputDir}/${name}`,
+      "package.json",
+      JSON.stringify(
+        {
+          name,
+          type: "module",
+          version: "0.0.0",
+          main: "dist/index.js",
+          types: "dist/index.d.ts",
+          scripts: {
+            build: "tsc",
+            test: "vitest",
+            knip: "knip",
+            lint: "eslint",
+            "lint-fix": "eslint --fix",
+            prettier: "prettier --check .",
+            "prettier-fix": "prettier --write .",
+          },
+          devDependencies: {
+            "@types/ejs": "3.1.5",
+            "@types/js-yaml": "4.0.9",
+            "@types/node": "24.8.1",
+            knip: "5.82.0",
+            prettier: "3.8.0",
+            typescript: "5.9.3",
+            vitest: "3.2.4",
+          },
+          repository: {
+            type: "git",
+            url: options.repo,
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate("ts_lib/npmrc.ejs", `${outputDir}/${name}/.npmrc`)
 
-    await writeJson(`${outputDir}/${name}/tsconfig.json`, {
-      compilerOptions: {
-        outDir: "./dist",
-        module: "nodenext",
-        target: "esnext",
-        types: ["vitest/globals"],
-        sourceMap: true,
-        declaration: true,
-        declarationMap: true,
-        noUncheckedIndexedAccess: true,
-        exactOptionalPropertyTypes: true,
-        strict: true,
-        verbatimModuleSyntax: true,
-        isolatedModules: true,
-        noUncheckedSideEffectImports: true,
-        moduleDetection: "force",
-        skipLibCheck: true,
-      },
-    })
+    await createFile(
+      `${outputDir}/${name}`,
+      "tsconfig.json",
+      JSON.stringify(
+        {
+          compilerOptions: {
+            outDir: "./dist",
+            module: "nodenext",
+            target: "esnext",
+            types: ["vitest/globals"],
+            sourceMap: true,
+            declaration: true,
+            declarationMap: true,
+            noUncheckedIndexedAccess: true,
+            exactOptionalPropertyTypes: true,
+            strict: true,
+            verbatimModuleSyntax: true,
+            isolatedModules: true,
+            noUncheckedSideEffectImports: true,
+            moduleDetection: "force",
+            skipLibCheck: true,
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await renderTemplate(
       "ts_lib/vitest.config.ts.ejs",
@@ -143,10 +158,12 @@ export const tsLibProfile: Profile = {
       { name, outputDir },
     )
 
-    await writeYaml("pnpm-workspace.yaml", { packages: [] })
-
-    const workspace = (parse(await readFile(".", "pnpm-workspace.yaml")) ??
-      {}) as { packages?: string[] }
+    let workspace: { packages?: string[] } = {}
+    try {
+      workspace = parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
+    } catch (err) {
+      if (!(err instanceof UtilError && err.code === "ENOENT")) throw err
+    }
     await createFile(
       ".",
       "pnpm-workspace.yaml",
