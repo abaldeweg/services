@@ -1,10 +1,10 @@
 import { text } from "@clack/prompts"
-import { mergeYaml } from "../helpers/mergeYaml.js"
+import { parse, stringify } from "yaml"
 import { writeJson } from "../helpers/writeJson.js"
 import { writeYaml } from "../helpers/writeYaml.js"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
-import { create as createFile } from "../utils/file.js"
+import { create as createFile, read as readFile } from "../utils/file.js"
 import { exists as existsPkg } from "../utils/pkg.js"
 import { slug } from "../utils/string.js"
 import { render as renderTemplate } from "../utils/template.js"
@@ -352,9 +352,18 @@ export const tsVueProfile: Profile = {
     )
 
     await writeYaml("pnpm-workspace.yaml", { packages: [] })
-    await mergeYaml(`pnpm-workspace.yaml`, {
-      packages: [`apps/${name}/`],
-    })
+
+    const workspace = (parse(await readFile(".", "pnpm-workspace.yaml")) ??
+      {}) as { packages?: string[] }
+    await createFile(
+      ".",
+      "pnpm-workspace.yaml",
+      stringify({
+        ...workspace,
+        packages: [...(workspace.packages ?? []), `apps/${name}/`],
+      }),
+      { overwrite: true },
+    )
 
     await runCommand("pnpm", ["install"])
   },
