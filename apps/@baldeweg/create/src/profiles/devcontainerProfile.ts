@@ -45,7 +45,7 @@ export const devcontainerProfile: Profile = {
           name: "Monorepo",
           image: "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
           features: {
-            "ghcr.io/abaldeweg/devcontainer_features/bash:3.0.0": {},
+            "ghcr.io/abaldeweg/services/bash:0.2.0": {},
           },
           postCreateCommand: [],
           customizations: {
