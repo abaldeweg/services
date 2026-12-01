@@ -50,6 +50,7 @@ export const baseProfile: Profile = {
       JSON.stringify(
         {
           extends: ["config:base", ":disableDependencyDashboard"],
+          platformAutomerge: false,
           minimumReleaseAge: "1 day",
           minimumReleaseAgeBehaviour: "timestamp-optional",
           packageRules: [
