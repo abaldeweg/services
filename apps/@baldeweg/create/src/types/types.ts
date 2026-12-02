@@ -6,11 +6,6 @@ export interface Profile {
   run: (options: Record<string, unknown>) => Promise<void>
 }
 
-export interface FileObject {
-  path: string
-  content: string | null
-}
-
 export interface Devcontainer {
   name: string
   image: string

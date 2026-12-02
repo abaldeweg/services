@@ -1,16 +1,12 @@
 import { text, select } from "@clack/prompts"
-import {
-  canCreatePackage,
-  copyTemplate,
-  createDirs,
-  createFiles,
-  listPackageDirs,
-  mergeYaml,
-  runCommand,
-  writeJson,
-  writeYaml,
-} from "../helpers/index.js"
-import { makeSlug } from "../helpers/makeSlug.js"
+import { parse, stringify } from "yaml"
+import { run as runCommand } from "../utils/command.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile, read as readFile } from "../utils/file.js"
+import { UtilError } from "../utils/errors.js"
+import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
+import { slug } from "../utils/string.js"
+import { render as renderTemplate } from "../utils/template.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -42,7 +38,7 @@ export const tsLibProfile: Profile = {
       },
     })
 
-    const packageDirs = await listPackageDirs(".")
+    const packageDirs = await listPkgDirs(".")
     const pkgDir = await select({
       message: "Which package directory should the module be created in?",
       options: packageDirs.map((d) => ({ value: d, label: d })),
@@ -51,115 +47,132 @@ export const tsLibProfile: Profile = {
     return { name, repo, pkgDir }
   },
   run: async (options) => {
-    const outputDir = options.pkgDir
+    const name = String(options.name)
+    const outputDir = String(options.pkgDir)
 
-    if ((await canCreatePackage(".", String(options.name))) === false) {
+    if (await existsPkg(".", name)) {
       throw new Error(
-        `A package with the name ${String(options.name)} already exists! Can't have have a package with same name in any of the packages dirs.`,
+        `A package with the name ${name} already exists! Can't have have a package with same name in any of the packages dirs.`,
       )
     }
 
-    await createDirs([
+    const dirs = [
       ".github",
-      `${outputDir}/${options.name}`,
-      `${outputDir}/${options.name}/src`,
-    ])
+      ".github/workflows",
+      `${outputDir}/${name}`,
+      `${outputDir}/${name}/src`,
+    ]
+    for (const path of dirs) {
+      await createDir(path, { recursive: true })
+    }
 
-    await writeJson(`${outputDir}/${options.name}/package.json`, {
-      name: options.name,
-      type: "module",
-      version: "0.0.0",
-      main: "dist/index.js",
-      types: "dist/index.d.ts",
-      scripts: {
-        build: "tsc",
-        test: "vitest",
-        knip: "knip",
-        lint: "eslint",
-        "lint-fix": "eslint --fix",
-        prettier: "prettier --check .",
-        "prettier-fix": "prettier --write .",
-      },
-      devDependencies: {
-        "@types/ejs": "3.1.5",
-        "@types/js-yaml": "4.0.9",
-        "@types/node": "24.8.1",
-        knip: "5.82.0",
-        prettier: "3.8.0",
-        typescript: "5.9.3",
-        vitest: "3.2.4",
-      },
-      repository: {
-        type: "git",
-        url: options.repo,
-      },
-    })
-
-    await copyTemplate(
-      "ts_lib/npmrc.ejs",
-      `${outputDir}/${options.name}/.npmrc`,
+    await createFile(
+      `${outputDir}/${name}`,
+      "package.json",
+      JSON.stringify(
+        {
+          name,
+          type: "module",
+          version: "0.0.0",
+          main: "dist/index.js",
+          types: "dist/index.d.ts",
+          scripts: {
+            build: "tsc",
+            test: "vitest",
+            knip: "knip",
+            lint: "eslint",
+            "lint-fix": "eslint --fix",
+            prettier: "prettier --check .",
+            "prettier-fix": "prettier --write .",
+          },
+          devDependencies: {
+            "@types/ejs": "3.1.5",
+            "@types/js-yaml": "4.0.9",
+            "@types/node": "24.8.1",
+            knip: "5.82.0",
+            prettier: "3.8.0",
+            typescript: "5.9.3",
+            vitest: "3.2.4",
+          },
+          repository: {
+            type: "git",
+            url: options.repo,
+          },
+        },
+        null,
+        2,
+      ) + "\n",
     )
 
-    await writeJson(`${outputDir}/${options.name}/tsconfig.json`, {
-      compilerOptions: {
-        outDir: "./dist",
-        module: "nodenext",
-        target: "esnext",
-        types: ["vitest/globals"],
-        sourceMap: true,
-        declaration: true,
-        declarationMap: true,
-        noUncheckedIndexedAccess: true,
-        exactOptionalPropertyTypes: true,
-        strict: true,
-        verbatimModuleSyntax: true,
-        isolatedModules: true,
-        noUncheckedSideEffectImports: true,
-        moduleDetection: "force",
-        skipLibCheck: true,
-      },
-    })
+    await renderTemplate("ts_lib/npmrc.ejs", `${outputDir}/${name}/.npmrc`)
 
-    await copyTemplate(
+    await createFile(
+      `${outputDir}/${name}`,
+      "tsconfig.json",
+      JSON.stringify(
+        {
+          compilerOptions: {
+            outDir: "./dist",
+            module: "nodenext",
+            target: "esnext",
+            types: ["vitest/globals"],
+            sourceMap: true,
+            declaration: true,
+            declarationMap: true,
+            noUncheckedIndexedAccess: true,
+            exactOptionalPropertyTypes: true,
+            strict: true,
+            verbatimModuleSyntax: true,
+            isolatedModules: true,
+            noUncheckedSideEffectImports: true,
+            moduleDetection: "force",
+            skipLibCheck: true,
+          },
+        },
+        null,
+        2,
+      ) + "\n",
+    )
+
+    await renderTemplate(
       "ts_lib/vitest.config.ts.ejs",
-      `${outputDir}/${options.name}/vitest.config.ts`,
+      `${outputDir}/${name}/vitest.config.ts`,
     )
 
-    await createFiles([
-      { path: `${outputDir}/${options.name}/src/index.ts`, content: null },
-      { path: `${outputDir}/${options.name}/src/index.test.ts`, content: null },
-    ])
+    await createFile(`${outputDir}/${name}/src`, "index.ts", "")
+    await createFile(`${outputDir}/${name}/src`, "index.test.ts", "")
 
-    await createFiles([
-      {
-        path: `${outputDir}/${options.name}/README.md`,
-        content: `# ${options.name}\n\n`,
-      },
-    ])
+    await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
 
-    await createFiles([
-      {
-        path: `${outputDir}/${options.name}/CHANGELOG.md`,
-        content: `# Changelog\n\n`,
-      },
-    ])
+    await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_lib/release.yaml.ejs",
-      `.github/workflows/release_${makeSlug(String(options.name))}.yaml`,
-      { outputDir: outputDir, name: options.name },
+      `.github/workflows/release_${slug(name)}.yaml`,
+      { outputDir, name },
     )
 
-    await copyTemplate(
+    await renderTemplate(
       "ts_lib/ci.yaml.ejs",
-      `.github/workflows/ci_${makeSlug(String(options.name))}.yaml`,
-      { name: options.name, outputDir: outputDir },
+      `.github/workflows/ci_${slug(name)}.yaml`,
+      { name, outputDir },
     )
 
-    await writeYaml("pnpm-workspace.yaml", { packages: [] })
-    await mergeYaml(`pnpm-workspace.yaml`, {
-      packages: [`${outputDir}/${options.name}/`],
-    })
+    let workspace: { packages?: string[] } = {}
+    try {
+      workspace = parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
+    } catch (err) {
+      if (!(err instanceof UtilError && err.code === "ENOENT")) throw err
+    }
+    await createFile(
+      ".",
+      "pnpm-workspace.yaml",
+      stringify({
+        ...workspace,
+        packages: [...(workspace.packages ?? []), `${outputDir}/${name}/`],
+      }),
+      { overwrite: true },
+    )
 
     await runCommand("pnpm", ["install"])
   },

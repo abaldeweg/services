@@ -1,6 +1,8 @@
 import { text } from "@clack/prompts"
-import { createDirs, createFiles, runCommand } from "../helpers/index.js"
-import { makeSlug } from "../helpers/makeSlug.js"
+import { run as runCommand } from "../utils/command.js"
+import { create as createDir } from "../utils/dir.js"
+import { create as createFile } from "../utils/file.js"
+import { slug } from "../utils/string.js"
 import type { Profile } from "../types/types.js"
 
 /**
@@ -26,42 +28,38 @@ export const notebookProfile: Profile = {
     return { name }
   },
   run: async (options) => {
-    await createDirs([
-      `notebooks/${options.name}`,
-      `notebooks/${options.name}/data`,
-      `notebooks/${options.name}/export`,
-      `notebooks/${options.name}/lib`,
-    ])
+    const name = String(options.name)
 
-    await createFiles([
-      { path: `notebooks/${options.name}/README.md`, content: "# Notebook" },
-    ])
+    const dirs = [
+      `notebooks/${name}`,
+      `notebooks/${name}/data`,
+      `notebooks/${name}/export`,
+      `notebooks/${name}/lib`,
+    ]
+    for (const path of dirs) {
+      await createDir(path, { recursive: true })
+    }
 
-    await createFiles([
-      { path: `notebooks/${options.name}/notebook.ipynb`, content: null },
-    ])
+    await createFile(`notebooks/${name}`, "README.md", "# Notebook")
 
-    await createFiles([
-      {
-        path: `notebooks/${options.name}/requirements.txt`,
-        content: "ipywidgets==8.1.7\nmatplotlib==3.10.7\npandas == 2.3.3",
-      },
-    ])
+    await createFile(`notebooks/${name}`, "notebook.ipynb", "")
 
-    await runCommand(
-      "python",
-      ["-m", "venv", ".venv"],
-      `notebooks/${options.name}`,
+    await createFile(
+      `notebooks/${name}`,
+      "requirements.txt",
+      "ipywidgets==8.1.7\nmatplotlib==3.10.7\npandas == 2.3.3",
     )
+
+    await runCommand("python", ["-m", "venv", ".venv"], `notebooks/${name}`)
     await runCommand(
       ".venv/bin/pip",
       ["install", "-r", "requirements.txt"],
-      `notebooks/${options.name}`,
+      `notebooks/${name}`,
     )
     await runCommand(
       ".venv/bin/pip",
       ["install", "ipykernel"],
-      `notebooks/${options.name}`,
+      `notebooks/${name}`,
     )
     await runCommand(
       ".venv/bin/python",
@@ -70,10 +68,10 @@ export const notebookProfile: Profile = {
         "ipykernel",
         "install",
         "--user",
-        `--name=${makeSlug(String(options.name))}-venv`,
-        `--display-name='${String(options.name)} Venv'`,
+        `--name=${slug(name)}-venv`,
+        `--display-name='${name} Venv'`,
       ],
-      `notebooks/${String(options.name)}`,
+      `notebooks/${name}`,
     )
   },
 }
