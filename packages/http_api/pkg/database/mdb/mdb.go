@@ -90,6 +90,10 @@ func databaseFromURI(uri string) (string, error) {
 		return "", fmt.Errorf("invalid uri: malformed format")
 	}
 
+	if u.Scheme != "mongodb" && u.Scheme != "mongodb+srv" {
+		return "", fmt.Errorf("invalid uri: scheme must be mongodb:// or mongodb+srv://")
+	}
+
 	name := strings.TrimPrefix(u.Path, "/")
 	if name == "" {
 		return "", fmt.Errorf("connection string must specify a database name")
