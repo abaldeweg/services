@@ -15,6 +15,10 @@ on:
             - "packages/http_api/**"
             - ".github/workflows/tests_packages_http_api.yaml"
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 permissions:
     contents: write
 

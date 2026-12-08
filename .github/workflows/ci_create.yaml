@@ -15,6 +15,10 @@ on:
             - "apps/@baldeweg/create/**"
             - ".github/workflows/tests_apps_create.yaml"
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 permissions:
     contents: write
 

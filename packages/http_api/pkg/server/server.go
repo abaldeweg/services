@@ -18,8 +18,8 @@ import (
 // Server wraps http.Server with graceful shutdown support.
 type Server struct {
 	HTTPServer *http.Server
-	Router     *gin.Engine
-	Messages   []string
+	router     *gin.Engine
+	messages   []string
 }
 
 // NewServer creates a new Server instance.
@@ -39,11 +39,11 @@ func NewServer(port int, mode string) (*Server, error) {
 		gin.SetMode(gin.DebugMode)
 	}
 
-	srv.Router = gin.Default()
+	srv.router = gin.Default()
 
 	srv.HTTPServer = &http.Server{
 		Addr:              fmt.Sprintf(":%d", port),
-		Handler:           srv.Router,
+		Handler:           srv.router,
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      30 * time.Second,
@@ -84,8 +84,8 @@ func (s *Server) RunWithContext(ctx context.Context) error {
 			return
 		}
 
-		for i := range s.Messages {
-			fmt.Print(s.Messages[i] + "\n")
+		for i := range s.messages {
+			fmt.Print(s.messages[i] + "\n")
 		}
 
 		if err := s.HTTPServer.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
@@ -116,16 +116,26 @@ func (s *Server) RunWithContext(ctx context.Context) error {
 // AddMessage adds a message to be displayed when the server starts.
 func (s *Server) AddMessage(msg string) {
 	if msg != "" {
-		s.Messages = append(s.Messages, msg)
+		s.messages = append(s.messages, msg)
 	}
+}
+
+// Messages returns a copy of the server startup messages.
+func (s *Server) Messages() []string {
+	return append([]string(nil), s.messages...)
+}
+
+// Router returns the gin engine, or nil if not initialized.
+func (s *Server) Router() *gin.Engine {
+	return s.router
 }
 
 // SetCORS configures the CORS middleware for the server
 // with the specified allowed origins and headers.
 func (s *Server) SetCORS(corsAllowOrigin, corsAllowHeaders string) error {
-	if s.Router == nil {
+	if s.router == nil {
 		return errors.New("server: router is not initialized")
 	}
-	s.Router.Use(cors.CORS(corsAllowOrigin, corsAllowHeaders))
+	s.router.Use(cors.CORS(corsAllowOrigin, corsAllowHeaders))
 	return nil
 }

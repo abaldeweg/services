@@ -3,6 +3,10 @@ name: "Release & Documentation devcontainer_features"
 on:
     workflow_dispatch:
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
 permissions:
     contents: write
     pull-requests: write
