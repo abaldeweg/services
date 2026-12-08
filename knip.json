@@ -11,6 +11,7 @@
   ],
   "ignoreFiles": [
     "**/env.d.ts",
-    "**/baldeweg-ui.d.ts"
+    "**/baldeweg-ui.d.ts",
+    "**/plugins/index.d.ts"
   ]
 }
