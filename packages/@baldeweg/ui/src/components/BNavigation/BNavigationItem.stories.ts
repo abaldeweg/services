@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BNavigationItem from "./BNavigationItem.vue"
 
-const meta = {
+const meta = preview.meta({
   title: "Components/BNavigation/BNavigationItem",
   component: BNavigationItem,
   argTypes: {
@@ -9,19 +9,16 @@ const meta = {
       control: { type: "inline-radio" },
       options: ["none", "primary", "neutral"],
       description: "Border color.",
-      defaultValue: "none",
     },
     background: {
       control: { type: "inline-radio" },
       options: ["none", "primary", "neutral"],
       description: "Background color.",
-      defaultValue: "none",
     },
     direction: {
       control: "inline-radio",
       options: ["horizontal", "vertical"],
       description: "Layout direction",
-      defaultValue: "horizontal",
     },
     route: {
       control: "object",
@@ -59,12 +56,9 @@ const meta = {
     },
   },
   tags: ["beta"],
-} satisfies Meta<typeof BNavigationItem>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Full: Story = {
+export const Full = meta.story({
   args: {
     route: { name: "home" },
     default: "Inbox",
@@ -87,9 +81,9 @@ export const Full: Story = {
       </ul>
     `,
   }),
-}
+})
 
-export const IconAndBadge: Story = {
+export const IconAndBadge = meta.story({
   args: {
     route: { path: "/inbox" },
     icon: "inbox",
@@ -109,9 +103,9 @@ export const IconAndBadge: Story = {
       </ul>
     `,
   }),
-}
+})
 
-export const ExternalLink: Story = {
+export const ExternalLink = meta.story({
   args: {
     route: "https://localhost",
     icon: "inbox",
@@ -131,9 +125,9 @@ export const ExternalLink: Story = {
       </ul>
     `,
   }),
-}
+})
 
-export const Border: Story = {
+export const Border = meta.story({
   args: {
     route: {
       path: "/inbox",
@@ -156,9 +150,9 @@ export const Border: Story = {
       </ul>
     `,
   }),
-}
+})
 
-export const Background: Story = {
+export const Background = meta.story({
   args: {
     route: {
       path: "/inbox",
@@ -181,9 +175,9 @@ export const Background: Story = {
       </ul>
     `,
   }),
-}
+})
 
-export const Direction: Story = {
+export const Direction = meta.story({
   args: {
     direction: "vertical",
     route: { path: "/inbox" },
@@ -203,4 +197,4 @@ export const Direction: Story = {
       </ul>
     `,
   }),
-}
+})

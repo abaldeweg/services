@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BMaterialIcon from "./BMaterialIcon.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BMaterialIcon,
   argTypes: {
     size: {
@@ -19,12 +19,9 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BMaterialIcon>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Normal: Story = {
+export const Normal = meta.story({
   args: {
     size: 24,
     color: "#ffffff",
@@ -37,9 +34,9 @@ export const Normal: Story = {
     },
     template: `<BMaterialIcon v-bind="args">home</BMaterialIcon>`,
   }),
-}
+})
 
-export const Large: Story = {
+export const Large = meta.story({
   args: {
     size: 48,
     color: "#ffffff",
@@ -52,9 +49,9 @@ export const Large: Story = {
     },
     template: `<BMaterialIcon v-bind="args">home</BMaterialIcon>`,
   }),
-}
+})
 
-export const Colored: Story = {
+export const Colored = meta.story({
   args: {
     size: 24,
     color: "#ff0000",
@@ -67,4 +64,4 @@ export const Colored: Story = {
     },
     template: `<BMaterialIcon v-bind="args">home</BMaterialIcon>`,
   }),
-}
+})

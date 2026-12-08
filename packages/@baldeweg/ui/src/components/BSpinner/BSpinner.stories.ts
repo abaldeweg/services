@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BSpinner from "./BSpinner.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BSpinner,
   tags: ["beta"],
   argTypes: {
@@ -11,12 +11,9 @@ const meta = {
       description: "Controls the size of the spinner",
     },
   },
-} satisfies Meta<typeof BSpinner>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Size: Story = {
+export const Size = meta.story({
   args: {
     size: "l",
   },
@@ -27,4 +24,4 @@ export const Size: Story = {
     },
     template: `<BSpinner v-bind="args" />`,
   }),
-}
+})

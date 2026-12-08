@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 
 import BAlert from "./BAlert.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BAlert,
   argTypes: {
     type: {
@@ -14,12 +14,9 @@ const meta = {
     closable: { control: "boolean" },
   },
   tags: ["beta"],
-} satisfies Meta<typeof BAlert>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Type: Story = {
+export const Type = meta.story({
   args: {
     type: "info",
     closable: false,
@@ -31,9 +28,9 @@ export const Type: Story = {
     },
     template: `<BAlert v-bind="args">This is an alert message.</BAlert>`,
   }),
-}
+})
 
-export const Closable: Story = {
+export const Closable = meta.story({
   args: {
     type: "info",
     closable: true,
@@ -47,4 +44,4 @@ export const Closable: Story = {
     },
     template: `<BAlert v-bind="args">This is an alert message.</BAlert>`,
   }),
-}
+})

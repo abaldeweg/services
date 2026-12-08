@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BDialog from "./BDialog.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BDialog,
   argTypes: {
     modelValue: {
@@ -25,10 +25,7 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BDialog>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const dialogTemplate = `
     <div>
@@ -46,7 +43,7 @@ const dialogTemplate = `
     </div>
   `
 
-export const Base: Story = {
+export const Base = meta.story({
   args: {
     modelValue: true,
     canClose: false,
@@ -58,9 +55,9 @@ export const Base: Story = {
     },
     template: dialogTemplate,
   }),
-}
+})
 
-export const Closable: Story = {
+export const Closable = meta.story({
   args: {
     modelValue: true,
     canClose: true,
@@ -72,4 +69,4 @@ export const Closable: Story = {
     },
     template: dialogTemplate,
   }),
-}
+})
