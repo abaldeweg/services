@@ -36,6 +36,14 @@ func TestConnect_InvalidURI(t *testing.T) {
 	}
 }
 
+func TestDatabaseFromURI_InvalidScheme(t *testing.T) {
+	for _, uri := range []string{"invalid", "http://localhost:27017/testdb", "localhost:27017/testdb"} {
+		if _, err := databaseFromURI(uri); err == nil {
+			t.Errorf("expected error for URI %q, got nil", uri)
+		}
+	}
+}
+
 func TestConnect_MissingDatabaseName(t *testing.T) {
 	ctx := context.Background()
 	db := NewMDB("mongodb://localhost:27017")
