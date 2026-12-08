@@ -42,15 +42,15 @@ func TestServer_AddMessage(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	initialLen := len(s.Messages)
+	initialLen := len(s.Messages())
 	s.AddMessage("Test message")
-	if len(s.Messages) != initialLen+1 {
-		t.Errorf("expected %d messages, got %d", initialLen+1, len(s.Messages))
+	if len(s.Messages()) != initialLen+1 {
+		t.Errorf("expected %d messages, got %d", initialLen+1, len(s.Messages()))
 	}
 
 	s.AddMessage("")
-	if len(s.Messages) != initialLen+1 {
-		t.Errorf("expected empty message to not be added, got %d messages", len(s.Messages))
+	if len(s.Messages()) != initialLen+1 {
+		t.Errorf("expected empty message to not be added, got %d messages", len(s.Messages()))
 	}
 }
 
