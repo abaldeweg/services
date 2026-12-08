@@ -15,6 +15,10 @@ on:
             - "packages/@baldeweg/ui/**"
             - ".github/workflows/ci_ui.yaml"
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 permissions:
     contents: write
 

@@ -7,6 +7,10 @@ on:
                 description: "Name of the tag to create"
                 required: true
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
 permissions:
     id-token: write
     contents: write
