@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"io/fs"
+	"strings"
 
 	"github.com/abaldeweg/services/packages/http_api/pkg/database/migration"
 
@@ -36,6 +37,10 @@ func (db *DB) Connect(ctx context.Context) error {
 	conn, err := sql.Open("sqlite", db.URI)
 	if err != nil {
 		return fmt.Errorf("sqlite open failed: %w", err)
+	}
+
+	if isInMemory(db.URI) {
+		conn.SetMaxOpenConns(1)
 	}
 
 	if err := conn.PingContext(ctx); err != nil {
@@ -119,6 +124,11 @@ func (db *DB) Close() error {
 		return err
 	}
 	return nil
+}
+
+// isInMemory reports whether the URI refers to an in-memory database.
+func isInMemory(uri string) bool {
+	return strings.Contains(uri, ":memory:") || strings.Contains(uri, "mode=memory")
 }
 
 // filterPending returns the subset of migrations whose Version is not yet present in applied.

@@ -3,6 +3,7 @@ package sqlite_test
 import (
 	"context"
 	"path/filepath"
+	"sync"
 	"testing"
 	"testing/fstest"
 
@@ -133,6 +134,40 @@ func TestSQLite_Connect_AppliesPragmasFromDSN(t *testing.T) {
 	}
 	if busyTimeout != 5000 {
 		t.Errorf("busy_timeout = %d, want 5000", busyTimeout)
+	}
+}
+
+func TestSQLite_InMemory_SharesSingleConnection(t *testing.T) {
+	db := sqlite.NewSQLite(":memory:")
+	ctx := context.Background()
+
+	if err := db.Connect(ctx); err != nil {
+		t.Fatalf("failed to connect: %v", err)
+	}
+	defer func() {
+		_ = db.Close()
+	}()
+
+	if _, err := db.Client.ExecContext(ctx, "CREATE TABLE t (id INT)"); err != nil {
+		t.Fatalf("failed to create table: %v", err)
+	}
+
+	var wg sync.WaitGroup
+	errs := make(chan error, 8)
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			var n int
+			if err := db.Client.QueryRowContext(ctx, "SELECT COUNT(*) FROM t").Scan(&n); err != nil {
+				errs <- err
+			}
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		t.Errorf("concurrent query failed, pool opened a separate in-memory database: %v", err)
 	}
 }
 
