@@ -1,16 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 
 import BApp from "./BApp.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BApp,
   tags: ["beta"],
-} satisfies Meta<typeof BApp>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const General: Story = {
+export const General = meta.story({
   render: (args) => ({
     components: { BApp },
     setup() {
@@ -90,4 +87,4 @@ export const General: Story = {
       </BApp>
     `,
   }),
-}
+})

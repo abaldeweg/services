@@ -1,18 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BFieldset from "./BFieldset.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BFieldset,
   argTypes: {
     legend: { control: "text" },
   },
   tags: ["beta"],
-} satisfies Meta<typeof BFieldset>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const General: Story = {
+export const General = meta.story({
   args: {
     legend: "Label",
   },
@@ -27,4 +24,4 @@ export const General: Story = {
       </BFieldset>
     `,
   }),
-}
+})

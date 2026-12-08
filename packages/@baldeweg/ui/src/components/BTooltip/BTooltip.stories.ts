@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BTooltip from "./BTooltip.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BTooltip,
   argTypes: {
     position: {
@@ -18,12 +18,9 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BTooltip>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const General: Story = {
+export const General = meta.story({
   args: {
     text: "This is a tooltip",
     position: "top",
@@ -41,8 +38,8 @@ export const General: Story = {
       </div>
     `,
   }),
-}
-export const Bottom: Story = {
+})
+export const Bottom = meta.story({
   args: {
     text: "This is a bottom tooltip",
     position: "bottom",
@@ -60,9 +57,9 @@ export const Bottom: Story = {
       </div>
     `,
   }),
-}
+})
 
-export const Left: Story = {
+export const Left = meta.story({
   args: {
     text: "This is a left tooltip",
     position: "left",
@@ -80,9 +77,9 @@ export const Left: Story = {
       </div>
     `,
   }),
-}
+})
 
-export const Right: Story = {
+export const Right = meta.story({
   args: {
     text: "This is a right tooltip",
     position: "right",
@@ -100,9 +97,9 @@ export const Right: Story = {
       </div>
     `,
   }),
-}
+})
 
-export const LongText: Story = {
+export const LongText = meta.story({
   args: {
     text: "This is a tooltip with a very long text content that demonstrates how the component handles wrapping larger amounts of content.",
     position: "top",
@@ -120,4 +117,4 @@ export const LongText: Story = {
       </div>
     `,
   }),
-}
+})

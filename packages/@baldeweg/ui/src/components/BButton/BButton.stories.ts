@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import { action } from "storybook/actions"
 import BButton from "./BButton.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BButton,
   tags: ["alpha"],
   argTypes: {
@@ -21,12 +21,9 @@ const meta = {
     },
   },
   args: { onClick: action("clicked") },
-} satisfies Meta<typeof BButton>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     default: "Send",
     design: "primary",
@@ -38,9 +35,9 @@ export const Primary: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
     default: "Send",
     design: "primary_danger",
@@ -52,9 +49,9 @@ export const Secondary: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const PrimaryWide: Story = {
+export const PrimaryWide = meta.story({
   args: {
     default: "Send",
     design: "primary_wide",
@@ -66,9 +63,9 @@ export const PrimaryWide: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const Outline: Story = {
+export const Outline = meta.story({
   args: {
     default: "Send",
     design: "outline",
@@ -80,9 +77,9 @@ export const Outline: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const OutlineDanger: Story = {
+export const OutlineDanger = meta.story({
   args: {
     default: "Send",
     design: "outline_danger",
@@ -94,9 +91,9 @@ export const OutlineDanger: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const OutlineWide: Story = {
+export const OutlineWide = meta.story({
   args: {
     default: "Send",
     design: "outline_wide",
@@ -108,9 +105,9 @@ export const OutlineWide: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const Text: Story = {
+export const Text = meta.story({
   args: {
     default: "Send",
     design: "text",
@@ -122,9 +119,9 @@ export const Text: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})
 
-export const TextDanger: Story = {
+export const TextDanger = meta.story({
   args: {
     default: "Send",
     design: "text_danger",
@@ -136,4 +133,4 @@ export const TextDanger: Story = {
     },
     template: `<BButton v-bind="args">{{ args.default }}</BButton>`,
   }),
-}
+})

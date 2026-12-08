@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BNavigation from "./BNavigation.vue"
 import BNavigationItem from "./BNavigationItem.vue"
 
-const meta = {
+const meta = preview.meta({
   title: "Components/BNavigation",
   component: BNavigation,
   argTypes: {
@@ -10,29 +10,23 @@ const meta = {
       control: { type: "inline-radio" },
       options: ["none", "primary", "neutral"],
       description: "Border color.",
-      defaultValue: "none",
     },
     background: {
       control: { type: "inline-radio" },
       options: ["none", "primary", "neutral"],
       description: "Background color.",
-      defaultValue: "none",
     },
     direction: {
       control: { type: "inline-radio" },
       options: ["horizontal", "vertical"],
       description:
         "Navigation direction. The horizontal direction has no effect on screens smaller than 600px.",
-      defaultValue: "vertical",
     },
   },
   tags: ["beta"],
-} satisfies Meta<typeof BNavigation>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Full: Story = {
+export const Full = meta.story({
   render: (args) => ({
     components: {
       BNavigation,
@@ -55,9 +49,9 @@ export const Full: Story = {
     </BNavigation>
   `,
   }),
-}
+})
 
-export const Background: Story = {
+export const Background = meta.story({
   args: {
     background: "primary",
   },
@@ -83,9 +77,9 @@ export const Background: Story = {
     </BNavigation>
   `,
   }),
-}
+})
 
-export const Border: Story = {
+export const Border = meta.story({
   args: {
     border: "primary",
   },
@@ -111,9 +105,9 @@ export const Border: Story = {
     </BNavigation>
   `,
   }),
-}
+})
 
-export const Direction: Story = {
+export const Direction = meta.story({
   args: {
     direction: "horizontal",
   },
@@ -139,4 +133,4 @@ export const Direction: Story = {
     </BNavigation>
   `,
   }),
-}
+})

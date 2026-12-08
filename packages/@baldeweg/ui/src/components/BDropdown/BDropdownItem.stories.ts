@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BDropdownItem from "./BDropdownItem.vue"
 import BMaterialIcon from "../BMaterialIcon/BMaterialIcon.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BDropdownItem,
   tags: ["experimental"],
   argTypes: {
@@ -19,12 +19,9 @@ const meta = {
       description: "Material icon name to display",
     },
   },
-} satisfies Meta<typeof BDropdownItem>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Base: Story = {
+export const Base = meta.story({
   render: (args) => ({
     components: { BDropdownItem, BMaterialIcon },
     setup() {
@@ -33,9 +30,9 @@ export const Base: Story = {
     template:
       '<BDropdownItem v-bind="args">Combined Properties</BDropdownItem>',
   }),
-}
+})
 
-export const Icon: Story = {
+export const Icon = meta.story({
   render: (args) => ({
     components: { BDropdownItem, BMaterialIcon },
     setup() {
@@ -47,9 +44,9 @@ export const Icon: Story = {
   args: {
     icon: "settings",
   },
-}
+})
 
-export const Bold: Story = {
+export const Bold = meta.story({
   render: (args) => ({
     components: { BDropdownItem, BMaterialIcon },
     setup() {
@@ -60,9 +57,9 @@ export const Bold: Story = {
   args: {
     bold: true,
   },
-}
+})
 
-export const Hover: Story = {
+export const Hover = meta.story({
   render: (args) => ({
     components: { BDropdownItem, BMaterialIcon },
     setup() {
@@ -74,4 +71,4 @@ export const Hover: Story = {
   args: {
     noHover: true,
   },
-}
+})

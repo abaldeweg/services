@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import { action } from "storybook/actions"
 import BUpload from "./BUpload.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BUpload,
   tags: ["beta"],
   parameters: {
@@ -34,12 +34,9 @@ const meta = {
       description: "File types that the file input should accept",
     },
   },
-} satisfies Meta<typeof BUpload>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Upload: Story = {
+export const Upload = meta.story({
   args: {
     modelValue: false,
     id: "upload",
@@ -53,9 +50,9 @@ export const Upload: Story = {
     },
     template: `<BUpload v-bind="args" />`,
   }),
-}
+})
 
-export const PDFUpload: Story = {
+export const PDFUpload = meta.story({
   args: {
     modelValue: false,
     id: "upload",
@@ -70,4 +67,4 @@ export const PDFUpload: Story = {
     },
     template: `<BUpload v-bind="args" />`,
   }),
-}
+})

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BCard from "./BCard.vue"
 import placeholderImage from "../../assets/placeholder_16x9.jpg"
 
-const meta = {
+const meta = preview.meta({
   component: BCard,
   argTypes: {
     outlined: {
@@ -27,10 +27,7 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BCard>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const cardTemplate = `
     <BCard v-bind="args">
@@ -47,7 +44,7 @@ const cardTemplate = `
     </BCard>
   `
 
-export const Full: Story = {
+export const Full = meta.story({
   args: {
     outlined: true,
     image: true,
@@ -62,9 +59,9 @@ export const Full: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const Outlined: Story = {
+export const Outlined = meta.story({
   args: {
     outlined: true,
     text: true,
@@ -76,9 +73,9 @@ export const Outlined: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const Filled: Story = {
+export const Filled = meta.story({
   args: {
     filled: true,
     text: true,
@@ -90,9 +87,9 @@ export const Filled: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const WithImage: Story = {
+export const WithImage = meta.story({
   args: {
     outlined: true,
     text: true,
@@ -105,9 +102,9 @@ export const WithImage: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const WithSubtitle: Story = {
+export const WithSubtitle = meta.story({
   args: {
     outlined: true,
     subtitle: true,
@@ -120,9 +117,9 @@ export const WithSubtitle: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const WithActions: Story = {
+export const WithActions = meta.story({
   args: {
     outlined: true,
     text: true,
@@ -135,9 +132,9 @@ export const WithActions: Story = {
     },
     template: cardTemplate,
   }),
-}
+})
 
-export const ClickableCard: Story = {
+export const ClickableCard = meta.story({
   args: {
     outlined: true,
     image: true,
@@ -152,4 +149,4 @@ export const ClickableCard: Story = {
     },
     template: cardTemplate,
   }),
-}
+})

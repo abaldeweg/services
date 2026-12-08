@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import { action } from "storybook/actions"
 import BSearch from "./BSearch.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BSearch,
   parameters: {
     actions: {
@@ -21,12 +21,9 @@ const meta = {
     searchLabel: { control: { type: "text" } },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BSearch>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Neutral: Story = {
+export const Neutral = meta.story({
   args: {
     modelValue: "",
     placeholder: "Search",
@@ -49,9 +46,9 @@ export const Neutral: Story = {
     },
     template: '<BSearch v-bind="args" />',
   }),
-}
+})
 
-export const Branded: Story = {
+export const Branded = meta.story({
   args: {
     modelValue: "",
     placeholder: "Search",
@@ -74,4 +71,4 @@ export const Branded: Story = {
     },
     template: '<BSearch v-bind="args" />',
   }),
-}
+})
