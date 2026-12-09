@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BPanel from "./BPanel.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BPanel,
   argTypes: {
     position: {
@@ -35,10 +35,7 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BPanel>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const panelTemplate = `
     <div :style="args.modelValue && args.permanent ? { marginLeft: args.position === 'left' ? args.width : undefined, marginRight: args.position === 'right' ? args.width : undefined } : {}">
@@ -67,7 +64,7 @@ const panelTemplate = `
     </BPanel>
   `
 
-export const Left: Story = {
+export const Left = meta.story({
   args: {
     modelValue: true,
     position: "left",
@@ -81,9 +78,9 @@ export const Left: Story = {
     },
     template: panelTemplate,
   }),
-}
+})
 
-export const Right: Story = {
+export const Right = meta.story({
   args: {
     modelValue: true,
     position: "right",
@@ -97,9 +94,9 @@ export const Right: Story = {
     },
     template: panelTemplate,
   }),
-}
+})
 
-export const Width: Story = {
+export const Width = meta.story({
   args: {
     modelValue: true,
     position: "left",
@@ -113,9 +110,9 @@ export const Width: Story = {
     },
     template: panelTemplate,
   }),
-}
+})
 
-export const Permanent: Story = {
+export const Permanent = meta.story({
   args: {
     modelValue: true,
     position: "left",
@@ -129,4 +126,4 @@ export const Permanent: Story = {
     },
     template: panelTemplate,
   }),
-}
+})

@@ -1,17 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BSlider from "./BSlider.vue"
 import BCard from "../BCard/BCard.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BSlider,
   tags: ["experimental"],
-} satisfies Meta<typeof BSlider>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Base: Story = {
+export const Base = meta.story({
   args: {},
   render: (args) => ({
     components: { BSlider },
@@ -26,9 +22,9 @@ export const Base: Story = {
     </BSlider>
   `,
   }),
-}
+})
 
-export const WithCards: Story = {
+export const WithCards = meta.story({
   args: {},
   render: () => ({
     components: { BSlider, BCard },
@@ -47,4 +43,4 @@ export const WithCards: Story = {
       </BSlider>
     `,
   }),
-}
+})

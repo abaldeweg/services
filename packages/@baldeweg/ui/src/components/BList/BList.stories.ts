@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BList from "./BList.vue"
 import placeholderImage from "../../assets/placeholder_16x9.jpg"
 
-const meta = {
+const meta = preview.meta({
   component: BList,
   argTypes: {
     mediaSize: {
@@ -26,12 +26,9 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BList>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Landscape: Story = {
+export const Landscape = meta.story({
   render: (args) => ({
     components: { BList },
     setup() {
@@ -59,9 +56,9 @@ export const Landscape: Story = {
     route: { name: "home", params: { id: 1 } },
     controlsWidth: "120px",
   },
-}
+})
 
-export const Portrait: Story = {
+export const Portrait = meta.story({
   render: (args) => ({
     components: { BList },
     setup() {
@@ -90,9 +87,9 @@ export const Portrait: Story = {
     route: { name: "home", params: { id: 1 } },
     controlsWidth: "120px",
   },
-}
+})
 
-export const Avatar: Story = {
+export const Avatar = meta.story({
   render: (args) => ({
     components: { BList },
     setup() {
@@ -121,4 +118,4 @@ export const Avatar: Story = {
     route: { name: "home", params: { id: 1 } },
     controlsWidth: "120px",
   },
-}
+})

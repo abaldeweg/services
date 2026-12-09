@@ -1,15 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BDivider from "./BDivider.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BDivider,
   tags: ["beta"],
-} satisfies Meta<typeof BDivider>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const General: Story = {
+export const General = meta.story({
   render: (args) => ({
     components: { BDivider },
     setup() {
@@ -17,4 +14,4 @@ export const General: Story = {
     },
     template: `<BDivider v-bind="args" />`,
   }),
-}
+})

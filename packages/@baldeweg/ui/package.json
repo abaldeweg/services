@@ -20,9 +20,9 @@
     "vue-router": "5.6.1"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.10",
-    "@storybook/addon-docs": "10.6.10",
-    "@storybook/vue3-vite": "10.6.10",
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/vue3-vite": "11.0.3",
     "@tailwindcss/vite": "4.3.5",
     "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "30.0.0",
@@ -32,19 +32,19 @@
     "@vue/tsconfig": "0.9.1",
     "eslint": "10.16.0",
     "jsdom": "31.0.1",
-    "knip": "6.51.1",
+    "knip": "6.53.0",
     "prettier": "3.10.2",
-    "storybook": "10.6.10",
-    "storybook-addon-tag-badges": "3.1.0",
+    "storybook": "11.0.3",
+    "storybook-addon-tag-badges": "4.1.2",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vite-plugin-vue-devtools": "8.2.1",
     "vite-plugin-webfont-dl": "3.14.1",
     "vitest": "5.1.2",
     "vue": "3.5.47",
     "vue-router": "5.6.1",
-    "vue-tsc": "3.4.0"
+    "vue-tsc": "3.4.1"
   },
   "files": [
     "dist"

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BInput from "./BInput.vue"
 
-const meta = {
+const meta = preview.meta({
   title: "Components/BInput",
   component: BInput,
   tags: ["beta"],
@@ -44,12 +44,9 @@ const meta = {
     help: { control: { type: "text" } },
     hideLabel: { control: { type: "boolean" } },
   },
-} satisfies Meta<typeof BInput>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Type: Story = {
+export const Type = meta.story({
   args: {
     type: "text",
     modelValue: "This is some sample text for the input.",
@@ -66,9 +63,9 @@ export const Type: Story = {
     },
     template: `<BInput v-bind="args" />`,
   }),
-}
+})
 
-export const HideLabel: Story = {
+export const HideLabel = meta.story({
   args: {
     hideLabel: true,
     modelValue: "This is some sample text for the input.",
@@ -85,9 +82,9 @@ export const HideLabel: Story = {
     },
     template: `<BInput v-bind="args" />`,
   }),
-}
+})
 
-export const WithoutHelpline: Story = {
+export const WithoutHelpline = meta.story({
   args: {
     help: "",
     modelValue: "This is some sample text for the input.",
@@ -104,4 +101,4 @@ export const WithoutHelpline: Story = {
     },
     template: `<BInput v-bind="args" />`,
   }),
-}
+})

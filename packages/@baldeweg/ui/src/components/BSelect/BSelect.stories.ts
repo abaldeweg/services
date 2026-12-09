@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BSelect from "./BSelect.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BSelect,
   tags: ["beta"],
   parameters: {
@@ -27,12 +27,9 @@ const meta = {
     optionsKeyName: { control: "text" },
     optionsValueName: { control: "text" },
   },
-} satisfies Meta<typeof BSelect>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Select: Story = {
+export const Select = meta.story({
   args: {
     modelValue: "option1",
     name: "checkbox",
@@ -60,9 +57,9 @@ export const Select: Story = {
     hideLabel: false,
     help: "Select one option",
   },
-}
+})
 
-export const Checkbox: Story = {
+export const Checkbox = meta.story({
   args: {
     modelValue: ["option1", "option3"],
     name: "checkbox",
@@ -75,9 +72,9 @@ export const Checkbox: Story = {
       { key: "option4", value: "Option 4" },
     ],
   },
-}
+})
 
-export const Radio: Story = {
+export const Radio = meta.story({
   args: {
     modelValue: "option1",
     name: "checkbox",
@@ -102,9 +99,9 @@ export const Radio: Story = {
       },
     ],
   },
-}
+})
 
-export const WithCustomKeys: Story = {
+export const WithCustomKeys = meta.story({
   args: {
     modelValue: ["option1", "option3"],
     name: "checkbox",
@@ -131,4 +128,4 @@ export const WithCustomKeys: Story = {
     optionsKeyName: "label",
     optionsValueName: "id",
   },
-}
+})
