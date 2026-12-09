@@ -17,7 +17,7 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
 
             - name: "Publish Features"
               uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1
