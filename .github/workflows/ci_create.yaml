@@ -15,30 +15,37 @@ on:
             - "apps/@baldeweg/create/**"
             - ".github/workflows/tests_apps_create.yaml"
 
-permissions:
-    contents: write
+permissions: {}
 
 jobs:
     knip:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
             - name: Setup Node.js
               uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: 26
             - name: Install pnpm
-              run: npm install -g pnpm
+              uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+              with:
+                  version: 12.28.0
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
             - name: Run knip
               run: pnpm -F @baldeweg/create knip
     eslint:
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
         steps:
             - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
               with:
                   ref: ${{ github.head_ref || github.ref_name }}
             - name: Setup Node.js
@@ -46,7 +53,9 @@ jobs:
               with:
                   node-version: 26
             - name: Install pnpm
-              run: npm install -g pnpm
+              uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+              with:
+                  version: 12.28.0
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
             - name: Run eslint
@@ -54,20 +63,23 @@ jobs:
             - name: Commit fixes if needed
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
               run: |
                   if [ -n "$(git status --porcelain)" ]; then
                       git config user.name "github-actions[bot]"
                       git config user.email "github-actions[bot]@users.noreply.github.com"
                       git add -A
                       git commit -m "chore: eslint fix by CI"
-                      git push origin HEAD:${{ github.head_ref || github.ref_name }}
+                      git push origin HEAD:"$BRANCH"
                   fi
     prettier:
         runs-on: ubuntu-latest
         needs: eslint
+        permissions:
+            contents: write
         steps:
             - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
               with:
                   ref: ${{ github.head_ref || github.ref_name }}
             - name: Setup Node.js
@@ -75,7 +87,9 @@ jobs:
               with:
                   node-version: 26
             - name: Install pnpm
-              run: npm install -g pnpm
+              uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+              with:
+                  version: 12.28.0
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
             - name: Run prettier
@@ -83,23 +97,30 @@ jobs:
             - name: Commit fixes if needed
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
               run: |
                   if [ -n "$(git status --porcelain)" ]; then
                       git config user.name "github-actions[bot]"
                       git config user.email "github-actions[bot]@users.noreply.github.com"
                       git add -A
                       git commit -m "chore: prettier fix by CI"
-                      git push origin HEAD:${{ github.head_ref || github.ref_name }}
+                      git push origin HEAD:"$BRANCH"
                   fi
     unit-tests:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: 26
             - name: Install pnpm
-              run: npm install -g pnpm
+              uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+              with:
+                  version: 12.28.0
             - name: Install dependencies
               run: pnpm install
             - name: Run tests
