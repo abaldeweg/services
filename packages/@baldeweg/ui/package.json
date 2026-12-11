@@ -17,7 +17,7 @@
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "vue": "3.5.47",
-    "vue-router": "5.6.1"
+    "vue-router": "5.7.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "11.0.4",
@@ -43,7 +43,7 @@
     "vite-plugin-webfont-dl": "3.14.1",
     "vitest": "5.1.2",
     "vue": "3.5.47",
-    "vue-router": "5.6.1",
+    "vue-router": "5.7.0",
     "vue-tsc": "3.4.1"
   },
   "files": [
