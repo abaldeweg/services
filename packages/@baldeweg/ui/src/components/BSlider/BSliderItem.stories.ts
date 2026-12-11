@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BSliderItem from "./BSliderItem.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BSliderItem,
   argTypes: {
     size: {
@@ -10,12 +10,9 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BSliderItem>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Base: Story = {
+export const Base = meta.story({
   args: {
     size: "m",
   },
@@ -26,9 +23,9 @@ export const Base: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const ExtraSmall: Story = {
+export const ExtraSmall = meta.story({
   args: {
     size: "xs",
   },
@@ -39,9 +36,9 @@ export const ExtraSmall: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const Small: Story = {
+export const Small = meta.story({
   args: {
     size: "s",
   },
@@ -52,9 +49,9 @@ export const Small: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const Medium: Story = {
+export const Medium = meta.story({
   args: {
     size: "m",
   },
@@ -65,9 +62,9 @@ export const Medium: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const Large: Story = {
+export const Large = meta.story({
   args: {
     size: "l",
   },
@@ -78,9 +75,9 @@ export const Large: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const ExtraLarge: Story = {
+export const ExtraLarge = meta.story({
   args: {
     size: "xl",
   },
@@ -91,9 +88,9 @@ export const ExtraLarge: Story = {
     },
     template: '<BSliderItem v-bind="args">Slider Item Content</BSliderItem>',
   }),
-}
+})
 
-export const WithCustomContent: Story = {
+export const WithCustomContent = meta.story({
   args: {
     size: "m",
   },
@@ -111,4 +108,4 @@ export const WithCustomContent: Story = {
       </BSliderItem>
     `,
   }),
-}
+})

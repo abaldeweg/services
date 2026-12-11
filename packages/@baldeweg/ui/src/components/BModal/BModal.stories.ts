@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BModal from "./BModal.vue"
 import BMaterialIcon from "../BMaterialIcon/BMaterialIcon.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BModal,
   argTypes: {
     modelValue: { control: "boolean" },
@@ -10,12 +10,9 @@ const meta = {
     closeButton: { control: "boolean" },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BModal>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Base: Story = {
+export const Base = meta.story({
   render: (args) => ({
     components: { BModal, BMaterialIcon },
     setup() {
@@ -40,9 +37,9 @@ export const Base: Story = {
     width: 600,
     closeButton: true,
   },
-}
+})
 
-export const Width: Story = {
+export const Width = meta.story({
   render: (args) => ({
     components: { BModal, BMaterialIcon },
     setup() {
@@ -67,9 +64,9 @@ export const Width: Story = {
     width: 900,
     closeButton: true,
   },
-}
+})
 
-export const Closable: Story = {
+export const Closable = meta.story({
   render: (args) => ({
     components: { BModal, BMaterialIcon },
     setup() {
@@ -94,4 +91,4 @@ export const Closable: Story = {
     width: 600,
     closeButton: true,
   },
-}
+})

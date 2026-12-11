@@ -34,7 +34,7 @@ func NewApp() (*App, error) {
 		return nil, fmt.Errorf("create server: %w", err)
 	}
 
-	handlers.NewDomainHandler(s).RegisterRoutes(srv.Router)
+	handlers.NewDomainHandler(s).RegisterRoutes(srv.Router())
 
 	return &App{Server: srv}, nil
 }

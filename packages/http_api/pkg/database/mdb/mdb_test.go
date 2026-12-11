@@ -18,11 +18,11 @@ func TestNewMDB(t *testing.T) {
 	if db.URI != uri {
 		t.Errorf("expected URI %q, got %q", uri, db.URI)
 	}
-	if db.Client != nil {
+	if db.client != nil {
 		t.Error("expected Client to be nil upon initialization")
 	}
-	if db.MDB != nil {
-		t.Error("expected MDB to be nil upon initialization")
+	if db.mdb != nil {
+		t.Error("expected mdb to be nil upon initialization")
 	}
 }
 
@@ -33,6 +33,14 @@ func TestConnect_InvalidURI(t *testing.T) {
 	err := db.Connect(ctx)
 	if err == nil {
 		t.Error("expected error for invalid URI, got nil")
+	}
+}
+
+func TestDatabaseFromURI_InvalidScheme(t *testing.T) {
+	for _, uri := range []string{"invalid", "http://localhost:27017/testdb", "localhost:27017/testdb"} {
+		if _, err := databaseFromURI(uri); err == nil {
+			t.Errorf("expected error for URI %q, got nil", uri)
+		}
 	}
 }
 
@@ -50,7 +58,7 @@ func TestConnect_AlreadyConnected(t *testing.T) {
 	ctx := context.Background()
 	db := NewMDB("mongodb://localhost:27017/testdb")
 
-	db.Client = &mongo.Client{}
+	db.client = &mongo.Client{}
 
 	err := db.Connect(ctx)
 	if err == nil {
@@ -69,11 +77,11 @@ func TestConnect_PingFailure(t *testing.T) {
 		t.Error("expected ping failure error for unreachable MongoDB host, got nil")
 	}
 
-	if db.Client != nil {
+	if db.client != nil {
 		t.Error("expected db.Client to be nil after ping failure")
 	}
-	if db.MDB != nil {
-		t.Error("expected db.MDB to be nil after ping failure")
+	if db.mdb != nil {
+		t.Error("expected db.mdb to be nil after ping failure")
 	}
 }
 

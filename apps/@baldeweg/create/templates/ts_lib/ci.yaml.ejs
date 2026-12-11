@@ -15,6 +15,10 @@ on:
             - "<%= outputDir %>/<%= name %>/**"
             - ".github/workflows/tests_<%= outputDir %>_<%= name %>.yaml"
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 permissions:
     contents: write
 

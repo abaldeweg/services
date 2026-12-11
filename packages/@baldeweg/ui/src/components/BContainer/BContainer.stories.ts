@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BContainer from "./BContainer.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BContainer,
   argTypes: {
     size: {
@@ -14,12 +14,9 @@ const meta = {
     },
   },
   tags: ["experimental"],
-} satisfies Meta<typeof BContainer>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Size: Story = {
+export const Size = meta.story({
   args: {
     size: "l",
     align: "left",
@@ -31,9 +28,9 @@ export const Size: Story = {
     },
     template: `<BContainer v-bind="args">This is content inside the container.</BContainer>`,
   }),
-}
+})
 
-export const Align: Story = {
+export const Align = meta.story({
   args: {
     size: "l",
     align: "right",
@@ -45,4 +42,4 @@ export const Align: Story = {
     },
     template: `<BContainer v-bind="args">This is content inside the container.</BContainer>`,
   }),
-}
+})

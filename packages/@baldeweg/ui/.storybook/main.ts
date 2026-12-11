@@ -1,6 +1,5 @@
-import type { StorybookConfig } from "@storybook/vue3-vite"
-
-const config: StorybookConfig = {
+import { defineMain } from "@storybook/vue3-vite/node"
+export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.ts"],
   addons: [
     "@storybook/addon-a11y",
@@ -11,5 +10,4 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
-}
-export default config
+})

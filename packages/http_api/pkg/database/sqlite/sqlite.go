@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"io/fs"
+	"strings"
 
 	"github.com/abaldeweg/services/packages/http_api/pkg/database/migration"
 
@@ -16,20 +17,19 @@ const migrationsDir = "migrations"
 // DB struct holds the configuration and internal state for the SQLite database connection.
 type DB struct {
 	URI    string
-	Client *sql.DB
+	client *sql.DB
 }
 
 // NewSQLite initializes a new SQLite database instance with URI.
 func NewSQLite(uri string) *DB {
 	return &DB{
-		URI:    uri,
-		Client: nil,
+		URI: uri,
 	}
 }
 
 // Connect establishes the connection to the SQLite database.
 func (db *DB) Connect(ctx context.Context) error {
-	if db.Client != nil {
+	if db.client != nil {
 		return fmt.Errorf("sqlite: connection already established")
 	}
 
@@ -38,14 +38,23 @@ func (db *DB) Connect(ctx context.Context) error {
 		return fmt.Errorf("sqlite open failed: %w", err)
 	}
 
+	if isInMemory(db.URI) {
+		conn.SetMaxOpenConns(1)
+	}
+
 	if err := conn.PingContext(ctx); err != nil {
 		_ = conn.Close()
 		return fmt.Errorf("sqlite ping failed: %w", err)
 	}
 
-	db.Client = conn
+	db.client = conn
 
 	return nil
+}
+
+// Client returns the underlying *sql.DB, or nil if not connected.
+func (db *DB) Client() *sql.DB {
+	return db.client
 }
 
 // ConnectAndMigrate establishes the connection to the SQLite database
@@ -65,7 +74,7 @@ func (db *DB) ConnectAndMigrate(SQLiteMigrations fs.FS) error {
 // Migrate applies the migrations loaded from the provided filesystem
 // that have not yet been applied.
 func (db *DB) Migrate(ctx context.Context, fsys fs.FS) error {
-	if db.Client == nil {
+	if db.client == nil {
 		return fmt.Errorf("sqlite client is not connected")
 	}
 
@@ -113,12 +122,17 @@ func (db *DB) Migrate(ctx context.Context, fsys fs.FS) error {
 
 // Close closes the database connection.
 func (db *DB) Close() error {
-	if db.Client != nil {
-		err := db.Client.Close()
-		db.Client = nil
+	if db.client != nil {
+		err := db.client.Close()
+		db.client = nil
 		return err
 	}
 	return nil
+}
+
+// isInMemory reports whether the URI refers to an in-memory database.
+func isInMemory(uri string) bool {
+	return strings.Contains(uri, ":memory:") || strings.Contains(uri, "mode=memory")
 }
 
 // filterPending returns the subset of migrations whose Version is not yet present in applied.
@@ -139,13 +153,13 @@ func (db *DB) ensureMigrationsTable(ctx context.Context) error {
 	applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );`
 
-	_, err := db.Client.ExecContext(ctx, stmt)
+	_, err := db.client.ExecContext(ctx, stmt)
 	return err
 }
 
 // appliedMigrations returns the set of migration versions already recorded in schema_migrations.
 func (db *DB) appliedMigrations(ctx context.Context) (map[int64]bool, error) {
-	rows, err := db.Client.QueryContext(ctx, "SELECT version FROM schema_migrations")
+	rows, err := db.client.QueryContext(ctx, "SELECT version FROM schema_migrations")
 	if err != nil {
 		return nil, err
 	}
@@ -168,7 +182,7 @@ func (db *DB) appliedMigrations(ctx context.Context) (map[int64]bool, error) {
 // applyMigration runs a single migration's statements and records it in
 // schema_migrations. On any failure the transaction is rolled back.
 func (db *DB) applyMigration(ctx context.Context, m migration.Migration) error {
-	tx, err := db.Client.BeginTx(ctx, nil)
+	tx, err := db.client.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("begin transaction failed: %w", err)
 	}

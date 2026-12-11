@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 
 import BCode from "./BCode.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BCode,
   tags: ["beta"],
   argTypes: {
@@ -11,13 +11,10 @@ const meta = {
       description: "The content to be displayed inside the code block",
     },
   },
-} satisfies Meta<typeof BCode>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const General: Story = {
+export const General = meta.story({
   args: {
     default: 'const example = "test";\nconsole.log(example);',
   },
-}
+})
