@@ -1,0 +1,48 @@
+name: CI domains
+
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            - main
+        paths:
+            - "apps/domains/**"
+            - ".github/workflows/ci_domains.yaml"
+    pull_request:
+        branches:
+            - main
+        paths:
+            - "apps/domains/**"
+            - ".github/workflows/ci_domains.yaml"
+
+permissions:
+    contents: write
+
+jobs:
+    golangci-lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-go@v6
+              with:
+                  go-version: "1.27"
+            - name: Run golangci-lint
+              uses: golangci/golangci-lint-action@v9
+              with:
+                  version: ${{ env.GOLANGCI_LINT_VERSION }}
+                  working-directory: ./apps/domains
+    unit-tests:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+            - name: Set up Go
+              uses: actions/setup-go@v6
+              with:
+                  go-version: "1.27"
+            - name: Install dependencies
+              working-directory: ./apps/domains
+              run: go mod tidy
+            - name: Run tests
+              working-directory: ./apps/domains
+              run: go test ./...
