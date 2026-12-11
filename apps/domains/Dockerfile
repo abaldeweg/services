@@ -7,7 +7,7 @@ WORKDIR /app
 
 COPY . .
 RUN go mod download && go mod verify
-RUN go build -v -o /app/apps/dist/domains ./apps/domains/app/main.go
+RUN go build -v -o /app/apps/dist/domains ./apps/domains
 
 # Production stage
 FROM alpine:3.24 AS prod
