@@ -1,0 +1,31 @@
+name: Release domains
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Name of the tag to create"
+        required: true
+
+permissions: {}
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked]
+      - name: Set up Git user
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+      - name: Set the tag
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: git tag -a "apps/domains/v${TAG_NAME}" -m "Version apps/domains/v${TAG_NAME}"
+      - name: Push the tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: git push origin "apps/domains/v${TAG_NAME}"
