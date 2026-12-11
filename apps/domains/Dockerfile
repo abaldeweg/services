@@ -10,7 +10,7 @@ RUN go mod download && go mod verify
 RUN go build -v -o /app/dist/domains .
 
 # Production stage
-FROM alpine:3.24 AS prod
+FROM alpine:3.25 AS prod
 
 RUN adduser -D -u 10001 appuser
 
