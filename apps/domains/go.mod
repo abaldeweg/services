@@ -3,7 +3,7 @@ module github.com/abaldeweg/services/apps/domains
 go 1.27.0
 
 require (
-	github.com/abaldeweg/services/packages/http_api v0.0.0-00010101000000-000000000000
+	github.com/abaldeweg/services/packages/http_api v0.2.0
 	github.com/gin-gonic/gin v1.12.0
 )
 
@@ -51,5 +51,3 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )
-
-replace github.com/abaldeweg/services/packages/http_api => ../../packages/http_api
