@@ -1,4 +1,4 @@
-module github.com/abaldeweg/services/apps/domain
+module github.com/abaldeweg/services/apps/domains
 
 go 1.27.0
 

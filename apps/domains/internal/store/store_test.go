@@ -21,7 +21,7 @@ func TestInitCreatesEmptyFileAndKeepsExisting(t *testing.T) {
 		t.Fatalf("expected empty list, got %+v", domains)
 	}
 
-	custom := []byte(`[{"name":"example.org","location":"Home"}]`)
+	custom := []byte(`[{"name":"localhost","location":"Home"}]`)
 	if err := os.WriteFile(path, custom, 0o644); err != nil {
 		t.Fatalf("write custom file: %v", err)
 	}
@@ -32,7 +32,7 @@ func TestInitCreatesEmptyFileAndKeepsExisting(t *testing.T) {
 	if err != nil {
 		t.Fatalf("List() after re-init: %v", err)
 	}
-	if len(domains) != 1 || domains[0].Name != "example.org" {
+	if len(domains) != 1 || domains[0].Name != "localhost" {
 		t.Fatalf("existing file was overwritten: %+v", domains)
 	}
 }

@@ -4,8 +4,8 @@ import (
 	"context"
 	"log"
 
-	"github.com/abaldeweg/services/apps/domain/internal/handlers"
-	"github.com/abaldeweg/services/apps/domain/internal/store"
+	"github.com/abaldeweg/services/apps/domains/internal/handlers"
+	"github.com/abaldeweg/services/apps/domains/internal/store"
 	"github.com/abaldeweg/services/packages/http_api/pkg/config"
 	"github.com/abaldeweg/services/packages/http_api/pkg/server"
 )

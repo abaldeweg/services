@@ -3,7 +3,7 @@ package handlers
 import (
 	"net/http"
 
-	"github.com/abaldeweg/services/apps/domain/internal/store"
+	"github.com/abaldeweg/services/apps/domains/internal/store"
 	"github.com/gin-gonic/gin"
 )
 
