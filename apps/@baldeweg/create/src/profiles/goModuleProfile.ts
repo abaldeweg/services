@@ -54,11 +54,7 @@ export const goModuleProfile: Profile = {
       )
     }
 
-    const dirs = [
-      ".github",
-      ".github/workflows",
-      `${outputDir}/${name}`,
-    ]
+    const dirs = [".github", ".github/workflows", `${outputDir}/${name}`]
     for (const path of dirs) {
       await createDir(path, { recursive: true })
     }
