@@ -7,7 +7,7 @@ WORKDIR /app
 
 COPY . .
 RUN go mod download && go mod verify
-RUN go build -v -o /app/apps/dist/<%= name %> ./apps/<%= name %>/app/main.go
+RUN go build -v -o /app/dist/<%= name %> .
 
 # Production stage
 FROM alpine:3.25 AS prod
@@ -16,7 +16,7 @@ RUN adduser -D -u 10001 appuser
 
 WORKDIR /app
 
-COPY --from=builder --chown=appuser:appuser /app/apps/dist/<%= name %> .
+COPY --from=builder --chown=appuser:appuser /app/dist/<%= name %> .
 
 USER appuser
 
