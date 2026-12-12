@@ -1,16 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BForm from "./BForm.vue"
 
-const meta = {
+const meta = preview.meta({
   title: "Components/BForm",
   component: BForm,
   tags: ["beta"],
-} satisfies Meta<typeof BForm>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Full: Story = {
+export const Full = meta.story({
   render: () => ({
     components: { BForm },
     template: `
@@ -23,4 +20,4 @@ export const Full: Story = {
       </BForm>
     `,
   }),
-}
+})

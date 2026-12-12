@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BDropdown from "./BDropdown.vue"
 import DropdownItem from "./BDropdownItem.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BDropdown,
   tags: ["experimental"],
   argTypes: {
@@ -18,10 +18,7 @@ const meta = {
       control: "boolean",
     },
   },
-} satisfies Meta<typeof BDropdown>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const dropdownTemplate = `
   <div style="display: flex; justify-content: center; align-items: center; min-height: 350px;">
@@ -38,7 +35,7 @@ const dropdownTemplate = `
   </div>
 `
 
-export const AlignBottom: Story = {
+export const AlignBottom = meta.story({
   args: {
     align: "bottom",
   },
@@ -49,9 +46,9 @@ export const AlignBottom: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})
 
-export const AlignTop: Story = {
+export const AlignTop = meta.story({
   args: {
     align: "top",
   },
@@ -62,9 +59,9 @@ export const AlignTop: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})
 
-export const AlignLeft: Story = {
+export const AlignLeft = meta.story({
   args: {
     align: "left",
   },
@@ -75,9 +72,9 @@ export const AlignLeft: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})
 
-export const AlignRight: Story = {
+export const AlignRight = meta.story({
   args: {
     align: "right",
   },
@@ -88,9 +85,9 @@ export const AlignRight: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})
 
-export const PositionMouse: Story = {
+export const PositionMouse = meta.story({
   args: {
     position: "mouse",
   },
@@ -101,9 +98,9 @@ export const PositionMouse: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})
 
-export const KeepOpen: Story = {
+export const KeepOpen = meta.story({
   args: {
     keepOpen: true,
   },
@@ -114,4 +111,4 @@ export const KeepOpen: Story = {
     },
     template: dropdownTemplate,
   }),
-}
+})

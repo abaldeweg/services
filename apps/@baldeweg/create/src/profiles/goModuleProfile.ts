@@ -1,6 +1,5 @@
 import { existsSync } from "fs"
 import { text, select } from "@clack/prompts"
-import { stringify } from "yaml"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
 import { create as createFile } from "../utils/file.js"
@@ -51,17 +50,11 @@ export const goModuleProfile: Profile = {
 
     if (await existsPkg(".", name)) {
       throw new Error(
-        `A package with the name ${name} already exists! Can't have have a package with same name in any of the packages dirs.`,
+        `A package with the name ${name} already exists! Can't create a package with same name in any of the packages dirs.`,
       )
     }
 
-    const dirs = [
-      ".github",
-      ".github/workflows",
-      `${outputDir}/${name}`,
-      `${outputDir}/${name}/cmd`,
-      `${outputDir}/${name}/internal`,
-    ]
+    const dirs = [".github", ".github/workflows", `${outputDir}/${name}`]
     for (const path of dirs) {
       await createDir(path, { recursive: true })
     }
@@ -72,55 +65,11 @@ export const goModuleProfile: Profile = {
 
     await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
-    if (outputDir === "apps") {
-      await createFile(
-        `${outputDir}/${name}`,
-        "openapi.yaml",
-        stringify({
-          openapi: "3.0.0",
-          info: {
-            title: name,
-            version: "v1",
-            description: `OpenAPI specification for ${name}.`,
-          },
-          servers: [
-            {
-              url: "http://localhost:8080",
-            },
-          ],
-          tags: [
-            {
-              name: "example",
-              description: `Example`,
-            },
-          ],
-          paths: {},
-          components: {
-            securitySchemes: {
-              bearerAuth: {
-                type: "http",
-                scheme: "bearer",
-                bearerFormat: "JWT",
-              },
-            },
-            schemas: {},
-          },
-          security: [
-            {
-              bearerAuth: [],
-            },
-          ],
-        }) + "\n",
-      )
-    }
-
     await runCommand(
       "go",
       ["mod", "init", String(options.importPath)],
       `${outputDir}/${name}`,
     )
-
-    await createFile(`${outputDir}/${name}`, "go.sum", "")
 
     if (outputDir === "apps") {
       await renderTemplate(
@@ -141,14 +90,6 @@ export const goModuleProfile: Profile = {
       `.github/workflows/ci_${name}.yaml`,
       { outputDir, name },
     )
-
-    if (outputDir === "apps") {
-      await renderTemplate(
-        "go/cloudbuild.yaml.ejs",
-        `${outputDir}/${name}/cloudbuild.yaml`,
-        { name },
-      )
-    }
 
     if (!existsSync("go.work")) {
       await runCommand("go", ["work", "init", `${outputDir}/${name}`])

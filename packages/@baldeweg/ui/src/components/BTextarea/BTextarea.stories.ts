@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite"
+import preview from "../../../.storybook/preview"
 import BTextarea from "./BTextarea.vue"
 
-const meta = {
+const meta = preview.meta({
   component: BTextarea,
   parameters: {
     docs: {
@@ -20,12 +20,9 @@ const meta = {
     hideLabel: { control: "boolean" },
     help: { control: "text" },
   },
-} satisfies Meta<typeof BTextarea>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Base: Story = {
+export const Base = meta.story({
   args: {
     modelValue: "This is some sample text for the textarea.",
     name: "textarea",
@@ -41,4 +38,4 @@ export const Base: Story = {
     },
     template: `<BTextarea v-bind="args" />`,
   }),
-}
+})

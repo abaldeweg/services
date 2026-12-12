@@ -1,9 +1,12 @@
-import type { Preview, StoryFn } from "@storybook/vue3-vite"
-import { setup } from "@storybook/vue3-vite"
+import type { Component } from "vue"
+import { setup, definePreview } from "@storybook/vue3-vite"
 import { createRouter, createMemoryHistory } from "vue-router"
 import BApp from "../src/components/BApp/BApp.vue"
 import { registerPlugins } from "../src/plugins"
 import "../src/globals.css"
+import addonA11y from "@storybook/addon-a11y"
+import addonDocs from "@storybook/addon-docs"
+import * as storybookAddonTagBadges from "storybook-addon-tag-badges/preview"
 
 const mockRouter = createRouter({
   history: createMemoryHistory(),
@@ -18,7 +21,13 @@ setup((app) => {
   app.use(mockRouter)
 })
 
-const preview: Preview = {
+export default definePreview({
+  decorators: [
+    (story) => ({
+      components: { story: story as unknown as Component, BApp },
+      template: "<BApp><story /></BApp>",
+    }),
+  ],
   parameters: {
     controls: {
       matchers: {
@@ -37,13 +46,5 @@ const preview: Preview = {
     },
   },
   tags: ["autodocs"],
-}
-
-export const decorators = [
-  (story: StoryFn) => ({
-    components: { story, BApp },
-    template: "<BApp><story /></BApp>",
-  }),
-]
-
-export default preview
+  addons: [addonA11y(), addonDocs(), storybookAddonTagBadges],
+})
