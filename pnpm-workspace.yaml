@@ -1,5 +1,6 @@
 packages:
     - apps/@baldeweg/create/
     - packages/@baldeweg/ui/
+    - packages/test/
 allowBuilds:
     esbuild: true
