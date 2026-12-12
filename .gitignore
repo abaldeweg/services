@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 *storybook.log
 storybook-static
+apps/@baldeweg/create/docs/

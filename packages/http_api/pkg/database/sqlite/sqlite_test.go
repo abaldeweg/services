@@ -148,7 +148,7 @@ func TestSQLite_InMemory_SharesSingleConnection(t *testing.T) {
 		_ = db.Close()
 	}()
 
-	if _, err := db.Client.ExecContext(ctx, "CREATE TABLE t (id INT)"); err != nil {
+	if _, err := db.Client().ExecContext(ctx, "CREATE TABLE t (id INT)"); err != nil {
 		t.Fatalf("failed to create table: %v", err)
 	}
 
@@ -159,7 +159,7 @@ func TestSQLite_InMemory_SharesSingleConnection(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			var n int
-			if err := db.Client.QueryRowContext(ctx, "SELECT COUNT(*) FROM t").Scan(&n); err != nil {
+			if err := db.Client().QueryRowContext(ctx, "SELECT COUNT(*) FROM t").Scan(&n); err != nil {
 				errs <- err
 			}
 		}()
