@@ -38,7 +38,7 @@
     "vite-plugin-pwa": "1.1.0",
     "vite-plugin-vue-devtools": "8.0.5",
     "vite-plugin-webfont-dl": "3.11.1",
-    "vitest": "4.0.8",
+    "vitest": "4.1.11",
     "vue-i18n": "11.1.12",
     "vue-tsc": "3.1.3"
   },
