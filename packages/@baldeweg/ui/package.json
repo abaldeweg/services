@@ -20,7 +20,7 @@
     "vue-router": "5.7.1"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "11.0.4",
+    "@storybook/addon-a11y": "11.0.5",
     "@storybook/addon-docs": "11.0.5",
     "@storybook/vue3-vite": "11.0.5",
     "@tailwindcss/vite": "4.3.5",
