@@ -87,7 +87,11 @@ export const baseProfile: Profile = {
 
     await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
 
-    await renderTemplate("base/.prettierignore.ejs", ".prettierignore")
+    await createFile(
+      ".",
+      ".prettierignore",
+      ["pnpm-lock.yaml", "*.md", "dist/"].join("\n") + "\n",
+    )
 
     await createFile(
       ".",
