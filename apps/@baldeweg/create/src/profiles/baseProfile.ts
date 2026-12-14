@@ -121,15 +121,15 @@ export const baseProfile: Profile = {
       "renovate.json",
       JSON.stringify(
         {
-          extends: ["config:base", ":disableDependencyDashboard"],
+          $schema: "https://docs.renovatebot.com/renovate-schema.json",
+          extends: ["config:recommended", ":disableDependencyDashboard"],
           platformAutomerge: false,
           minimumReleaseAge: "1 day",
           minimumReleaseAgeBehaviour: "timestamp-optional",
           packageRules: [
             {
-              updateTypes: ["patch"],
+              matchUpdateTypes: ["patch"],
               automerge: true,
-              requiredStatusChecks: ["ci/tests"],
             },
           ],
         },
