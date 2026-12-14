@@ -68,6 +68,21 @@ export const baseProfile: Profile = {
       ) + "\n",
     )
 
+    await runCommand("pnpm", [
+      "add",
+      "-D",
+      "@baldeweg/create",
+      "@eslint/js",
+      "@vitest/eslint-plugin",
+      "@vue/eslint-config-typescript",
+      "eslint",
+      "eslint-config-prettier",
+      "eslint-plugin-import",
+      "eslint-plugin-vue",
+      "globals",
+      "typescript-eslint",
+    ])
+
     await renderTemplate("base/.gitignore.ejs", ".gitignore")
 
     await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
@@ -128,20 +143,5 @@ export const baseProfile: Profile = {
     )
 
     await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
-
-    await runCommand("pnpm", [
-      "add",
-      "-D",
-      "@baldeweg/create",
-      "@eslint/js",
-      "@vitest/eslint-plugin",
-      "@vue/eslint-config-typescript",
-      "eslint",
-      "eslint-config-prettier",
-      "eslint-plugin-import",
-      "eslint-plugin-vue",
-      "globals",
-      "typescript-eslint",
-    ])
   },
 }
