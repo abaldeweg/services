@@ -1,6 +1,5 @@
 import { log, text } from "@clack/prompts"
 import { stringify } from "yaml"
-import { create as createDir } from "../utils/dir.js"
 import { create as createFile } from "../utils/file.js"
 import { render as renderTemplate } from "../utils/template.js"
 import type { Profile } from "../types/types.js"
@@ -37,52 +36,7 @@ export const baseProfile: Profile = {
     return { name, description, license }
   },
   run: async (options) => {
-    const dirs = ["apps", "packages", "notebooks", "scripts"]
-    for (const path of dirs) {
-      await createDir(path, { recursive: true })
-    }
-
     await createFile(".", "README.md", `# ${options.name}`)
-
-    await createFile(
-      ".",
-      "renovate.json",
-      JSON.stringify(
-        {
-          extends: ["config:base", ":disableDependencyDashboard"],
-          platformAutomerge: false,
-          minimumReleaseAge: "1 day",
-          minimumReleaseAgeBehaviour: "timestamp-optional",
-          packageRules: [
-            {
-              updateTypes: ["patch"],
-              automerge: true,
-              requiredStatusChecks: ["ci/tests"],
-            },
-          ],
-        },
-        null,
-        2,
-      ) + "\n",
-    )
-
-    await createFile(
-      ".",
-      "knip.json",
-      JSON.stringify(
-        {
-          $schema: "https://unpkg.com/knip@5/schema.json",
-          workspaces: {
-            "apps/**": {},
-            "packages/**": {},
-          },
-          ignoreDependencies: ["vue-tsc"],
-          ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
-        },
-        null,
-        2,
-      ) + "\n",
-    )
 
     await createFile(".", "LICENSE", "")
     log.info(
@@ -117,7 +71,18 @@ export const baseProfile: Profile = {
       ) + "\n",
     )
 
+    await createFile(
+      ".",
+      "pnpm-workspace.yaml",
+      stringify({
+        packages: [],
+      }) + "\n",
+    )
+
+    await renderTemplate("base/.gitignore.ejs", ".gitignore")
+
     await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
+
     await renderTemplate("base/.prettierignore.ejs", ".prettierignore")
 
     await createFile(
@@ -133,16 +98,46 @@ export const baseProfile: Profile = {
       ) + "\n",
     )
 
-    await renderTemplate("base/.gitignore.ejs", ".gitignore")
-
-    await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
+    await createFile(
+      ".",
+      "knip.json",
+      JSON.stringify(
+        {
+          $schema: "https://unpkg.com/knip@5/schema.json",
+          workspaces: {
+            "apps/**": {},
+            "packages/**": {},
+          },
+          ignoreDependencies: ["vue-tsc"],
+          ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
+        },
+        null,
+        2,
+      ) + "\n",
+    )
 
     await createFile(
       ".",
-      "pnpm-workspace.yaml",
-      stringify({
-        packages: [],
-      }) + "\n",
+      "renovate.json",
+      JSON.stringify(
+        {
+          extends: ["config:base", ":disableDependencyDashboard"],
+          platformAutomerge: false,
+          minimumReleaseAge: "1 day",
+          minimumReleaseAgeBehaviour: "timestamp-optional",
+          packageRules: [
+            {
+              updateTypes: ["patch"],
+              automerge: true,
+              requiredStatusChecks: ["ci/tests"],
+            },
+          ],
+        },
+        null,
+        2,
+      ) + "\n",
     )
+
+    await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
   },
 }
