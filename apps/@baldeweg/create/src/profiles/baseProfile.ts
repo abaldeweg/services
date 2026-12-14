@@ -46,6 +46,14 @@ export const baseProfile: Profile = {
 
     await createFile(
       ".",
+      "pnpm-workspace.yaml",
+      stringify({
+        packages: [],
+      }) + "\n",
+    )
+
+    await createFile(
+      ".",
       "package.json",
       JSON.stringify(
         {
@@ -58,14 +66,6 @@ export const baseProfile: Profile = {
         null,
         2,
       ) + "\n",
-    )
-
-    await createFile(
-      ".",
-      "pnpm-workspace.yaml",
-      stringify({
-        packages: [],
-      }) + "\n",
     )
 
     await renderTemplate("base/.gitignore.ejs", ".gitignore")
