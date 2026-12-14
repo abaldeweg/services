@@ -83,7 +83,18 @@ export const baseProfile: Profile = {
       "typescript-eslint",
     ])
 
-    await renderTemplate("base/.gitignore.ejs", ".gitignore")
+    await createFile(
+      ".",
+      ".gitignore",
+      [
+        "node_modules/",
+        "dist/",
+        "test-results/",
+        "playwright-report/",
+        "__pycache__/",
+        ".venv/",
+      ].join("\n") + "\n",
+    )
 
     await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
 
