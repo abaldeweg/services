@@ -76,7 +76,6 @@ export const baseProfile: Profile = {
       "@vitest/eslint-plugin",
       "@vue/eslint-config-typescript",
       "eslint",
-      "eslint-config-prettier",
       "eslint-plugin-import",
       "eslint-plugin-vue",
       "globals",
