@@ -1,5 +1,6 @@
 import { log, text } from "@clack/prompts"
 import { stringify } from "yaml"
+import { run as runCommand } from "../utils/command.js"
 import { create as createFile } from "../utils/file.js"
 import { render as renderTemplate } from "../utils/template.js"
 import type { Profile } from "../types/types.js"
@@ -53,18 +54,6 @@ export const baseProfile: Profile = {
           description: options.description,
           type: "module",
           license: options.license,
-          devDependencies: {
-            "@baldeweg/create": "0.3.0",
-            "@eslint/js": "9.39.2",
-            "@vitest/eslint-plugin": "1.6.6",
-            "@vue/eslint-config-typescript": "14.6.0",
-            eslint: "9.39.2",
-            "eslint-config-prettier": "10.1.8",
-            "eslint-plugin-import": "2.32.0",
-            "eslint-plugin-vue": "10.7.0",
-            globals: "17.0.0",
-            "typescript-eslint": "8.53.0",
-          },
         },
         null,
         2,
@@ -139,5 +128,20 @@ export const baseProfile: Profile = {
     )
 
     await renderTemplate("base/.editorconfig.ejs", ".editorconfig")
+
+    await runCommand("pnpm", [
+      "add",
+      "-D",
+      "@baldeweg/create@latest",
+      "@eslint/js@latest",
+      "@vitest/eslint-plugin@latest",
+      "@vue/eslint-config-typescript@latest",
+      "eslint@latest",
+      "eslint-config-prettier@latest",
+      "eslint-plugin-import@latest",
+      "eslint-plugin-vue@latest",
+      "globals@latest",
+      "typescript-eslint@latest",
+    ])
   },
 }
