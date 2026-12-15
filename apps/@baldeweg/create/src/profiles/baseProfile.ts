@@ -1,5 +1,4 @@
 import { log, text } from "@clack/prompts"
-import { stringify } from "yaml"
 import { run as runCommand } from "../utils/command.js"
 import { create as createFile } from "../utils/file.js"
 import { render as renderTemplate } from "../utils/template.js"
@@ -42,14 +41,6 @@ export const baseProfile: Profile = {
     await createFile(".", "LICENSE", "")
     log.info(
       "Created LICENSE file, please update it with the correct license text. https://opensource.org/licenses",
-    )
-
-    await createFile(
-      ".",
-      "pnpm-workspace.yaml",
-      stringify({
-        packages: [],
-      }) + "\n",
     )
 
     await createFile(
