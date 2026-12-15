@@ -1,5 +1,6 @@
 import { constants } from "node:fs"
 import {
+  access,
   copyFile as copyFileAsync,
   readFile,
   writeFile,
@@ -8,6 +9,18 @@ import { join } from "path"
 import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getSourcePath, getTargetPath } from "./paths.js"
+
+/**
+ * Checks whether a file exists in `dir`.
+ */
+export const exists = async (dir: string, name: string): Promise<boolean> => {
+  try {
+    await access(getTargetPath(join(dir, name)))
+    return true
+  } catch {
+    return false
+  }
+}
 
 /**
  * Reads the content of a file.

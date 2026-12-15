@@ -2,8 +2,11 @@ import { text, select } from "@clack/prompts"
 import { parse, stringify } from "yaml"
 import { run as runCommand } from "../utils/command.js"
 import { create as createDir } from "../utils/dir.js"
-import { create as createFile, read as readFile } from "../utils/file.js"
-import { UtilError } from "../utils/errors.js"
+import {
+  create as createFile,
+  exists as existsFile,
+  read as readFile,
+} from "../utils/file.js"
 import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
 import { slug } from "../utils/string.js"
 import { render as renderTemplate } from "../utils/template.js"
@@ -158,12 +161,15 @@ export const tsLibProfile: Profile = {
       { name, outputDir },
     )
 
-    let workspace: { packages?: string[] } = {}
-    try {
-      workspace = parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
-    } catch (err) {
-      if (!(err instanceof UtilError && err.code === "ENOENT")) throw err
+    if (!(await existsFile(".", "pnpm-workspace.yaml"))) {
+      await createFile(
+        ".",
+        "pnpm-workspace.yaml",
+        stringify({ packages: [] }) + "\n",
+      )
     }
+    const workspace: { packages?: string[] } =
+      parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
     await createFile(
       ".",
       "pnpm-workspace.yaml",
