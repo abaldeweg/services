@@ -105,13 +105,15 @@
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.3, 0, 0.2, 1);
 
-    --default-transition-duration: 200ms;
-    --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+    --duration-m: 200ms;
 
     /* Semantic */
     --color-primary-900: #c1571a;
     --color-primary-500: #e9915d;
     --color-primary-100: #f3c2a5;
+
+    --default-transition-duration: var(--duration-m);
+    --default-transition-timing-function: var(--ease-in-out);
 
     --font-weight-normal: 500;
     --font-weight-bold: 900;
