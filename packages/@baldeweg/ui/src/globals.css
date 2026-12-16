@@ -50,9 +50,6 @@
     --text-2xl: 1.6rem;
     --text-3xl: 1.8rem;
 
-    --font-weight-normal: 500;
-    --font-weight-bold: 900;
-
     --tracking-s: -0.025em;
     --tracking-m: 0em;
     --tracking-l: 0.025em;
@@ -115,6 +112,9 @@
     --color-primary-900: #c1571a;
     --color-primary-500: #e9915d;
     --color-primary-100: #f3c2a5;
+
+    --font-weight-normal: 500;
+    --font-weight-bold: 900;
 }
 
 @media (prefers-color-scheme: dark) {
