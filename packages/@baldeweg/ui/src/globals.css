@@ -4,16 +4,13 @@
 @theme {
     --*: initial;
 
+    /* Primitives */
     --color-neutral-950: #292929;
     --color-neutral-800: #525252;
     --color-neutral-600: #858585;
     --color-neutral-400: #a3a3a3;
     --color-neutral-200: #d6d6d6;
     --color-neutral-100: #ffffff;
-
-    --color-primary-900: #c1571a;
-    --color-primary-500: #e9915d;
-    --color-primary-100: #f3c2a5;
 
     --color-red-900: #ed0c0c;
     --color-red-500: #ff7373;
@@ -53,9 +50,6 @@
     --text-2xl: 1.6rem;
     --text-3xl: 1.8rem;
 
-    --font-weight-normal: 500;
-    --font-weight-bold: 900;
-
     --tracking-s: -0.025em;
     --tracking-m: 0em;
     --tracking-l: 0.025em;
@@ -85,8 +79,6 @@
     --text-shadow-m: 0px 2px 2px rgb(0 0 0 / 0.5);
     --text-shadow-l: 0px 3px 3px rgb(0 0 0 / 0.5);
 
-    --animate-spin: spin 2s linear infinite;
-
     @keyframes spin {
         to {
             transform: rotate(360deg);
@@ -111,22 +103,31 @@
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.3, 0, 0.2, 1);
 
-    --default-transition-duration: 200ms;
-    --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+    --duration-m: 200ms;
+
+    /* Semantic */
+    --color-primary-900: #c1571a;
+    --color-primary-500: #e9915d;
+    --color-primary-100: #f3c2a5;
+
+    --default-transition-duration: var(--duration-m);
+    --default-transition-timing-function: var(--ease-in-out);
+
+    --animate-spin: spin 2s linear infinite;
+
+    --font-weight-normal: 500;
+    --font-weight-bold: 900;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
+        /* Primitives */
         --color-neutral-950: #ffffff;
         --color-neutral-800: #d6d6d6;
         --color-neutral-600: #a3a3a3;
         --color-neutral-400: #858585;
         --color-neutral-200: #525252;
         --color-neutral-100: #292929;
-
-        --color-primary-900: #f3c2a5;
-        --color-primary-500: #e9915d;
-        --color-primary-100: #c1571a;
 
         --color-red-900: #f65a5a;
         --color-red-500: #ff7373;
@@ -140,6 +141,11 @@
         --color-blue-900: #1793ff;
         --color-blue-500: #85b4ff;
         --color-blue-100: #0074d9;
+
+        /* Semantics */
+        --color-primary-900: #f3c2a5;
+        --color-primary-500: #e9915d;
+        --color-primary-100: #c1571a;
     }
 }
 
