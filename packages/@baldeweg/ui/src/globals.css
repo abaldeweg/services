@@ -79,8 +79,6 @@
     --text-shadow-m: 0px 2px 2px rgb(0 0 0 / 0.5);
     --text-shadow-l: 0px 3px 3px rgb(0 0 0 / 0.5);
 
-    --animate-spin: spin 2s linear infinite;
-
     @keyframes spin {
         to {
             transform: rotate(360deg);
@@ -114,6 +112,8 @@
 
     --default-transition-duration: var(--duration-m);
     --default-transition-timing-function: var(--ease-in-out);
+
+    --animate-spin: spin 2s linear infinite;
 
     --font-weight-normal: 500;
     --font-weight-bold: 900;
