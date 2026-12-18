@@ -49,7 +49,7 @@ onUnmounted(() => {
   <div class="slider relative w-full" ref="slider">
     <BMaterialIcon
       class="slider_arrow_left absolute"
-      color="var(--color-neutral-100)"
+      color="var(--color-on-surface-higher)"
       :size="40"
       hover
       @click="scroll(-200)"
@@ -62,7 +62,7 @@ onUnmounted(() => {
     </div>
     <BMaterialIcon
       class="slider_arrow_right absolute"
-      color="var(--color-neutral-100)"
+      color="var(--color-on-surface-higher)"
       :size="40"
       hover
       @click="scroll(200)"
@@ -87,7 +87,7 @@ onUnmounted(() => {
   justify-content: center;
   width: 40px;
   height: 80px;
-  background: var(--color-neutral-800);
+  background: var(--color-surface-higher);
   z-index: 1;
   user-select: none;
   transform: translateY(-50%);
@@ -112,6 +112,6 @@ onUnmounted(() => {
 
 .slider_arrow_left:focus,
 .slider_arrow_right:focus {
-  outline: 3px solid var(--color-blue-900);
+  outline: 3px solid var(--color-focus);
 }
 </style>

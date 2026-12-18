@@ -15,19 +15,19 @@ const showAlert = ref<boolean>(false)
 
 const typeClass = computed<Record<string, boolean>>(
   (): Record<string, boolean> => ({
-    "border-red-900": props.type === "danger",
-    "text-red-900": props.type === "danger",
-    "border-yellow-900": props.type === "warning",
-    "text-yellow-900": props.type === "warning",
-    "border-green-900": props.type === "success",
-    "text-green-900": props.type === "success",
+    "border-error": props.type === "danger",
+    "text-error": props.type === "danger",
+    "border-warning": props.type === "warning",
+    "text-warning": props.type === "warning",
+    "border-success": props.type === "success",
+    "text-success": props.type === "success",
   }),
 )
 </script>
 
 <template>
   <div
-    class="gap-xl p-xl my-l rounded-m box-border flex border border-blue-900 text-blue-900"
+    class="gap-xl p-xl my-l rounded-m border-info text-info box-border flex border"
     :class="typeClass"
     v-if="!showAlert"
   >

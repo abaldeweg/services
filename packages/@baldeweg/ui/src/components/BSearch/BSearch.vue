@@ -33,13 +33,13 @@ const emit = defineEmits<{
 
 <template>
   <form
-    class="search small:flex rounded-m block grow items-center border border-neutral-400"
-    :class="{ 'border-primary-900': branded }"
+    class="search small:flex rounded-m border-outline block grow items-center border"
+    :class="{ 'border-primary': branded }"
     @submit.prevent="emit('submit', $event)"
   >
     <input
       type="search"
-      class="search_input small:w-auto p-m pl-l m-none text-m rounded-m w-full grow border-none bg-neutral-100 font-sans text-neutral-950 outline-none"
+      class="search_input small:w-auto p-m pl-l m-none text-m rounded-m bg-surface text-on-surface w-full grow border-none font-sans outline-none"
       :placeholder="placeholder"
       :value="modelValue"
       :autofocus="focus"
@@ -51,8 +51,8 @@ const emit = defineEmits<{
     <div class="small:w-auto w-full text-right">
       <button
         type="reset"
-        class="py-m px-l m-none cursor-pointer border-none bg-transparent text-neutral-400"
-        :class="{ 'text-primary-900': branded }"
+        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        :class="{ 'text-primary': branded }"
         @click="emit('reset')"
         v-if="reset"
       >
@@ -62,8 +62,8 @@ const emit = defineEmits<{
       </button>
       <button
         type="button"
-        class="py-m px-l m-none cursor-pointer border-none bg-transparent text-neutral-400"
-        :class="{ 'text-primary-900': branded }"
+        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        :class="{ 'text-primary': branded }"
         @click="emit('filter')"
         v-if="filter"
       >
@@ -72,8 +72,8 @@ const emit = defineEmits<{
         </BMaterialIcon>
       </button>
       <button
-        class="py-m px-l m-none cursor-pointer border-none bg-transparent text-neutral-400"
-        :class="{ 'text-primary-900': branded }"
+        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        :class="{ 'text-primary': branded }"
       >
         <BMaterialIcon
           :size="22"

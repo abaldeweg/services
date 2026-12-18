@@ -26,14 +26,14 @@ const slots = useSlots()
   <div
     class="list my-xl mx-none flex transition duration-300 ease-in-out"
     :class="{
-      'hover:cursor-pointer hover:bg-neutral-200': hover,
+      'hover:bg-surface-container hover:cursor-pointer': hover,
     }"
   >
     <div
       v-if="slots.media"
       class="list_media py-l px-none pr-xl"
       :class="{
-        'cursor-pointer hover:bg-neutral-200': hover,
+        'hover:bg-surface-container cursor-pointer': hover,
         'w-[200px]': mediaSize === 'landscape',
         'w-[100px]': mediaSize === 'portrait',
         'list_avatar h-[50px] w-[50px] rounded-full': mediaSize === 'avatar',
@@ -46,7 +46,7 @@ const slots = useSlots()
     <div
       class="list_content py-l px-none grow"
       :class="{
-        'border-b border-neutral-200': divider,
+        'border-outline-low border-b': divider,
       }"
     >
       <RouterLink :to="route" v-if="route">
@@ -77,9 +77,9 @@ const slots = useSlots()
 
     <div
       v-if="slots.text"
-      class="list_text py-l px-none pl-xl text-primary-900 text-right font-bold"
+      class="list_text py-l px-none pl-xl text-primary text-right font-bold"
       :class="{
-        'border-b border-neutral-200': divider,
+        'border-outline-low border-b': divider,
       }"
       :style="{ width: textWidth }"
     >
@@ -90,7 +90,7 @@ const slots = useSlots()
       v-if="slots.controls"
       class="list_controls py-l px-none pl-xl text-right"
       :class="{
-        'border-b border-neutral-200': divider,
+        'border-outline-low border-b': divider,
       }"
       :style="{ width: controlsWidth }"
     >
@@ -113,6 +113,6 @@ const slots = useSlots()
 
 .list_content a,
 .list_content a:hover {
-  color: var(--color-neutral-950) !important;
+  color: var(--color-on-surface) !important;
 }
 </style>

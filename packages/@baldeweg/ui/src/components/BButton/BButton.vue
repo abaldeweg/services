@@ -49,31 +49,32 @@ const emit = defineEmits<{
 .btn_primary {
   outline: 0;
   border: 0;
-  background: var(--color-primary-900);
+  background: var(--color-primary);
   padding: 6px 11px;
-  color: var(--color-neutral-100);
+  color: var(--color-on-primary);
   opacity: 1;
   transition: background 0.3s;
 }
 
 .btn_primary:hover,
 .btn_primary:focus {
-  color: var(--color-neutral-100);
-  background: var(--color-primary-500);
+  color: var(--color-on-primary);
+  background: var(--color-primary-hover);
 }
 
 .btn_primary_danger {
-  background: var(--color-red-900);
+  background: var(--color-error);
+  color: var(--color-on-error);
 }
 
 .btn_primary_danger:hover,
 .btn_primary_danger:focus {
-  background: var(--color-red-500);
+  background: var(--color-error-hover);
 }
 
 .btn_primary[disabled],
 .btn_primary[disabled]:hover {
-  background: var(--color-neutral-600);
+  background: var(--color-disabled);
   cursor: default;
 }
 
@@ -84,35 +85,35 @@ const emit = defineEmits<{
 /* Outline */
 .btn_outline {
   outline: 0;
-  border: 1px solid var(--color-primary-900);
-  background: var(--color-neutral-100);
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
   padding: 5px 10px;
-  color: var(--color-primary-900);
+  color: var(--color-primary);
   transition: background 0.2s;
 }
 
 .btn_outline:hover,
 .btn_outline:focus {
-  background: var(--color-primary-100);
-  color: var(--color-primary-900);
+  background: var(--color-primary-container);
+  color: var(--color-primary);
 }
 
 .btn_outline_danger {
-  border-color: var(--color-red-900);
-  color: var(--color-red-900);
+  border-color: var(--color-error);
+  color: var(--color-error);
 }
 
 .btn_outline_danger:hover,
 .btn_outline_danger:focus {
-  color: var(--color-red-900);
-  background: var(--color-red-100);
+  color: var(--color-error);
+  background: var(--color-error-hover);
 }
 
 .btn_outline[disabled],
 .btn_outline[disabled]:hover {
   background: transparent;
-  border: 1px solid var(--color-neutral-600);
-  color: var(--color-neutral-600);
+  border: 1px solid var(--color-disabled);
+  color: var(--color-disabled);
   cursor: default;
 }
 
@@ -124,18 +125,18 @@ const emit = defineEmits<{
 .btn_text {
   border: 0;
   background: transparent;
-  color: var(--color-primary-900);
+  color: var(--color-primary);
   padding: 5px 10px;
 }
 
 .btn_text_danger,
 .btn_text_danger:hover {
-  color: var(--color-red-900);
+  color: var(--color-error);
 }
 
 .btn_text[disabled],
 .btn_text[disabled]:hover {
-  color: var(--color-neutral-600);
+  color: var(--color-disabled);
   cursor: default;
 }
 </style>

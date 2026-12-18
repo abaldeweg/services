@@ -21,12 +21,12 @@ const close = () => {
 <template>
   <div v-if="props.modelValue" class="top-none left-none fixed z-5 w-full">
     <div
-      class="top-none left-none fixed h-full w-full bg-neutral-100 opacity-80"
+      class="top-none left-none bg-surface fixed h-full w-full opacity-80"
       @click="close"
     />
 
     <div
-      class="my-2xl rounded-m relative mx-auto box-border max-w-[600px] border border-neutral-200 bg-neutral-100"
+      class="my-2xl rounded-m border-outline-low bg-surface relative mx-auto box-border max-w-[600px] border"
     >
       <div class="p-xl">
         <slot />
