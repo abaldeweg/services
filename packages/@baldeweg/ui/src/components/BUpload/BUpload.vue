@@ -19,8 +19,8 @@ const isDragging = ref<boolean>(false)
 
 <template>
   <div
-    class="hover:border-primary-900 rounded-m relative h-[300px] border border-neutral-200"
-    :class="{ 'border-primary-900': isDragging }"
+    class="hover:border-primary rounded-m border-outline-low relative h-[300px] border"
+    :class="{ 'border-primary': isDragging }"
   >
     <p class="absolute top-[50%] w-full -translate-y-1/2 text-center">
       {{ text }}
