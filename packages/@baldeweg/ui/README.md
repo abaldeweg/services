@@ -47,29 +47,30 @@ The defaults for CSS properties can be overridden.
 
 ```css
 :root {
-    --primitive-color-neutral-900: #292929;
-    --primitive-color-neutral-800: #525252;
-    --primitive-color-neutral-600: #858585;
-    --primitive-color-neutral-400: #a3a3a3;
-    --primitive-color-neutral-200: #d6d6d6;
-    --primitive-color-neutral-100: #ffffff;
+    /* Low numbers are dark, high numbers are light. */
+    --primitive-color-neutral-100: #292929;
+    --primitive-color-neutral-200: #525252;
+    --primitive-color-neutral-400: #858585;
+    --primitive-color-neutral-600: #a3a3a3;
+    --primitive-color-neutral-800: #d6d6d6;
+    --primitive-color-neutral-900: #ffffff;
 
-    --primitive-color-orange-900: #7a3210;
+    --primitive-color-orange-100: #7a3210;
     --primitive-color-orange-500: #c1571a;
-    --primitive-color-orange-100: #f3c2a5;
+    --primitive-color-orange-900: #f3c2a5;
 
-    --primitive-color-red-900: #8a0808;
+    --primitive-color-red-100: #8a0808;
     --primitive-color-red-500: #ed0c0c;
-    --primitive-color-red-100: #f65a5a;
-    --primitive-color-green-900: #005c00;
+    --primitive-color-red-900: #f65a5a;
+    --primitive-color-green-100: #005c00;
     --primitive-color-green-500: #008a00;
-    --primitive-color-green-100: #60f060;
-    --primitive-color-yellow-900: #4a2f03;
+    --primitive-color-green-900: #60f060;
+    --primitive-color-yellow-100: #4a2f03;
     --primitive-color-yellow-500: #774b06;
-    --primitive-color-yellow-100: #cccc00;
-    --primitive-color-blue-900: #004a8c;
+    --primitive-color-yellow-900: #cccc00;
+    --primitive-color-blue-100: #004a8c;
     --primitive-color-blue-500: #0074d9;
-    --primitive-color-blue-100: #1793ff;
+    --primitive-color-blue-900: #1793ff;
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
