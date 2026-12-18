@@ -37,40 +37,112 @@
     --*: initial;
 
     /* Semantic */
-    --color-surface: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
-    --color-on-surface: light-dark(var(--primitive-color-neutral-100), var(--primitive-color-neutral-900));
-    --color-on-surface-low: light-dark(var(--primitive-color-neutral-400), var(--primitive-color-neutral-600));
+    --color-surface: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
+    --color-on-surface: light-dark(
+        var(--primitive-color-neutral-100),
+        var(--primitive-color-neutral-900)
+    );
+    --color-on-surface-low: light-dark(
+        var(--primitive-color-neutral-400),
+        var(--primitive-color-neutral-600)
+    );
 
-    --color-on-surface-high: light-dark(var(--primitive-color-neutral-200), var(--primitive-color-neutral-800));
-    --color-on-surface-higher: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
-    --color-surface-higher: light-dark(var(--primitive-color-neutral-100), var(--primitive-color-neutral-900));
+    --color-on-surface-high: light-dark(
+        var(--primitive-color-neutral-200),
+        var(--primitive-color-neutral-800)
+    );
+    --color-on-surface-higher: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
+    --color-surface-higher: light-dark(
+        var(--primitive-color-neutral-100),
+        var(--primitive-color-neutral-900)
+    );
 
-    --color-surface-container: light-dark(var(--primitive-color-neutral-800), var(--primitive-color-neutral-200));
+    --color-surface-container: light-dark(
+        var(--primitive-color-neutral-800),
+        var(--primitive-color-neutral-200)
+    );
 
-    --color-outline: light-dark(var(--primitive-color-neutral-600), var(--primitive-color-neutral-400));
-    --color-outline-low: light-dark(var(--primitive-color-neutral-800), var(--primitive-color-neutral-200));
+    --color-outline: light-dark(
+        var(--primitive-color-neutral-600),
+        var(--primitive-color-neutral-400)
+    );
+    --color-outline-low: light-dark(
+        var(--primitive-color-neutral-800),
+        var(--primitive-color-neutral-200)
+    );
 
-    --color-disabled: light-dark(var(--primitive-color-neutral-400), var(--primitive-color-neutral-600));
+    --color-disabled: light-dark(
+        var(--primitive-color-neutral-400),
+        var(--primitive-color-neutral-600)
+    );
 
-    --color-primary: light-dark(var(--primitive-color-orange-500), var(--primitive-color-orange-900));
-    --color-on-primary: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
-    --color-primary-hover: light-dark(var(--primitive-color-orange-100), var(--primitive-color-orange-900));
-    --color-primary-container: light-dark(var(--primitive-color-orange-900), var(--primitive-color-orange-500));
+    --color-primary: light-dark(
+        var(--primitive-color-orange-500),
+        var(--primitive-color-orange-900)
+    );
+    --color-on-primary: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
+    --color-primary-hover: light-dark(
+        var(--primitive-color-orange-100),
+        var(--primitive-color-orange-900)
+    );
+    --color-primary-container: light-dark(
+        var(--primitive-color-orange-900),
+        var(--primitive-color-orange-500)
+    );
 
-    --color-error: light-dark(var(--primitive-color-red-500), var(--primitive-color-red-900));
-    --color-on-error: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
-    --color-error-hover: light-dark(var(--primitive-color-red-100), var(--primitive-color-red-900));
+    --color-error: light-dark(
+        var(--primitive-color-red-500),
+        var(--primitive-color-red-900)
+    );
+    --color-on-error: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
+    --color-error-hover: light-dark(
+        var(--primitive-color-red-100),
+        var(--primitive-color-red-900)
+    );
 
-    --color-success: light-dark(var(--primitive-color-green-500), var(--primitive-color-green-900));
-    --color-on-success: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
+    --color-success: light-dark(
+        var(--primitive-color-green-500),
+        var(--primitive-color-green-900)
+    );
+    --color-on-success: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
 
-    --color-warning: light-dark(var(--primitive-color-yellow-500), var(--primitive-color-yellow-900));
-    --color-on-warning: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
+    --color-warning: light-dark(
+        var(--primitive-color-yellow-500),
+        var(--primitive-color-yellow-900)
+    );
+    --color-on-warning: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
 
-    --color-info: light-dark(var(--primitive-color-blue-500), var(--primitive-color-blue-900));
-    --color-on-info: light-dark(var(--primitive-color-neutral-900), var(--primitive-color-neutral-100));
+    --color-info: light-dark(
+        var(--primitive-color-blue-500),
+        var(--primitive-color-blue-900)
+    );
+    --color-on-info: light-dark(
+        var(--primitive-color-neutral-900),
+        var(--primitive-color-neutral-100)
+    );
 
-    --color-focus: light-dark(var(--primitive-color-blue-500), var(--primitive-color-blue-900));
+    --color-focus: light-dark(
+        var(--primitive-color-blue-500),
+        var(--primitive-color-blue-900)
+    );
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
