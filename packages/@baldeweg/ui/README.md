@@ -54,8 +54,8 @@ The defaults for CSS properties can be overridden.
     --primitive-color-neutral-200: #d6d6d6;
     --primitive-color-neutral-100: #ffffff;
 
-    --primitive-color-orange-900: #c1571a;
-    --primitive-color-orange-500: #e9915d;
+    --primitive-color-orange-900: #7a3210;
+    --primitive-color-orange-500: #c1571a;
     --primitive-color-orange-100: #f3c2a5;
 
     --primitive-color-red-900: #8a0808;

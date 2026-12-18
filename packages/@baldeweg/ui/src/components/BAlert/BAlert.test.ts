@@ -33,6 +33,8 @@ describe("BAlert", () => {
       },
     })
     expect(wrapper.classes()).toContain("text-error")
+    expect(wrapper.classes()).toContain("border-error")
+    expect(wrapper.classes()).not.toContain("border-info")
   })
 
   it("sets alert_warning class", () => {
