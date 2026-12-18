@@ -10,8 +10,8 @@
     --primitive-color-neutral-200: #d6d6d6;
     --primitive-color-neutral-100: #ffffff;
 
-    --primitive-color-orange-900: #c1571a;
-    --primitive-color-orange-500: #e9915d;
+    --primitive-color-orange-900: #7a3210;
+    --primitive-color-orange-500: #c1571a;
     --primitive-color-orange-100: #f3c2a5;
 
     --primitive-color-red-900: #8a0808;
@@ -50,9 +50,9 @@
 
     --color-disabled: var(--primitive-color-neutral-600);
 
-    --color-primary: var(--primitive-color-orange-900);
+    --color-primary: var(--primitive-color-orange-500);
     --color-on-primary: var(--primitive-color-neutral-100);
-    --color-primary-hover: var(--primitive-color-orange-500);
+    --color-primary-hover: var(--primitive-color-orange-900);
     --color-primary-container: var(--primitive-color-orange-100);
 
     --color-error: var(--primitive-color-red-500);
@@ -168,8 +168,8 @@
         --primitive-color-neutral-200: #525252;
         --primitive-color-neutral-100: #292929;
 
-        --primitive-color-orange-900: #f3c2a5;
-        --primitive-color-orange-500: #e9915d;
+        --primitive-color-orange-900: #e9915d;
+        --primitive-color-orange-500: #f3c2a5;
         --primitive-color-orange-100: #c1571a;
 
         --primitive-color-red-900: #ff7373;
