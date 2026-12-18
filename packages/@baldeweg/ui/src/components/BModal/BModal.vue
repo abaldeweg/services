@@ -49,15 +49,15 @@ onBeforeUnmount((): void => {
 <template>
   <div v-if="modelValue" class="top-none left-none fixed z-4 w-full">
     <div
-      class="top-none left-none fixed h-full w-full bg-neutral-100 opacity-80"
+      class="top-none left-none bg-surface fixed h-full w-full opacity-80"
       @click="close"
     />
 
     <div
-      class="my-2xl rounded-m relative mx-auto box-border flex h-[calc(100vh-120px)] flex-col border border-neutral-200 bg-neutral-100"
+      class="my-2xl rounded-m border-outline-low bg-surface relative mx-auto box-border flex h-[calc(100vh-120px)] flex-col border"
       :style="{ maxWidth: width + 'px' }"
     >
-      <div class="py-m px-xl flex items-center border-b border-neutral-200">
+      <div class="py-m px-xl border-outline-low flex items-center border-b">
         <h2 class="text-m m-none grow font-sans font-normal" v-if="slots.title">
           <slot name="title" />
         </h2>
@@ -70,7 +70,7 @@ onBeforeUnmount((): void => {
         <slot />
       </div>
 
-      <div class="p-xl border-t border-neutral-200" v-if="slots.footer">
+      <div class="p-xl border-outline-low border-t" v-if="slots.footer">
         <slot name="footer" />
       </div>
     </div>

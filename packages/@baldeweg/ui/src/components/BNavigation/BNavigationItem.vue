@@ -35,16 +35,16 @@ const isActive = computed<boolean>(() => {
 
 const borderClasses = computed(() => {
   return {
-    primary: "border border-primary-100",
-    neutral: "border border-neutral-200",
+    primary: "border border-primary-container",
+    neutral: "border border-outline-low",
     none: "",
   }[props.border]
 })
 
 const backgroundClasses = computed(() => {
   return {
-    primary: "bg-primary-100",
-    neutral: "bg-neutral-200",
+    primary: "bg-primary-container",
+    neutral: "bg-surface-container",
     none: "",
   }[props.background]
 })
@@ -61,19 +61,19 @@ const handleNavigation = (event: Event): void => {
 
 <template>
   <li
-    class="navigation_item m-none rounded-m block text-neutral-950 transition duration-300 ease-in-out hover:bg-neutral-200"
+    class="navigation_item m-none rounded-m text-on-surface hover:bg-surface-container block transition duration-300 ease-in-out"
     :class="[
       borderClasses,
       backgroundClasses,
-      isActive && 'bg-neutral-200',
-      background === 'neutral' && isActive && 'bg-primary-100',
-      background === 'neutral' && 'hover:bg-primary-100',
+      isActive && 'bg-surface-container',
+      background === 'neutral' && isActive && 'bg-primary-container',
+      background === 'neutral' && 'hover:bg-primary-container',
     ]"
   >
     <a
       :href="href"
       @click="handleNavigation"
-      class="navigation_link gap-xl py-m px-xl flex flex-row text-neutral-950 no-underline"
+      class="navigation_link gap-xl py-m px-xl text-on-surface flex flex-row no-underline"
       :class="[direction === 'vertical' && 'flex-col items-center']"
       rel="noopener noreferrer"
     >
@@ -91,7 +91,7 @@ const handleNavigation = (event: Event): void => {
         <slot />
       </span>
 
-      <span class="navigation_badge text-neutral-950" v-if="badge">
+      <span class="navigation_badge text-on-surface" v-if="badge">
         {{ badge }}
       </span>
     </a>

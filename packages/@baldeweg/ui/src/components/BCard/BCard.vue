@@ -59,13 +59,13 @@ withDefaults(defineProps<Props>(), {
 
 <style scoped>
 .card_outlined {
-  border: 2px solid var(--color-neutral-200);
+  border: 2px solid var(--color-outline-low);
 }
 .card_filled {
-  background: var(--color-neutral-200);
+  background: var(--color-surface-container);
 }
 .card_image {
-  background: var(--color-neutral-200);
+  background: var(--color-surface-container);
   width: 100%;
   line-height: 0;
 }
@@ -77,22 +77,22 @@ withDefaults(defineProps<Props>(), {
 }
 .card_title,
 .card_title a {
-  color: var(--color-neutral-950);
+  color: var(--color-on-surface);
 }
 .card_title:hover,
 .card_title a:hover {
-  color: var(--color-neutral-600);
+  color: var(--color-on-surface-low);
 }
 .card_subtitle,
 .card_subtitle a,
 .card_subtitle a:hover {
-  color: var(--color-neutral-600);
+  color: var(--color-on-surface-low);
   font-size: 1.2rem;
 }
 .card_text,
 .card_text a,
 .card_text a:hover {
-  color: var(--color-neutral-950);
+  color: var(--color-on-surface);
 }
 .card_actions {
   text-align: right;

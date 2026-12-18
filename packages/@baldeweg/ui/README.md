@@ -47,29 +47,29 @@ The defaults for CSS properties can be overridden.
 
 ```css
 :root {
-    --color-neutral-950: #292929;
-    --color-neutral-800: #525252;
-    --color-neutral-600: #858585;
-    --color-neutral-400: #a3a3a3;
-    --color-neutral-200: #d6d6d6;
-    --color-neutral-100: #ffffff;
+    --primitive-color-neutral-900: #292929;
+    --primitive-color-neutral-800: #525252;
+    --primitive-color-neutral-600: #858585;
+    --primitive-color-neutral-400: #a3a3a3;
+    --primitive-color-neutral-200: #d6d6d6;
+    --primitive-color-neutral-100: #ffffff;
 
-    --color-primary-900: #c1571a;
-    --color-primary-500: #e9915d;
-    --color-primary-100: #f3c2a5;
+    --primitive-color-orange-900: #c1571a;
+    --primitive-color-orange-500: #e9915d;
+    --primitive-color-orange-100: #f3c2a5;
 
-    --color-red-900: #ed0c0c;
-    --color-red-500: #ff7373;
-    --color-red-100: #f65a5a;
-    --color-green-900: #008a00;
-    --color-green-500: #8bff8b;
-    --color-green-100: #60f060;
-    --color-yellow-900: #774b06;
-    --color-yellow-500: #f8eb8c;
-    --color-yellow-100: #cccc00;
-    --color-blue-900: #0074d9;
-    --color-blue-500: #85b4ff;
-    --color-blue-100: #1793ff;
+    --primitive-color-red-900: #8a0808;
+    --primitive-color-red-500: #ed0c0c;
+    --primitive-color-red-100: #f65a5a;
+    --primitive-color-green-900: #005c00;
+    --primitive-color-green-500: #008a00;
+    --primitive-color-green-100: #60f060;
+    --primitive-color-yellow-900: #4a2f03;
+    --primitive-color-yellow-500: #774b06;
+    --primitive-color-yellow-100: #cccc00;
+    --primitive-color-blue-900: #004a8c;
+    --primitive-color-blue-500: #0074d9;
+    --primitive-color-blue-100: #1793ff;
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
@@ -167,7 +167,7 @@ Most of the [Tailwind utility classes](https://tailwindcss.com/docs/) are availa
 
 ### Colors and Sizes
 
-- Colors: `neutral` with the shades `950`, `800`, `600`, `400`, `200`, `100` and `primary`, `red`, `green`, `yellow`, `blue`, with the shades `900`, `500` and `100`
+- Colors: semantic tokens `surface`, `surface-container`, `surface-higher`, `on-surface-higher`, `on-surface`, `on-surface-high`, `on-surface-low`, `outline`, `outline-low`, `disabled`, `primary`, `on-primary`, `primary-hover`, `primary-container`, `focus`, `error`, `on-error`, `error-hover`, `success`, `on-success`, `warning`, `on-warning`, `info`, `on-info`
 - Fonts: `sans`, `serif`, `mono`
 - Font Weight: `normal`, `bold`
 - Spacing: `none`, `s`, `m`, `l`, `xl`, `2xl`
@@ -182,18 +182,18 @@ Most of the [Tailwind utility classes](https://tailwindcss.com/docs/) are availa
 
 ### States
 
-States can be used by prefixing class names with the state and a colon, e.g. `hover:bg-primary-900`. This works for pseudo-classes, pseudo-elements, print and attribute selectors.
+States can be used by prefixing class names with the state and a colon, e.g. `hover:bg-primary`. This works for pseudo-classes, pseudo-elements, print and attribute selectors.
 
 Example for `:hover`:
 
 ```css
-hover: bg-primary-900;
+hover: bg-primary;
 ```
 
 Example for `::after`:
 
 ```css
-after: bg-primary-900;
+after: bg-primary;
 ```
 
 Example for print:
@@ -211,7 +211,7 @@ data-size:p-xl
 
 ### Breakpoints
 
-Breakpoints can be used by prefixing class names with the breakpoint name and a colon, e.g. `small:bg-primary-900`.
+Breakpoints can be used by prefixing class names with the breakpoint name and a colon, e.g. `small:bg-primary`.
 
 | Breakpoint | Min Width | Width for 16px Base Font Size |
 | ---------- | --------- | ----------------------------- |
@@ -220,7 +220,7 @@ Breakpoints can be used by prefixing class names with the breakpoint name and a 
 
 ### Container Queries
 
-Container queries can be used by adding class name `@container` to the container element. The items also need the `@` prefix and the size, e.g. `@medium:bg-primary-900`. A container name is defined by adding `/[NAME]` to the element's class, e.g. `@medium/[NAME]:bg-primary-900`.
+Container queries can be used by adding class name `@container` to the container element. The items also need the `@` prefix and the size, e.g. `@medium:bg-primary`. A container name is defined by adding `/[NAME]` to the element's class, e.g. `@medium/[NAME]:bg-primary`.
 
 | Container Name | Container Size | Width for 16px Base Font Size |
 | -------------- | -------------- | ----------------------------- |

@@ -10,7 +10,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div
-    class="border-t-primary-900 animate-spin rounded-full border-neutral-200"
+    class="border-t-primary border-outline-low animate-spin rounded-full"
     :class="{
       'h-xl w-xl border-2': size === 's',
       'h-[40px] w-[40px] border-4': size === 'm',

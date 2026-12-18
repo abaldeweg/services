@@ -1,29 +1,74 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* Primitives */
+:root {
+    --primitive-color-neutral-900: #292929;
+    --primitive-color-neutral-800: #525252;
+    --primitive-color-neutral-600: #858585;
+    --primitive-color-neutral-400: #a3a3a3;
+    --primitive-color-neutral-200: #d6d6d6;
+    --primitive-color-neutral-100: #ffffff;
+
+    --primitive-color-orange-900: #c1571a;
+    --primitive-color-orange-500: #e9915d;
+    --primitive-color-orange-100: #f3c2a5;
+
+    --primitive-color-red-900: #8a0808;
+    --primitive-color-red-500: #ed0c0c;
+    --primitive-color-red-100: #f65a5a;
+
+    --primitive-color-green-900: #005c00;
+    --primitive-color-green-500: #008a00;
+    --primitive-color-green-100: #60f060;
+
+    --primitive-color-yellow-900: #4a2f03;
+    --primitive-color-yellow-500: #774b06;
+    --primitive-color-yellow-100: #cccc00;
+
+    --primitive-color-blue-900: #004a8c;
+    --primitive-color-blue-500: #0074d9;
+    --primitive-color-blue-100: #1793ff;
+}
+
 @theme {
     --*: initial;
 
-    /* Primitives */
-    --color-neutral-950: #292929;
-    --color-neutral-800: #525252;
-    --color-neutral-600: #858585;
-    --color-neutral-400: #a3a3a3;
-    --color-neutral-200: #d6d6d6;
-    --color-neutral-100: #ffffff;
+    /* Semantic */
+    --color-surface: var(--primitive-color-neutral-100);
+    --color-on-surface: var(--primitive-color-neutral-900);
+    --color-on-surface-low: var(--primitive-color-neutral-600);
 
-    --color-red-900: #ed0c0c;
-    --color-red-500: #ff7373;
-    --color-red-100: #f65a5a;
-    --color-green-900: #008a00;
-    --color-green-500: #8bff8b;
-    --color-green-100: #60f060;
-    --color-yellow-900: #774b06;
-    --color-yellow-500: #f8eb8c;
-    --color-yellow-100: #cccc00;
-    --color-blue-900: #0074d9;
-    --color-blue-500: #85b4ff;
-    --color-blue-100: #1793ff;
+    --color-on-surface-high: var(--primitive-color-neutral-800);
+    --color-on-surface-higher: var(--primitive-color-neutral-100);
+    --color-surface-higher: var(--primitive-color-neutral-900);
+
+    --color-surface-container: var(--primitive-color-neutral-200);
+
+    --color-outline: var(--primitive-color-neutral-400);
+    --color-outline-low: var(--primitive-color-neutral-200);
+
+    --color-disabled: var(--primitive-color-neutral-600);
+
+    --color-primary: var(--primitive-color-orange-900);
+    --color-on-primary: var(--primitive-color-neutral-100);
+    --color-primary-hover: var(--primitive-color-orange-500);
+    --color-primary-container: var(--primitive-color-orange-100);
+
+    --color-error: var(--primitive-color-red-500);
+    --color-on-error: var(--primitive-color-neutral-100);
+    --color-error-hover: var(--primitive-color-red-900);
+
+    --color-success: var(--primitive-color-green-500);
+    --color-on-success: var(--primitive-color-neutral-100);
+
+    --color-warning: var(--primitive-color-yellow-500);
+    --color-on-warning: var(--primitive-color-neutral-100);
+
+    --color-info: var(--primitive-color-blue-500);
+    --color-on-info: var(--primitive-color-neutral-100);
+
+    --color-focus: var(--primitive-color-blue-500);
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
@@ -105,11 +150,6 @@
 
     --duration-m: 200ms;
 
-    /* Semantic */
-    --color-primary-900: #c1571a;
-    --color-primary-500: #e9915d;
-    --color-primary-100: #f3c2a5;
-
     --default-transition-duration: var(--duration-m);
     --default-transition-timing-function: var(--ease-in-out);
 
@@ -121,31 +161,29 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        /* Primitives */
-        --color-neutral-950: #ffffff;
-        --color-neutral-800: #d6d6d6;
-        --color-neutral-600: #a3a3a3;
-        --color-neutral-400: #858585;
-        --color-neutral-200: #525252;
-        --color-neutral-100: #292929;
+        --primitive-color-neutral-900: #ffffff;
+        --primitive-color-neutral-800: #d6d6d6;
+        --primitive-color-neutral-600: #a3a3a3;
+        --primitive-color-neutral-400: #858585;
+        --primitive-color-neutral-200: #525252;
+        --primitive-color-neutral-100: #292929;
 
-        --color-red-900: #f65a5a;
-        --color-red-500: #ff7373;
-        --color-red-100: #ed0c0c;
-        --color-green-900: #60f060;
-        --color-green-500: #8bff8b;
-        --color-green-100: #008a00;
-        --color-yellow-900: #cccc00;
-        --color-yellow-500: #f8eb8c;
-        --color-yellow-100: #774b06;
-        --color-blue-900: #1793ff;
-        --color-blue-500: #85b4ff;
-        --color-blue-100: #0074d9;
+        --primitive-color-orange-900: #f3c2a5;
+        --primitive-color-orange-500: #e9915d;
+        --primitive-color-orange-100: #c1571a;
 
-        /* Semantics */
-        --color-primary-900: #f3c2a5;
-        --color-primary-500: #e9915d;
-        --color-primary-100: #c1571a;
+        --primitive-color-red-900: #ff7373;
+        --primitive-color-red-500: #f65a5a;
+        --primitive-color-red-100: #ed0c0c;
+        --primitive-color-green-900: #8bff8b;
+        --primitive-color-green-500: #60f060;
+        --primitive-color-green-100: #008a00;
+        --primitive-color-yellow-900: #f8eb8c;
+        --primitive-color-yellow-500: #cccc00;
+        --primitive-color-yellow-100: #774b06;
+        --primitive-color-blue-900: #85b4ff;
+        --primitive-color-blue-500: #1793ff;
+        --primitive-color-blue-100: #0074d9;
     }
 }
 
@@ -153,9 +191,9 @@
     body {
         --masthead-top-height: 50px;
 
-        background: var(--color-neutral-100);
-        accent-color: var(--color-primary-900);
-        color: var(--color-neutral-950);
+        background: var(--color-surface);
+        accent-color: var(--color-primary);
+        color: var(--color-on-surface);
         font-family: var(--font-sans);
         padding: var(--spacing-none);
         margin: var(--spacing-none);
@@ -163,13 +201,13 @@
     }
 
     ::selection {
-        color: var(--color-neutral-100);
-        background: var(--color-primary-900);
+        color: var(--color-on-primary);
+        background: var(--color-primary);
     }
 
     ::-moz-selection {
-        color: var(--color-neutral-100);
-        background: var(--color-primary-900);
+        color: var(--color-on-primary);
+        background: var(--color-primary);
     }
 
     ::-webkit-scrollbar {
@@ -178,17 +216,17 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--color-neutral-600);
+        background: var(--color-on-surface-low);
         border-radius: var(--radius-full);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: var(--color-neutral-800);
+        background: var(--color-on-surface-high);
     }
 
     ::-webkit-scrollbar-track-piece {
-        border-left: 1px solid var(--color-neutral-200);
-        background: var(--color-neutral-100);
+        border-left: 1px solid var(--color-outline-low);
+        background: var(--color-surface);
     }
 
     img,
@@ -201,10 +239,10 @@
 
     .link,
     .link:hover {
-        color: var(--color-neutral-950);
+        color: var(--color-on-surface);
         text-decoration: underline;
         text-underline-offset: 3px;
-        text-decoration-color: var(--color-primary-900);
+        text-decoration-color: var(--color-primary);
     }
 
     .link:hover {
