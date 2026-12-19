@@ -55,9 +55,17 @@ The defaults for CSS properties can be overridden.
     --primitive-color-neutral-800: #d6d6d6;
     --primitive-color-neutral-900: #ffffff;
 
-    --primitive-color-orange-100: #7a3210;
-    --primitive-color-orange-500: #c1571a;
-    --primitive-color-orange-900: #f3c2a5;
+    --primitive-color-bamboo-50: oklch(0.959 0.019 29.546);
+    --primitive-color-bamboo-100: oklch(0.9 0.049 32.144);
+    --primitive-color-bamboo-200: oklch(0.81 0.104 36.179);
+    --primitive-color-bamboo-300: oklch(0.731 0.164 42.499);
+    --primitive-color-bamboo-400: oklch(0.652 0.172 45.661);
+    --primitive-color-bamboo-500: oklch(0.597 0.157 45.792);
+    --primitive-color-bamboo-600: oklch(0.52 0.136 46.054);
+    --primitive-color-bamboo-700: oklch(0.433 0.114 46.173);
+    --primitive-color-bamboo-800: oklch(0.338 0.089 45.678);
+    --primitive-color-bamboo-900: oklch(0.238 0.063 45.795);
+    --primitive-color-bamboo-950: oklch(0.18 0.048 44.712);
 
     --primitive-color-red-100: #8a0808;
     --primitive-color-red-500: #ed0c0c;
