@@ -12,9 +12,17 @@
     --b-color-neutral-800: oklch(87.61% 0.0001 271.152);
     --b-color-neutral-900: oklch(100% 0.00011 271.152);
 
-    --b-color-orange-100: oklch(41.226% 0.10998 42.651);
-    --b-color-orange-500: oklch(58.175% 0.15232 45.571);
-    --b-color-orange-900: oklch(85.019% 0.06854 52.076);
+    --b-color-orange-50: oklch(0.18 0.048 44.712);
+    --b-color-orange-100: oklch(0.238 0.063 45.795);
+    --b-color-orange-200: oklch(0.338 0.089 45.678);
+    --b-color-orange-300: oklch(0.433 0.114 46.173);
+    --b-color-orange-400: oklch(0.52 0.136 46.054);
+    --b-color-orange-500: oklch(0.597 0.157 45.792);
+    --b-color-orange-600: oklch(0.652 0.172 45.661);
+    --b-color-orange-700: oklch(0.731 0.164 42.499);
+    --b-color-orange-800: oklch(0.81 0.104 36.179);
+    --b-color-orange-900: oklch(0.9 0.049 32.144);
+    --b-color-orange-950: oklch(0.959 0.019 29.546);
 
     --b-color-red-100: oklch(40.167% 0.15925 28.479);
     --b-color-red-500: oklch(59.676% 0.24107 28.874);
@@ -91,11 +99,8 @@
         var(--b-color-neutral-100)
     );
     --color-primary-hover: light-dark(
-        var(--b-color-orange-100),
-        var(--b-color-orange-900)
-    );
-    --color-primary-container: light-dark(
-        var(--b-color-orange-900),
+        var(--b-color-orange-300),
+        var(--b-color-orange-900) var(--b-color-orange-900),
         var(--b-color-orange-500)
     );
 
