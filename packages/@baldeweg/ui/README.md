@@ -47,38 +47,37 @@ The defaults for CSS properties can be overridden.
 
 ```css
 :root {
-    /* Low numbers are dark, high numbers are light. */
-    --b-color-neutral-100: #292929;
-    --b-color-neutral-200: #525252;
-    --b-color-neutral-400: #858585;
-    --b-color-neutral-600: #a3a3a3;
-    --b-color-neutral-800: #d6d6d6;
-    --b-color-neutral-900: #ffffff;
+    --b-color-neutral-100: #ffffff;
+    --b-color-neutral-200: #d6d6d6;
+    --b-color-neutral-400: #a3a3a3;
+    --b-color-neutral-600: #858585;
+    --b-color-neutral-800: #525252;
+    --b-color-neutral-900: #292929;
 
-    --b-color-orange-50: oklch(0.18 0.048 44.712);
-    --b-color-orange-100: oklch(0.238 0.063 45.795);
-    --b-color-orange-200: oklch(0.338 0.089 45.678);
-    --b-color-orange-300: oklch(0.433 0.114 46.173);
-    --b-color-orange-400: oklch(0.52 0.136 46.054);
+    --b-color-orange-50: oklch(0.959 0.019 29.546);
+    --b-color-orange-100: oklch(0.9 0.049 32.144);
+    --b-color-orange-200: oklch(0.81 0.104 36.179);
+    --b-color-orange-300: oklch(0.731 0.164 42.499);
+    --b-color-orange-400: oklch(0.652 0.172 45.661);
     --b-color-orange-500: oklch(0.597 0.157 45.792);
-    --b-color-orange-600: oklch(0.652 0.172 45.661);
-    --b-color-orange-700: oklch(0.731 0.164 42.499);
-    --b-color-orange-800: oklch(0.81 0.104 36.179);
-    --b-color-orange-900: oklch(0.9 0.049 32.144);
-    --b-color-orange-950: oklch(0.959 0.019 29.546);
+    --b-color-orange-600: oklch(0.52 0.136 46.054);
+    --b-color-orange-700: oklch(0.433 0.114 46.173);
+    --b-color-orange-800: oklch(0.338 0.089 45.678);
+    --b-color-orange-900: oklch(0.238 0.063 45.795);
+    --b-color-orange-950: oklch(0.18 0.048 44.712);
 
-    --b-color-red-100: #8a0808;
+    --b-color-red-100: #f65a5a;
     --b-color-red-500: #ed0c0c;
-    --b-color-red-900: #f65a5a;
-    --b-color-green-100: #005c00;
+    --b-color-red-900: #8a0808;
+    --b-color-green-100: #60f060;
     --b-color-green-500: #008a00;
-    --b-color-green-900: #60f060;
-    --b-color-yellow-100: #4a2f03;
+    --b-color-green-900: #005c00;
+    --b-color-yellow-100: #cccc00;
     --b-color-yellow-500: #774b06;
-    --b-color-yellow-900: #cccc00;
-    --b-color-blue-100: #004a8c;
+    --b-color-yellow-900: #4a2f03;
+    --b-color-blue-100: #1793ff;
     --b-color-blue-500: #0074d9;
-    --b-color-blue-900: #1793ff;
+    --b-color-blue-900: #004a8c;
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
