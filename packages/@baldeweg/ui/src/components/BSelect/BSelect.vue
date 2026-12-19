@@ -97,7 +97,7 @@ watch(selected, (newValue) => {
       <div v-if="type === 'options'">
         <select
           v-model="selected"
-          class="select_input hover:border-primary focus:border-primary py-m p-l text-m m-none rounded-m border-outline bg-surface text-on-surface box-border w-full border hover:outline-0 focus:outline-0"
+          class="select_input focus:border-primary py-m p-l text-m m-none rounded-m border-outline bg-surface text-on-surface box-border w-full border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] hover:outline-0 focus:outline-0"
           :id="id"
           :name="name"
         >

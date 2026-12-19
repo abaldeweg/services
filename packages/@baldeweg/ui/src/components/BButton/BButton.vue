@@ -59,7 +59,10 @@ const emit = defineEmits<{
 .btn_primary:hover,
 .btn_primary:focus {
   color: var(--color-on-primary);
-  background: var(--color-primary-hover);
+  background: light-dark(
+    color-mix(in oklch, var(--color-primary) 80%, black),
+    color-mix(in oklch, var(--color-primary) 80%, white)
+  );
 }
 
 .btn_primary_danger {
@@ -69,7 +72,10 @@ const emit = defineEmits<{
 
 .btn_primary_danger:hover,
 .btn_primary_danger:focus {
-  background: var(--color-error-hover);
+  background: light-dark(
+    color-mix(in oklch, var(--color-error) 80%, black),
+    color-mix(in oklch, var(--color-error) 80%, white)
+  );
 }
 
 .btn_primary[disabled],
@@ -94,7 +100,10 @@ const emit = defineEmits<{
 
 .btn_outline:hover,
 .btn_outline:focus {
-  background: var(--color-primary-container);
+  background: light-dark(
+    color-mix(in oklch, var(--color-primary-container) 80%, black),
+    color-mix(in oklch, var(--color-primary-container) 80%, white)
+  );
   color: var(--color-primary);
 }
 
@@ -106,7 +115,10 @@ const emit = defineEmits<{
 .btn_outline_danger:hover,
 .btn_outline_danger:focus {
   color: var(--color-error);
-  background: var(--color-error-hover);
+  background: light-dark(
+    color-mix(in oklch, var(--color-error) 80%, black),
+    color-mix(in oklch, var(--color-error) 80%, white)
+  );
 }
 
 .btn_outline[disabled],

@@ -19,7 +19,7 @@ const isDragging = ref<boolean>(false)
 
 <template>
   <div
-    class="hover:border-primary rounded-m border-outline-low relative h-[300px] border"
+    class="rounded-m border-outline-low relative h-[300px] border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))]"
     :class="{ 'border-primary': isDragging }"
   >
     <p class="absolute top-[50%] w-full -translate-y-1/2 text-center">
