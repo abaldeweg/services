@@ -29,7 +29,7 @@ export default defineConfig(({ command }) => {
             type: "asset",
             fileName: "globals.css",
             source: fs.readFileSync(
-              path.resolve(__dirname, "src/globals.css"),
+              path.resolve(import.meta.dirname, "src/globals.css"),
               "utf-8",
             ),
           })
@@ -44,7 +44,7 @@ export default defineConfig(({ command }) => {
     build: {
       copyPublicDir: false,
       lib: {
-        entry: path.resolve(__dirname, "src/ui.js"),
+        entry: path.resolve(import.meta.dirname, "src/ui.js"),
         name: "ui",
         formats: ["es"],
         fileName: (format) => `ui.${format}.js`,
