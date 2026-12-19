@@ -5,40 +5,40 @@
 :root {
     color-scheme: light dark;
 
-    --primitive-color-neutral-100: oklch(28.094% 0.00003 271.152);
-    --primitive-color-neutral-200: oklch(43.861% 0.00005 271.152);
-    --primitive-color-neutral-400: oklch(61.671% 0.00007 271.152);
-    --primitive-color-neutral-600: oklch(71.547% 0.00008 271.152);
-    --primitive-color-neutral-800: oklch(87.61% 0.0001 271.152);
-    --primitive-color-neutral-900: oklch(100% 0.00011 271.152);
+    --b-color-neutral-100: oklch(28.094% 0.00003 271.152);
+    --b-color-neutral-200: oklch(43.861% 0.00005 271.152);
+    --b-color-neutral-400: oklch(61.671% 0.00007 271.152);
+    --b-color-neutral-600: oklch(71.547% 0.00008 271.152);
+    --b-color-neutral-800: oklch(87.61% 0.0001 271.152);
+    --b-color-neutral-900: oklch(100% 0.00011 271.152);
 
-    --primitive-color-orange-50: oklch(0.18 0.048 44.712);
-    --primitive-color-orange-100: oklch(0.238 0.063 45.795);
-    --primitive-color-orange-200: oklch(0.338 0.089 45.678);
-    --primitive-color-orange-300: oklch(0.433 0.114 46.173);
-    --primitive-color-orange-400: oklch(0.52 0.136 46.054);
-    --primitive-color-orange-500: oklch(0.597 0.157 45.792);
-    --primitive-color-orange-600: oklch(0.652 0.172 45.661);
-    --primitive-color-orange-700: oklch(0.731 0.164 42.499);
-    --primitive-color-orange-800: oklch(0.81 0.104 36.179);
-    --primitive-color-orange-900: oklch(0.9 0.049 32.144);
-    --primitive-color-orange-950: oklch(0.959 0.019 29.546);
+    --b-color-orange-50: oklch(0.18 0.048 44.712);
+    --b-color-orange-100: oklch(0.238 0.063 45.795);
+    --b-color-orange-200: oklch(0.338 0.089 45.678);
+    --b-color-orange-300: oklch(0.433 0.114 46.173);
+    --b-color-orange-400: oklch(0.52 0.136 46.054);
+    --b-color-orange-500: oklch(0.597 0.157 45.792);
+    --b-color-orange-600: oklch(0.652 0.172 45.661);
+    --b-color-orange-700: oklch(0.731 0.164 42.499);
+    --b-color-orange-800: oklch(0.81 0.104 36.179);
+    --b-color-orange-900: oklch(0.9 0.049 32.144);
+    --b-color-orange-950: oklch(0.959 0.019 29.546);
 
-    --primitive-color-red-100: oklch(40.167% 0.15925 28.479);
-    --primitive-color-red-500: oklch(59.676% 0.24107 28.874);
-    --primitive-color-red-900: oklch(67.44% 0.1916 23.77);
+    --b-color-red-100: oklch(40.167% 0.15925 28.479);
+    --b-color-red-500: oklch(59.676% 0.24107 28.874);
+    --b-color-red-900: oklch(67.44% 0.1916 23.77);
 
-    --primitive-color-green-100: oklch(41.137% 0.13997 142.511);
-    --primitive-color-green-500: oklch(54.884% 0.18674 142.511);
-    --primitive-color-green-900: oklch(84.712% 0.22333 143.308);
+    --b-color-green-100: oklch(41.137% 0.13997 142.511);
+    --b-color-green-500: oklch(54.884% 0.18674 142.511);
+    --b-color-green-900: oklch(84.712% 0.22333 143.308);
 
-    --primitive-color-yellow-100: oklch(33.002% 0.06767 73.243);
-    --primitive-color-yellow-500: oklch(45.254% 0.09519 70.119);
-    --primitive-color-yellow-900: oklch(81.816% 0.17829 109.783);
+    --b-color-yellow-100: oklch(33.002% 0.06767 73.243);
+    --b-color-yellow-500: oklch(45.254% 0.09519 70.119);
+    --b-color-yellow-900: oklch(81.816% 0.17829 109.783);
 
-    --primitive-color-blue-100: oklch(40.969% 0.12658 253.07);
-    --primitive-color-blue-500: oklch(56.22% 0.17735 253.727);
-    --primitive-color-blue-900: oklch(65.761% 0.18799 251.776);
+    --b-color-blue-100: oklch(40.969% 0.12658 253.07);
+    --b-color-blue-500: oklch(56.22% 0.17735 253.727);
+    --b-color-blue-900: oklch(65.761% 0.18799 251.776);
 }
 
 @theme {
@@ -46,111 +46,100 @@
 
     /* Semantic */
     --color-surface: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
     --color-on-surface: light-dark(
-        var(--primitive-color-neutral-100),
-        var(--primitive-color-neutral-900)
+        var(--b-color-neutral-100),
+        var(--b-color-neutral-900)
     );
     --color-on-surface-low: light-dark(
-        var(--primitive-color-neutral-400),
-        var(--primitive-color-neutral-600)
+        var(--b-color-neutral-400),
+        var(--b-color-neutral-600)
     );
 
     --color-on-surface-high: light-dark(
-        var(--primitive-color-neutral-200),
-        var(--primitive-color-neutral-800)
+        var(--b-color-neutral-200),
+        var(--b-color-neutral-800)
     );
     --color-on-surface-higher: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
     --color-surface-higher: light-dark(
-        var(--primitive-color-neutral-100),
-        var(--primitive-color-neutral-900)
+        var(--b-color-neutral-100),
+        var(--b-color-neutral-900)
     );
 
     --color-surface-container: light-dark(
-        var(--primitive-color-neutral-800),
-        var(--primitive-color-neutral-200)
+        var(--b-color-neutral-800),
+        var(--b-color-neutral-200)
     );
 
     --color-outline: light-dark(
-        var(--primitive-color-neutral-600),
-        var(--primitive-color-neutral-400)
+        var(--b-color-neutral-600),
+        var(--b-color-neutral-400)
     );
     --color-outline-low: light-dark(
-        var(--primitive-color-neutral-800),
-        var(--primitive-color-neutral-200)
+        var(--b-color-neutral-800),
+        var(--b-color-neutral-200)
     );
 
     --color-disabled: light-dark(
-        var(--primitive-color-neutral-400),
-        var(--primitive-color-neutral-600)
+        var(--b-color-neutral-400),
+        var(--b-color-neutral-600)
     );
 
     --color-primary: light-dark(
-        var(--primitive-color-orange-500),
-        var(--primitive-color-orange-900)
+        var(--b-color-orange-500),
+        var(--b-color-orange-900)
     );
     --color-on-primary: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
     --color-primary-hover: light-dark(
-        var(--primitive-color-orange-300),
-        var(--primitive-color-orange-900)
-    );
-    --color-primary-container: light-dark(
-        var(--primitive-color-orange-900),
-        var(--primitive-color-orange-500)
+        var(--b-color-orange-300),
+        var(--b-color-orange-900)
+        var(--b-color-orange-900),
+        var(--b-color-orange-500)
     );
 
-    --color-error: light-dark(
-        var(--primitive-color-red-500),
-        var(--primitive-color-red-900)
-    );
+    --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-900));
     --color-on-error: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
     --color-error-hover: light-dark(
-        var(--primitive-color-red-100),
-        var(--primitive-color-red-900)
+        var(--b-color-red-100),
+        var(--b-color-red-900)
     );
 
     --color-success: light-dark(
-        var(--primitive-color-green-500),
-        var(--primitive-color-green-900)
+        var(--b-color-green-500),
+        var(--b-color-green-900)
     );
     --color-on-success: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
 
     --color-warning: light-dark(
-        var(--primitive-color-yellow-500),
-        var(--primitive-color-yellow-900)
+        var(--b-color-yellow-500),
+        var(--b-color-yellow-900)
     );
     --color-on-warning: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
 
-    --color-info: light-dark(
-        var(--primitive-color-blue-500),
-        var(--primitive-color-blue-900)
-    );
+    --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-900));
     --color-on-info: light-dark(
-        var(--primitive-color-neutral-900),
-        var(--primitive-color-neutral-100)
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-100)
     );
 
-    --color-focus: light-dark(
-        var(--primitive-color-blue-500),
-        var(--primitive-color-blue-900)
-    );
+    --color-focus: light-dark(var(--b-color-blue-500), var(--b-color-blue-900));
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
