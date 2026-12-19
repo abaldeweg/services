@@ -5,32 +5,32 @@
 :root {
     color-scheme: light dark;
 
-    --primitive-color-neutral-100: #292929;
-    --primitive-color-neutral-200: #525252;
-    --primitive-color-neutral-400: #858585;
-    --primitive-color-neutral-600: #a3a3a3;
-    --primitive-color-neutral-800: #d6d6d6;
-    --primitive-color-neutral-900: #ffffff;
+    --primitive-color-neutral-100: oklch(28.094% 0.00003 271.152);
+    --primitive-color-neutral-200: oklch(43.861% 0.00005 271.152);
+    --primitive-color-neutral-400: oklch(61.671% 0.00007 271.152);
+    --primitive-color-neutral-600: oklch(71.547% 0.00008 271.152);
+    --primitive-color-neutral-800: oklch(87.61% 0.0001 271.152);
+    --primitive-color-neutral-900: oklch(100% 0.00011 271.152);
 
-    --primitive-color-orange-100: #7a3210;
-    --primitive-color-orange-500: #c1571a;
-    --primitive-color-orange-900: #f3c2a5;
+    --primitive-color-orange-100: oklch(41.226% 0.10998 42.651);
+    --primitive-color-orange-500: oklch(58.175% 0.15232 45.571);
+    --primitive-color-orange-900: oklch(85.019% 0.06854 52.076);
 
-    --primitive-color-red-100: #8a0808;
-    --primitive-color-red-500: #ed0c0c;
-    --primitive-color-red-900: #f65a5a;
+    --primitive-color-red-100: oklch(40.167% 0.15925 28.479);
+    --primitive-color-red-500: oklch(59.676% 0.24107 28.874);
+    --primitive-color-red-900: oklch(67.44% 0.1916 23.77);
 
-    --primitive-color-green-100: #005c00;
-    --primitive-color-green-500: #008a00;
-    --primitive-color-green-900: #60f060;
+    --primitive-color-green-100: oklch(41.137% 0.13997 142.511);
+    --primitive-color-green-500: oklch(54.884% 0.18674 142.511);
+    --primitive-color-green-900: oklch(84.712% 0.22333 143.308);
 
-    --primitive-color-yellow-100: #4a2f03;
-    --primitive-color-yellow-500: #774b06;
-    --primitive-color-yellow-900: #cccc00;
+    --primitive-color-yellow-100: oklch(33.002% 0.06767 73.243);
+    --primitive-color-yellow-500: oklch(45.254% 0.09519 70.119);
+    --primitive-color-yellow-900: oklch(81.816% 0.17829 109.783);
 
-    --primitive-color-blue-100: #004a8c;
-    --primitive-color-blue-500: #0074d9;
-    --primitive-color-blue-900: #1793ff;
+    --primitive-color-blue-100: oklch(40.969% 0.12658 253.07);
+    --primitive-color-blue-500: oklch(56.22% 0.17735 253.727);
+    --primitive-color-blue-900: oklch(65.761% 0.18799 251.776);
 }
 
 @theme {
