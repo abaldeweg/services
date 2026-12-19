@@ -12,33 +12,65 @@
     --b-color-neutral-800: oklch(43.861% 0.00005 271.152);
     --b-color-neutral-900: oklch(28.094% 0.00003 271.152);
 
-    --b-color-orange-50: oklch(0.959 0.019 29.546);
-    --b-color-orange-100: oklch(0.9 0.049 32.144);
-    --b-color-orange-200: oklch(0.81 0.104 36.179);
-    --b-color-orange-300: oklch(0.731 0.164 42.499);
-    --b-color-orange-400: oklch(0.652 0.172 45.661);
-    --b-color-orange-500: oklch(0.597 0.157 45.792);
-    --b-color-orange-600: oklch(0.52 0.136 46.054);
-    --b-color-orange-700: oklch(0.433 0.114 46.173);
-    --b-color-orange-800: oklch(0.338 0.089 45.678);
-    --b-color-orange-900: oklch(0.238 0.063 45.795);
-    --b-color-orange-950: oklch(0.18 0.048 44.712);
+    --b-color-orange-50: oklch(96.26% 0.016 52.56);
+    --b-color-orange-100: oklch(92.34% 0.033 51.23);
+    --b-color-orange-200: oklch(85.02% 0.069 52.12);
+    --b-color-orange-300: oklch(77.79% 0.105 50.8);
+    --b-color-orange-400: oklch(71.04% 0.141 48.95);
+    --b-color-orange-500: oklch(65.02% 0.171 45.69);
+    --b-color-orange-600: oklch(55.29% 0.144 45.67);
+    --b-color-orange-700: oklch(45.11% 0.114 46.34);
+    --b-color-orange-800: oklch(34.34% 0.082 47.56);
+    --b-color-orange-900: oklch(22.47% 0.047 48.77);
+    --b-color-orange-950: oklch(18.6% 0.035 53.04);
 
-    --b-color-red-100: oklch(67.44% 0.1916 23.77);
-    --b-color-red-500: oklch(59.676% 0.24107 28.874);
-    --b-color-red-900: oklch(40.167% 0.15925 28.479);
+    --b-color-red-50: oklch(94.65% 0.025 17.61);
+    --b-color-red-100: oklch(89.32% 0.051 18.15);
+    --b-color-red-200: oklch(79.19% 0.11 19.81);
+    --b-color-red-300: oklch(70.46% 0.169 22.38);
+    --b-color-red-400: oklch(64% 0.22 26.04);
+    --b-color-red-500: oklch(60.64% 0.245 28.87);
+    --b-color-red-600: oklch(51.42% 0.207 28.79);
+    --b-color-red-700: oklch(41.6% 0.166 28.56);
+    --b-color-red-800: oklch(31.34% 0.123 28.26);
+    --b-color-red-900: oklch(20.02% 0.074 27.1);
+    --b-color-red-950: oklch(16.42% 0.059 26.7);
 
-    --b-color-green-100: oklch(84.712% 0.22333 143.308);
-    --b-color-green-500: oklch(54.884% 0.18674 142.511);
-    --b-color-green-900: oklch(41.137% 0.13997 142.511);
+    --b-color-green-50: oklch(97.42% 0.044 145.23);
+    --b-color-green-100: oklch(95.17% 0.086 144.87);
+    --b-color-green-200: oklch(91.35% 0.167 144.06);
+    --b-color-green-300: oklch(88.67% 0.234 143.28);
+    --b-color-green-400: oklch(87.16% 0.279 142.72);
+    --b-color-green-500: oklch(86.64% 0.295 142.5);
+    --b-color-green-600: oklch(73.23% 0.249 142.5);
+    --b-color-green-700: oklch(59.17% 0.201 142.5);
+    --b-color-green-800: oklch(44.21% 0.15 142.5);
+    --b-color-green-900: oklch(27.82% 0.095 142.5);
+    --b-color-green-950: oklch(22.56% 0.077 142.5);
 
-    --b-color-yellow-100: oklch(81.816% 0.17829 109.783);
-    --b-color-yellow-500: oklch(45.254% 0.09519 70.119);
-    --b-color-yellow-900: oklch(33.002% 0.06767 73.243);
+    --b-color-yellow-50: oklch(97.34% 0.021 79.1);
+    --b-color-yellow-100: oklch(94.64% 0.041 80.33);
+    --b-color-yellow-200: oklch(89.55% 0.083 79.53);
+    --b-color-yellow-300: oklch(84.65% 0.119 78.33);
+    --b-color-yellow-400: oklch(79.98% 0.148 74.62);
+    --b-color-yellow-500: oklch(75.79% 0.163 68.88);
+    --b-color-yellow-600: oklch(64.29% 0.138 69.1);
+    --b-color-yellow-700: oklch(52.32% 0.11 70.81);
+    --b-color-yellow-800: oklch(39.53% 0.082 72.07);
+    --b-color-yellow-900: oklch(25.46% 0.049 76.47);
+    --b-color-yellow-950: oklch(21.06% 0.04 79.56);
 
-    --b-color-blue-100: oklch(65.761% 0.18799 251.776);
-    --b-color-blue-500: oklch(56.22% 0.17735 253.727);
-    --b-color-blue-900: oklch(40.969% 0.12658 253.07);
+    --b-color-blue-50: oklch(95.73% 0.022 243.8);
+    --b-color-blue-100: oklch(91.58% 0.044 245.12);
+    --b-color-blue-200: oklch(83.43% 0.088 245.93);
+    --b-color-blue-300: oklch(75.99% 0.13 246.69);
+    --b-color-blue-400: oklch(69.08% 0.17 249.5);
+    --b-color-blue-500: oklch(63.21% 0.202 254.09);
+    --b-color-blue-600: oklch(53.74% 0.169 253.6);
+    --b-color-blue-700: oklch(43.85% 0.134 252.79);
+    --b-color-blue-800: oklch(33.1% 0.099 251.87);
+    --b-color-blue-900: oklch(21.68% 0.058 247.83);
+    --b-color-blue-950: oklch(18.03% 0.045 244.78);
 }
 
 @theme {
