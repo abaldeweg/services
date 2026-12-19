@@ -100,8 +100,7 @@
     );
     --color-primary-hover: light-dark(
         var(--b-color-orange-300),
-        var(--b-color-orange-900)
-        var(--b-color-orange-900),
+        var(--b-color-orange-900) var(--b-color-orange-900),
         var(--b-color-orange-500)
     );
 
