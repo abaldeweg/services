@@ -99,10 +99,7 @@
         var(--b-color-orange-500)
     );
 
-    --color-error: light-dark(
-        var(--b-color-red-500),
-        var(--b-color-red-900)
-    );
+    --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-900));
     --color-on-error: light-dark(
         var(--b-color-neutral-900),
         var(--b-color-neutral-100)
@@ -130,19 +127,13 @@
         var(--b-color-neutral-100)
     );
 
-    --color-info: light-dark(
-        var(--b-color-blue-500),
-        var(--b-color-blue-900)
-    );
+    --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-900));
     --color-on-info: light-dark(
         var(--b-color-neutral-900),
         var(--b-color-neutral-100)
     );
 
-    --color-focus: light-dark(
-        var(--b-color-blue-500),
-        var(--b-color-blue-900)
-    );
+    --color-focus: light-dark(var(--b-color-blue-500), var(--b-color-blue-900));
 
     --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
     --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
