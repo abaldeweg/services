@@ -61,13 +61,14 @@ const handleNavigation = (event: Event): void => {
 
 <template>
   <li
-    class="navigation_item m-none rounded-m text-on-surface hover:bg-surface-container block transition duration-300 ease-in-out"
+    class="navigation_item m-none rounded-m text-on-surface block transition duration-300 ease-in-out hover:bg-[color:light-dark(color-mix(in_oklch,var(--color-surface-container)_80%,black),color-mix(in_oklch,var(--color-surface-container)_80%,white))]"
     :class="[
       borderClasses,
       backgroundClasses,
       isActive && 'bg-surface-container',
       background === 'neutral' && isActive && 'bg-primary-container',
-      background === 'neutral' && 'hover:bg-primary-container',
+      background === 'neutral' &&
+        'hover:bg-[color:light-dark(color-mix(in_oklch,var(--color-primary-container)_80%,black),color-mix(in_oklch,var(--color-primary-container)_80%,white))]',
     ]"
   >
     <a

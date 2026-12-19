@@ -26,14 +26,16 @@ const slots = useSlots()
   <div
     class="list my-xl mx-none flex transition duration-300 ease-in-out"
     :class="{
-      'hover:bg-surface-container hover:cursor-pointer': hover,
+      'hover:cursor-pointer hover:bg-[color:light-dark(color-mix(in_oklch,var(--color-surface-container)_80%,black),color-mix(in_oklch,var(--color-surface-container)_80%,white))]':
+        hover,
     }"
   >
     <div
       v-if="slots.media"
       class="list_media py-l px-none pr-xl"
       :class="{
-        'hover:bg-surface-container cursor-pointer': hover,
+        'cursor-pointer hover:bg-[color:light-dark(color-mix(in_oklch,var(--color-surface-container)_80%,black),color-mix(in_oklch,var(--color-surface-container)_80%,white))]':
+          hover,
         'w-[200px]': mediaSize === 'landscape',
         'w-[100px]': mediaSize === 'portrait',
         'list_avatar h-[50px] w-[50px] rounded-full': mediaSize === 'avatar',
