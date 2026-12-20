@@ -79,7 +79,8 @@
         "Open Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
     --b-font-family-serif:
         Georgia, Constantia, "DejaVu Serif", "Times New Roman", serif;
-    --b-font-family-mono: Consolas, "Liberation Mono", "Lucida Console", monospace;
+    --b-font-family-mono:
+        Consolas, "Liberation Mono", "Lucida Console", monospace;
 }
 
 @theme {
