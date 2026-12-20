@@ -1,7 +1,6 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* Primitives */
 :root {
     color-scheme: light dark;
 
@@ -78,7 +77,6 @@
 @theme {
     --*: initial;
 
-    /* Semantic */
     --color-surface: light-dark(
         var(--b-color-neutral-100),
         var(--b-color-neutral-900)
@@ -228,12 +226,6 @@
     --text-shadow-m: 0px 2px 2px rgb(0 0 0 / 0.5);
     --text-shadow-l: 0px 3px 3px rgb(0 0 0 / 0.5);
 
-    @keyframes spin {
-        to {
-            transform: rotate(360deg);
-        }
-    }
-
     --blur-s: 5px;
     --blur-m: 10px;
     --blur-l: 20px;
@@ -261,6 +253,12 @@
 
     --font-weight-normal: 500;
     --font-weight-bold: 900;
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
 }
 
 @layer base {
