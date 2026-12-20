@@ -2,7 +2,8 @@
 
 ## v0.22.0
 
-- New vars for colors, text and spacing. See packages/@baldeweg/ui/src/globals.css
+- New vars for colors, see packages/@baldeweg/ui/src/globals.css
+- Adjusted values for spacing.
 
 ## v0.21.0
 
