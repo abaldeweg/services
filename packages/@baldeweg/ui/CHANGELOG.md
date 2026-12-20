@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.22.0
+
+- New vars for colors, text and spacing. See packages/@baldeweg/ui/src/globals.css
+
 ## v0.21.0
 
 - Add backdrop filters
