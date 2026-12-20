@@ -6,12 +6,17 @@
 :root {
     color-scheme: light dark;
 
-    --b-color-neutral-100: oklch(100% 0.00011 271.152);
-    --b-color-neutral-200: oklch(87.61% 0.0001 271.152);
-    --b-color-neutral-400: oklch(71.547% 0.00008 271.152);
-    --b-color-neutral-600: oklch(61.671% 0.00007 271.152);
-    --b-color-neutral-800: oklch(43.861% 0.00005 271.152);
-    --b-color-neutral-900: oklch(28.094% 0.00003 271.152);
+    --b-color-neutral-50: oklch(95.815% 0 none);
+    --b-color-neutral-100: oklch(89.755% 0 none);
+    --b-color-neutral-200: oklch(80.78% 0 none);
+    --b-color-neutral-300: oklch(72.838% 0 none);
+    --b-color-neutral-400: oklch(65.335% 0 none);
+    --b-color-neutral-500: oklch(57.951% 0 none);
+    --b-color-neutral-600: oklch(51.73% 0 none);
+    --b-color-neutral-700: oklch(43.495% 0 none);
+    --b-color-neutral-800: oklch(34.07% 0 none);
+    --b-color-neutral-900: oklch(23.503% 0 none);
+    --b-color-neutral-950: oklch(17.764% 0 none);
 
     --b-color-orange-50: oklch(96.26% 0.016 52.56);
     --b-color-orange-100: oklch(92.34% 0.033 51.23);
@@ -87,12 +92,12 @@
     --*: initial;
 
     --color-surface: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
     --color-on-surface: light-dark(
         var(--b-color-neutral-900),
-        var(--b-color-neutral-100)
+        var(--b-color-neutral-50)
     );
     --color-on-surface-low: light-dark(
         var(--b-color-neutral-600),
@@ -104,12 +109,12 @@
         var(--b-color-neutral-200)
     );
     --color-on-surface-higher: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
     --color-surface-higher: light-dark(
         var(--b-color-neutral-900),
-        var(--b-color-neutral-100)
+        var(--b-color-neutral-50)
     );
 
     --color-surface-container: light-dark(
@@ -136,7 +141,7 @@
         var(--b-color-orange-100)
     );
     --color-on-primary: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
     --color-primary-hover: light-dark(
@@ -146,7 +151,7 @@
 
     --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-100));
     --color-on-error: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
     --color-error-hover: light-dark(
@@ -159,7 +164,7 @@
         var(--b-color-green-100)
     );
     --color-on-success: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
 
@@ -168,13 +173,13 @@
         var(--b-color-yellow-100)
     );
     --color-on-warning: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
 
     --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-100));
     --color-on-info: light-dark(
-        var(--b-color-neutral-100),
+        var(--b-color-neutral-50),
         var(--b-color-neutral-900)
     );
 
