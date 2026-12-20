@@ -79,9 +79,9 @@ The defaults for CSS properties can be overridden.
     --b-color-blue-500: #0074d9;
     --b-color-blue-900: #004a8c;
 
-    --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
-    --font-mono: Consolas, "Liberation Mono", "Lucida Console";
+    --font-heading: var(--b-font-family-serif);
+    --font-body: var(--b-font-family-sans);
+    --font-code: var(--b-font-family-mono);
 
     --breakpoint-small: 48rem;
     --breakpoint-medium: 64rem;
@@ -288,7 +288,7 @@ Some class names support arbitrary values, which can be used by wrapping the val
 
 ### Typography
 
-- Font Family: `font-sans`, `font-serif`, `font-mono`
+- Font Family: `font-body`, `font-heading`, `font-code`
 - Font Size: `text-{size}`
 - Font Weight: `font-normal`, `font-bold`
 - Font Style: `italic`, `not-italic`

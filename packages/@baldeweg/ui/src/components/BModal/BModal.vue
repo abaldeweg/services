@@ -58,7 +58,7 @@ onBeforeUnmount((): void => {
       :style="{ maxWidth: width + 'px' }"
     >
       <div class="py-m px-xl border-outline-low flex items-center border-b">
-        <h2 class="text-m m-none grow font-sans font-normal" v-if="slots.title">
+        <h2 class="text-m m-none grow font-body font-normal" v-if="slots.title">
           <slot name="title" />
         </h2>
         <span class="float-right" @click="close" v-if="closeButton">
