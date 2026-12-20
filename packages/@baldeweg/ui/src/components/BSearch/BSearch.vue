@@ -39,7 +39,7 @@ const emit = defineEmits<{
   >
     <input
       type="search"
-      class="search_input small:w-auto p-m pl-l m-none text-m rounded-m bg-surface text-on-surface w-full grow border-none font-body outline-none"
+      class="search_input small:w-auto p-m pl-l m-none text-m rounded-m bg-surface text-on-surface font-body w-full grow border-none outline-none"
       :placeholder="placeholder"
       :value="modelValue"
       :autofocus="focus"

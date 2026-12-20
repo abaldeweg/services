@@ -73,8 +73,10 @@
 
     --b-spacing-base: 0.25rem;
 
-    --b-font-family-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --b-font-family-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
+    --b-font-family-sans:
+        "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
+    --b-font-family-serif:
+        Georgia, Constantia, "DejaVu Serif", "Times New Roman";
     --b-font-family-mono: Consolas, "Liberation Mono", "Lucida Console";
 }
 
