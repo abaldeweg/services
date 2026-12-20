@@ -91,11 +91,12 @@ The defaults for CSS properties can be overridden.
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 40px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
 
     --text-s: 0.8rem;
     --text-m: 1rem;
@@ -154,6 +155,8 @@ The defaults for CSS properties can be overridden.
 
     --default-transition-duration: 200ms;
     --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+
+    --b-spacing-base: 0.25rem;
 }
 ```
 

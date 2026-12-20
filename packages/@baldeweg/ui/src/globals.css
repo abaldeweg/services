@@ -71,6 +71,8 @@
     --b-color-blue-800: oklch(33.1% 0.099 251.87);
     --b-color-blue-900: oklch(21.68% 0.058 247.83);
     --b-color-blue-950: oklch(18.03% 0.045 244.78);
+
+    --b-spacing-base: 0.25rem;
 }
 
 @theme {
@@ -183,11 +185,12 @@
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 60px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
 
     --text-s: 0.8rem;
     --text-m: 1rem;
