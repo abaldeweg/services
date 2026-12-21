@@ -1,6 +1,6 @@
 {
   "name": "@baldeweg/create",
-  "version": "0.6.4",
+  "version": "0.7.0",
   "description": "A simple project generator.",
   "main": "dist/src/cli.js",
   "bin": {
