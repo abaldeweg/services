@@ -1,7 +1,7 @@
 import { multiselect } from "@clack/prompts"
-import { create as createDir } from "../utils/dir.js"
-import { create as createFile, read as readFile } from "../utils/file.js"
-import type { Devcontainer, Profile } from "../types/types.js"
+import { create as createDir } from "../../utils/dir.js"
+import { create as createFile, read as readFile } from "../../utils/file.js"
+import type { Devcontainer, Profile } from "../../types/types.js"
 
 /**
  * Creates a basic devcontainer with base image and features.

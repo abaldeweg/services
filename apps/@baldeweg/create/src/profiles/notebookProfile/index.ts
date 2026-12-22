@@ -1,9 +1,9 @@
 import { text } from "@clack/prompts"
-import { run as runCommand } from "../utils/command.js"
-import { create as createDir } from "../utils/dir.js"
-import { create as createFile } from "../utils/file.js"
-import { slug } from "../utils/string.js"
-import type { Profile } from "../types/types.js"
+import { run as runCommand } from "../../utils/command.js"
+import { create as createDir } from "../../utils/dir.js"
+import { create as createFile } from "../../utils/file.js"
+import { slug } from "../../utils/string.js"
+import type { Profile } from "../../types/types.js"
 
 /**
  * Creates a notebook in notebooks/.

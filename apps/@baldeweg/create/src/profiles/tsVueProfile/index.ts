@@ -1,17 +1,17 @@
 import { text } from "@clack/prompts"
 import { parse, stringify } from "yaml"
-import { run as runCommand } from "../utils/command.js"
-import { create as createDir } from "../utils/dir.js"
+import { run as runCommand } from "../../utils/command.js"
+import { create as createDir } from "../../utils/dir.js"
 import {
   copy as copyFile,
   create as createFile,
   exists as existsFile,
   read as readFile,
-} from "../utils/file.js"
-import { exists as existsPkg } from "../utils/pkg.js"
-import { slug } from "../utils/string.js"
-import { render as renderTemplate } from "../utils/template.js"
-import type { Profile } from "../types/types.js"
+} from "../../utils/file.js"
+import { exists as existsPkg } from "../../utils/pkg.js"
+import { slug } from "../../utils/string.js"
+import { render as renderTemplate } from "../../utils/template.js"
+import type { Profile } from "../../types/types.js"
 
 /**
  * Creates a Vue 3 + Vite app in apps/.
@@ -116,17 +116,31 @@ export const tsVueProfile: Profile = {
     // root
     await createFile(`apps/${name}`, ".env", "VITE_BASE_URL=/\n")
 
-    await renderTemplate("ts_vue/Dockerfile.ejs", `apps/${name}/Dockerfile`, {
-      name,
-    })
+    await renderTemplate(
+      "tsVueProfile",
+      "Dockerfile.ejs",
+      `apps/${name}/Dockerfile`,
+      {
+        name,
+      },
+    )
 
-    await renderTemplate("ts_vue/env.d.ts.ejs", `apps/${name}/env.d.ts`)
+    await renderTemplate(
+      "tsVueProfile",
+      "env.d.ts.ejs",
+      `apps/${name}/env.d.ts`,
+    )
 
-    await renderTemplate("ts_vue/index.html.ejs", `apps/${name}/index.html`, {
-      name,
-      color,
-      description,
-    })
+    await renderTemplate(
+      "tsVueProfile",
+      "index.html.ejs",
+      `apps/${name}/index.html`,
+      {
+        name,
+        color,
+        description,
+      },
+    )
 
     await createFile(
       `apps/${name}`,
@@ -187,7 +201,7 @@ export const tsVueProfile: Profile = {
       ) + "\n",
     )
 
-    await renderTemplate("ts_vue/npmrc.ejs", `apps/${name}/.npmrc`)
+    await renderTemplate("tsVueProfile", "npmrc.ejs", `apps/${name}/.npmrc`)
 
     await createFile(
       `apps/${name}`,
@@ -272,7 +286,8 @@ export const tsVueProfile: Profile = {
     )
 
     await renderTemplate(
-      "ts_vue/vite.config.ts.ejs",
+      "tsVueProfile",
+      "vite.config.ts.ejs",
       `apps/${name}/vite.config.ts`,
       {
         name,
@@ -283,7 +298,8 @@ export const tsVueProfile: Profile = {
     )
 
     await renderTemplate(
-      "ts_vue/cloudbuild.yaml.ejs",
+      "tsVueProfile",
+      "cloudbuild.yaml.ejs",
       `apps/${name}/cloudbuild.yaml`,
       {
         name,
@@ -295,24 +311,36 @@ export const tsVueProfile: Profile = {
     await createFile(`apps/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
     // src
-    await renderTemplate("ts_vue/App.vue.ejs", `apps/${name}/src/App.vue`)
-
-    await renderTemplate("ts_vue/main.ts.ejs", `apps/${name}/src/main.ts`, {
-      name,
-    })
+    await renderTemplate(
+      "tsVueProfile",
+      "App.vue.ejs",
+      `apps/${name}/src/App.vue`,
+    )
 
     await renderTemplate(
-      "ts_vue/unit.setup.ts.ejs",
+      "tsVueProfile",
+      "main.ts.ejs",
+      `apps/${name}/src/main.ts`,
+      {
+        name,
+      },
+    )
+
+    await renderTemplate(
+      "tsVueProfile",
+      "unit.setup.ts.ejs",
       `apps/${name}/src/unit.setup.ts`,
     )
 
     await renderTemplate(
-      "ts_vue/HomeWelcome.test.ts.ejs",
+      "tsVueProfile",
+      "HomeWelcome.test.ts.ejs",
       `apps/${name}/src/components/HomeWelcome.test.ts`,
     )
 
     await renderTemplate(
-      "ts_vue/HomeWelcome.vue.ejs",
+      "tsVueProfile",
+      "HomeWelcome.vue.ejs",
       `apps/${name}/src/components/HomeWelcome.vue`,
     )
 
@@ -341,70 +369,90 @@ export const tsVueProfile: Profile = {
     )
 
     await renderTemplate(
-      "ts_vue/i18n_index.ts.ejs",
+      "tsVueProfile",
+      "i18n_index.ts.ejs",
       `apps/${name}/src/i18n/index.ts`,
     )
 
-    await renderTemplate(
-      "ts_vue/DefaultLayout.vue",
+    await copyFile(
+      "tsVueProfile",
+      "DefaultLayout.vue",
       `apps/${name}/src/layouts/DefaultLayout.vue`,
     )
 
     await renderTemplate(
-      "ts_vue/router_index.ts.ejs",
+      "tsVueProfile",
+      "router_index.ts.ejs",
       `apps/${name}/src/router/index.ts`,
     )
 
     await renderTemplate(
-      "ts_vue/baldeweg-ui.d.ts.ejs",
+      "tsVueProfile",
+      "baldeweg-ui.d.ts.ejs",
       `apps/${name}/src/types/baldeweg-ui.d.ts`,
     )
 
     await renderTemplate(
-      "ts_vue/HomeView.vue.ejs",
+      "tsVueProfile",
+      "HomeView.vue.ejs",
       `apps/${name}/src/views/HomeView.vue`,
     )
 
     // public
     await copyFile(
-      "ts_vue/android-chrome-192x192.png",
+      "tsVueProfile",
+      "android-chrome-192x192.png",
       `apps/${name}/public/android-chrome-192x192.png`,
     )
 
     await copyFile(
-      "ts_vue/android-chrome-512x512.png",
+      "tsVueProfile",
+      "android-chrome-512x512.png",
       `apps/${name}/public/android-chrome-512x512.png`,
     )
 
     await copyFile(
-      "ts_vue/apple-touch-icon.png",
+      "tsVueProfile",
+      "apple-touch-icon.png",
       `apps/${name}/public/apple-touch-icon.png`,
     )
 
-    await copyFile("ts_vue/favicon.ico", `apps/${name}/public/favicon.ico`)
+    await copyFile(
+      "tsVueProfile",
+      "favicon.ico",
+      `apps/${name}/public/favicon.ico`,
+    )
 
-    await copyFile("ts_vue/favicon.svg", `apps/${name}/public/favicon.svg`)
+    await copyFile(
+      "tsVueProfile",
+      "favicon.svg",
+      `apps/${name}/public/favicon.svg`,
+    )
 
     await renderTemplate(
-      "ts_vue/robots.txt.ejs",
+      "tsVueProfile",
+      "robots.txt.ejs",
       `apps/${name}/public/robots.txt`,
     )
 
     // docker
     await renderTemplate(
-      "ts_vue/httpd.conf.ejs",
+      "tsVueProfile",
+      "httpd.conf.ejs",
       `apps/${name}/docker/httpd.conf`,
     )
 
     // ci
     await renderTemplate(
-      "ts_vue/release.yaml.ejs",
+      "tsVueProfile",
+      "release.yaml.ejs",
       `.github/workflows/release_${slug(name)}.yaml`,
       { name },
     )
 
     await renderTemplate(
-      "ts_vue/ci.yaml.ejs",
+      "tsVueProfile",
+      "ci.yaml.ejs",
       `.github/workflows/ci_${slug(name)}.yaml`,
       { name },
     )

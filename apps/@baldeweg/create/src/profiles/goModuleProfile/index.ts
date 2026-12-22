@@ -1,11 +1,11 @@
 import { existsSync } from "fs"
 import { text, select } from "@clack/prompts"
-import { run as runCommand } from "../utils/command.js"
-import { create as createDir } from "../utils/dir.js"
-import { create as createFile } from "../utils/file.js"
-import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
-import { render as renderTemplate } from "../utils/template.js"
-import type { Profile } from "../types/types.js"
+import { run as runCommand } from "../../utils/command.js"
+import { create as createDir } from "../../utils/dir.js"
+import { create as createFile } from "../../utils/file.js"
+import { dirs as listPkgDirs, exists as existsPkg } from "../../utils/pkg.js"
+import { render as renderTemplate } from "../../utils/template.js"
+import type { Profile } from "../../types/types.js"
 
 /**
  * Creates a go module.
@@ -59,7 +59,11 @@ export const goModuleProfile: Profile = {
       await createDir(path, { recursive: true })
     }
 
-    await renderTemplate("go/main.go.ejs", `${outputDir}/${name}/main.go`)
+    await renderTemplate(
+      "goModuleProfile",
+      "main.go.ejs",
+      `${outputDir}/${name}/main.go`,
+    )
 
     await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
 
@@ -73,20 +77,23 @@ export const goModuleProfile: Profile = {
 
     if (outputDir === "apps") {
       await renderTemplate(
-        "go/Dockerfile.ejs",
+        "goModuleProfile",
+        "Dockerfile.ejs",
         `${outputDir}/${name}/Dockerfile`,
         { name },
       )
     }
 
     await renderTemplate(
-      "go/release.yaml.ejs",
+      "goModuleProfile",
+      "release.yaml.ejs",
       `.github/workflows/release_${name}.yaml`,
       { outputDir, name },
     )
 
     await renderTemplate(
-      "go/ci.yaml.ejs",
+      "goModuleProfile",
+      "ci.yaml.ejs",
       `.github/workflows/ci_${name}.yaml`,
       { outputDir, name },
     )

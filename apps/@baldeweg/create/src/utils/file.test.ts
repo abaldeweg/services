@@ -5,21 +5,12 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { copy, create, read } from "./file.js"
 
 const base = "__test_output__/utils_file"
-const templatesSubDir = "__test_utils_file__"
-const templatesDir = join(
-  import.meta.dirname,
-  "..",
-  "..",
-  "templates",
-  templatesSubDir,
-)
 const abs = (rel: string) => join(process.cwd(), base, rel)
 
 describe("file", () => {
   afterEach(async () => {
     vi.restoreAllMocks()
     await rm(abs(""), { force: true, recursive: true })
-    await rm(templatesDir, { force: true, recursive: true })
   })
 
   describe("read", () => {
@@ -105,44 +96,50 @@ describe("file", () => {
   })
 
   describe("copy", () => {
-    it("copies a file from templates to the target", async () => {
-      await mkdir(templatesDir, { recursive: true })
-      await writeFile(join(templatesDir, "source.txt"), "copy")
+    const favicon = join(
+      import.meta.dirname,
+      "..",
+      "profiles",
+      "tsVueProfile",
+      "files",
+      "favicon.ico",
+    )
 
+    it("copies a file from the files directory of the profile", async () => {
       await mkdir(abs(""), { recursive: true })
-      await copy(`${templatesSubDir}/source.txt`, `${base}/target.txt`)
+      await copy("tsVueProfile", "favicon.ico", `${base}/target.ico`)
 
-      expect(await readFile(abs("target.txt"), "utf-8")).toBe("copy")
+      expect(await readFile(abs("target.ico"))).toEqual(await readFile(favicon))
     })
 
     it("does not overwrite an existing target and logs an info", async () => {
-      await mkdir(templatesDir, { recursive: true })
-      await writeFile(join(templatesDir, "source.txt"), "new")
-
       await mkdir(abs(""), { recursive: true })
-      await writeFile(abs("target.txt"), "original")
+      await writeFile(abs("target.ico"), "original")
       const infoSpy = vi.spyOn(log, "info")
 
-      await copy(`${templatesSubDir}/source.txt`, `${base}/target.txt`)
+      await copy("tsVueProfile", "favicon.ico", `${base}/target.ico`)
 
-      expect(await readFile(abs("target.txt"), "utf-8")).toBe("original")
+      expect(await readFile(abs("target.ico"), "utf-8")).toBe("original")
       expect(infoSpy).toHaveBeenCalledOnce()
     })
 
     it("throws ENOENT when the source is missing", async () => {
       await mkdir(abs(""), { recursive: true })
       await expect(
-        copy("__missing__/source.txt", `${base}/t.txt`),
-      ).rejects.toMatchObject({
-        code: "ENOENT",
-      })
+        copy("tsVueProfile", "missing.png", `${base}/t.png`),
+      ).rejects.toMatchObject({ code: "ENOENT" })
+    })
+
+    it("throws ENOENT when the file exists only in the templates directory of the profile", async () => {
+      await mkdir(abs(""), { recursive: true })
+      await expect(
+        copy("tsVueProfile", "index.html.ejs", `${base}/t.html`),
+      ).rejects.toMatchObject({ code: "ENOENT" })
     })
 
     it("throws ENOENT when the target directory is missing", async () => {
-      await mkdir(templatesDir, { recursive: true })
-      await writeFile(join(templatesDir, "source.txt"), "content")
       await expect(
-        copy(`${templatesSubDir}/source.txt`, `${base}/missing/t.txt`),
+        copy("tsVueProfile", "favicon.ico", `${base}/missing/t.ico`),
       ).rejects.toMatchObject({ code: "ENOENT" })
     })
   })

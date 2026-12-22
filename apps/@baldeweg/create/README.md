@@ -62,11 +62,13 @@ export const baseAction: Profile = {
 }
 ```
 
-To make your profile available add it to the `profiles` object in `src/profiles/registry.ts`.
+To make your profile available add it to the `profiles` object in `src/profiles/index.ts`.
+
+Each profile lives in its own directory `src/profiles/<profileName>/`. The profile source is `index.ts`. Static files that are copied without modification are stored in `files/`, and EJS templates are stored in `templates/`. Only `.ejs` files belong in `templates/`. Use `render(profile, template, target, vars)` for templates and `copy(profile, source, target)` for static files, where `profile` is the directory name. The build copies `files/` and `templates/` to `dist/`.
 
 ## Template Engine
 
-This project uses EJS for template rendering. You can use EJS syntax in your templates, including variables and logic such as if statements and loops.
+This project uses EJS for template rendering. You can use EJS syntax in your templates, including variables and logic such as if statements and loops. Templates are read from the `templates/` directory of the profile.
 
 Example
 

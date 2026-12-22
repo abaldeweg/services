@@ -1,0 +1,495 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`profile generator output > generates an identical tree for baseProfile 1`] = `
+[
+  {
+    "path": ".editorconfig",
+    "sha256": "59fa88ba816501609a699002d78d7af1d6f3c946afbcbaa90fed26ba94d8f93b",
+    "size": 251,
+    "type": "file",
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "6a2c5eda9ad43c410fe0be0b8b3d0ebfad0ceae184679111dfdcab4571f681d5",
+    "size": 73,
+    "type": "file",
+  },
+  {
+    "path": ".prettierignore",
+    "sha256": "1f82aa589bca136d0354d499562c2cadacc53bb09a5fcbfba75a61e6ec069a12",
+    "size": 26,
+    "type": "file",
+  },
+  {
+    "path": ".prettierrc.json",
+    "sha256": "b8a3bb2e9201db287cd03824793177d1b6927101ff94b26e2a03492d8affe256",
+    "size": 76,
+    "type": "file",
+  },
+  {
+    "path": "eslint.config.ts",
+    "sha256": "e24082680c40edc4fe741f952c9c1e6b71c54c9c20a1be4d9c70881f969ce7c3",
+    "size": 1112,
+    "type": "file",
+  },
+  {
+    "path": "knip.json",
+    "sha256": "4fe0b2b3c1a6fec7e62aafdc95d081d1f69b50535137a4178dece15d6cccf445",
+    "size": 234,
+    "type": "file",
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "type": "file",
+  },
+  {
+    "path": "package.json",
+    "sha256": "098d79fb8a7f5eebb10865d6ea7211d2f83c8c8c434375c081c77c5f9502a626",
+    "size": 115,
+    "type": "file",
+  },
+  {
+    "path": "README.md",
+    "sha256": "891b6ebf1508ceab41988a71fd7981c3c9e230930b5344e507f77043ce0c9a60",
+    "size": 12,
+    "type": "file",
+  },
+  {
+    "path": "renovate.json",
+    "sha256": "ca1f9403c4d7b3f9377e0dbf4e05f42353fb877c7130fabb4137968cb0cc0a9a",
+    "size": 379,
+    "type": "file",
+  },
+]
+`;
+
+exports[`profile generator output > generates an identical tree for goModuleProfile 1`] = `
+[
+  {
+    "path": ".github",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows/ci_go_module.yaml",
+    "sha256": "373be98deb5c017e6b78fb391edee8e082a5a429747ea93389fec6a0a0a678d2",
+    "size": 1480,
+    "type": "file",
+  },
+  {
+    "path": ".github/workflows/release_go_module.yaml",
+    "sha256": "4ed65af5c6547ae8132119d7f1a4ee0faddc7570aef3e239a179927c03a7640d",
+    "size": 887,
+    "type": "file",
+  },
+  {
+    "path": "apps",
+    "type": "dir",
+  },
+  {
+    "path": "apps/go_module",
+    "type": "dir",
+  },
+  {
+    "path": "apps/go_module/CHANGELOG.md",
+    "sha256": "2d68c5b88ac4872c603d66e65137074cfbf18827dfe756250942f8a213694071",
+    "size": 13,
+    "type": "file",
+  },
+  {
+    "path": "apps/go_module/Dockerfile",
+    "sha256": "a6a6c51090185b89c5db47332fd49502b36651fb24b1b91e8e7d1e61ae1c5481",
+    "size": 395,
+    "type": "file",
+  },
+  {
+    "path": "apps/go_module/main.go",
+    "sha256": "e53091a2a4e10285291ad29b487c5e7c64f5701481ac0688efcddd671369a71c",
+    "size": 75,
+    "type": "file",
+  },
+  {
+    "path": "apps/go_module/README.md",
+    "sha256": "6184fd1bb370fc16a9e7bc0070c50f2a8369e607074b39ac3f030af70ec483b5",
+    "size": 13,
+    "type": "file",
+  },
+]
+`;
+
+exports[`profile generator output > generates an identical tree for tsLibProfile 1`] = `
+[
+  {
+    "path": ".github",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows/ci_ts_library.yaml",
+    "sha256": "416c85559558d30442c900df9d62675a2abf3b88970b30dfac7e4f957078aa42",
+    "size": 3866,
+    "type": "file",
+  },
+  {
+    "path": ".github/workflows/release_ts_library.yaml",
+    "sha256": "b05efd29c1bcfe9c516d77765e4c81aef37bb6dcfccb427ea8712a699c6124f8",
+    "size": 2152,
+    "type": "file",
+  },
+  {
+    "path": "packages",
+    "type": "dir",
+  },
+  {
+    "path": "packages/ts_library",
+    "type": "dir",
+  },
+  {
+    "path": "packages/ts_library/.npmrc",
+    "sha256": "ee95d5d3662c62f27736551b1ce9d911de83becd845fa99a698d1da500875dbd",
+    "size": 17,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/CHANGELOG.md",
+    "sha256": "2d68c5b88ac4872c603d66e65137074cfbf18827dfe756250942f8a213694071",
+    "size": 13,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/package.json",
+    "sha256": "d8730041b9d940ec22d56862b57f745637a4587dea51c318d46dc754c9686227",
+    "size": 649,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/README.md",
+    "sha256": "7a3253511f166be3239f8a27c9a27c0498257700ae969d51f793bfc1835d07d5",
+    "size": 14,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/src",
+    "type": "dir",
+  },
+  {
+    "path": "packages/ts_library/src/index.test.ts",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/src/index.ts",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/tsconfig.json",
+    "sha256": "42cb3b41f874dfe765cabe310f5b37350516b7730bf417ec5678392b26af2359",
+    "size": 486,
+    "type": "file",
+  },
+  {
+    "path": "packages/ts_library/vitest.config.ts",
+    "sha256": "632065ee8752d193d06c17cf4ce9190d2964e41fc43e5f6e44fafe6a37125190",
+    "size": 183,
+    "type": "file",
+  },
+  {
+    "path": "pnpm-workspace.yaml",
+    "sha256": "006325a521e7508adda6bdb886e9d93c71eeee261966ecee3e074968c44e8190",
+    "size": 35,
+    "type": "file",
+  },
+]
+`;
+
+exports[`profile generator output > generates an identical tree for tsVueProfile 1`] = `
+[
+  {
+    "path": ".github",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows",
+    "type": "dir",
+  },
+  {
+    "path": ".github/workflows/ci_ts_vue.yaml",
+    "sha256": "ff4ab745db3e17ed5db22150a0adf2a77b1a68a2889029574dc21e2e62c4b22f",
+    "size": 3758,
+    "type": "file",
+  },
+  {
+    "path": ".github/workflows/release_ts_vue.yaml",
+    "sha256": "10cfa2e6eabaafcefc7cc24852898b197172be72c866ae15c3734d7c83ff9b6f",
+    "size": 1428,
+    "type": "file",
+  },
+  {
+    "path": "apps",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/.env",
+    "sha256": "27fa87159f894cf4f4c0b82f5ad54a72e834bcc9b62aee698d926a682c95d4cb",
+    "size": 16,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/.npmrc",
+    "sha256": "ee95d5d3662c62f27736551b1ce9d911de83becd845fa99a698d1da500875dbd",
+    "size": 17,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/CHANGELOG.md",
+    "sha256": "2d68c5b88ac4872c603d66e65137074cfbf18827dfe756250942f8a213694071",
+    "size": 13,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/cloudbuild.yaml",
+    "sha256": "34235ca330d8629054cd6a94162da3ddc91182341ae566abda880db5369837dc",
+    "size": 1008,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/docker",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/docker/httpd.conf",
+    "sha256": "501c01cfbd7c8778d164e4badf0599da38d0a7b48f55629814c0cf31544ea16f",
+    "size": 3389,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/Dockerfile",
+    "sha256": "b725782fd411a34f20bf41d789e387a0f74645cd09b52f71076f70f6f31e3f60",
+    "size": 691,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/env.d.ts",
+    "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+    "size": 39,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/index.html",
+    "sha256": "35718f1ebd11a31a173d1a432d352a78435f2f52ae8a69f417f74ca3a3b6d500",
+    "size": 710,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/package.json",
+    "sha256": "f556ab5ef406116261867a210bec468c9ad671d61a57d99d7f0470b84cddd5f2",
+    "size": 1234,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/public/android-chrome-192x192.png",
+    "sha256": "92ab89a0b02485d64cc732ac26f59f657526573e420206e235e7b1ca1200b180",
+    "size": 2287,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public/android-chrome-512x512.png",
+    "sha256": "6d6ab2ec007c6375033e275dea207565472ad258674fc2d70d0ce15bc553fd4a",
+    "size": 6190,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public/apple-touch-icon.png",
+    "sha256": "0bf07f7eec061778ae51f1aa9ed6b23bb8cb0a0a29f3cab522d1adeb8a1b2841",
+    "size": 2379,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public/favicon.ico",
+    "sha256": "157269983061153fe977234dff69e892d45563eb2d03abe9d9e5ab9f797f0429",
+    "size": 46686,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public/favicon.svg",
+    "sha256": "68f40e1927b32974bd74852b69450332135823a1a2e19d02e819a14a5bc0b8f3",
+    "size": 1268,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/public/robots.txt",
+    "sha256": "1cbdbc6504be7abe1267d01d7f565bfcfe5851ba3f6a3754d1d61c8f8a2c6aa3",
+    "size": 25,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/README.md",
+    "sha256": "7ff9bb328eb02fb9890c968ae2c823b79be33f46876532c78129445f5808572b",
+    "size": 10,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/App.vue",
+    "sha256": "13d4823ea83984a291b1e0d43dc76026de4ed80152ad7810c393ccb1a9a93833",
+    "size": 547,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/components",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/components/HomeWelcome.test.ts",
+    "sha256": "4a70aafa6f257bbfafa3f805f49245308d816ca13c6f004b4b1d9fac2453d0f1",
+    "size": 332,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/components/HomeWelcome.vue",
+    "sha256": "1a2221ea0e714f34bf5082545cf42089cd5eff32e376699761bb479b77eed4af",
+    "size": 358,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/composables",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/i18n",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/i18n/index.ts",
+    "sha256": "e1c90cebabb72c887a759c973ea20787da183becdbd0237189ba4b773a0f725a",
+    "size": 299,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/i18n/locales",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/i18n/locales/de.json",
+    "sha256": "5c4dbbfb61da3c451af8396f5fb47f17bb77d6c709fe9d5a916b30b925471626",
+    "size": 30,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/i18n/locales/en.json",
+    "sha256": "8a1aca4f8cabe2fe5c590e478a461c62b0578f367f6a8ec9a607fb1089b22654",
+    "size": 27,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/layouts",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/layouts/DefaultLayout.vue",
+    "sha256": "bc099b847785ff1f8ad0617d1f511f8b52ff56987e95d1ec0e6d23e643657e10",
+    "size": 60,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/main.ts",
+    "sha256": "24a6e24be36b21fa1cb8ec9d1b8b70c7200481ff157eeac09820245e79bd37c0",
+    "size": 562,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/router",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/router/index.ts",
+    "sha256": "4cd610dc4484abd360897ca1d10a2c21c29d8c87de3525ef12e496212f372f06",
+    "size": 516,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/types",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/types/baldeweg-ui.d.ts",
+    "sha256": "449290aa146167d443a029dda5da0d6caa7fcf6342ca0733b495d912d7a8a4b0",
+    "size": 106,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/unit.setup.ts",
+    "sha256": "82a701ad4788ea0fc540fa2128d5bc1b036e102ed0ce693a1268f3aba31a7236",
+    "size": 96,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/src/views",
+    "type": "dir",
+  },
+  {
+    "path": "apps/ts_vue/src/views/HomeView.vue",
+    "sha256": "9a1ff830b2595d484951d44de19d27259a98ae0073b4990e6765e9c57676eedd",
+    "size": 373,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/tsconfig.app.json",
+    "sha256": "cd2cd6828da350c1bf67e709d5737dc836c5c30df61b21c83bc14237c17081fb",
+    "size": 326,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/tsconfig.json",
+    "sha256": "9c4d36d79809ab9835a9e674b60dd208f3c15958eb9f2dea1afb218f6d0e483b",
+    "size": 191,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/tsconfig.node.json",
+    "sha256": "6966c4771ef4e8eb4920a15cd82b7742a0ce02942a740a11f3fa3a2ccafb1d26",
+    "size": 349,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/tsconfig.vitest.json",
+    "sha256": "5352e8882e19b3ac5b1a02aac4ed57c3146ec06a29309b34e24a564b6daae63a",
+    "size": 305,
+    "type": "file",
+  },
+  {
+    "path": "apps/ts_vue/vite.config.ts",
+    "sha256": "db9f95033bd091b1fbc730ff0802f328a6cb9277aaa17a21a0ac183b09b4386e",
+    "size": 1756,
+    "type": "file",
+  },
+  {
+    "path": "pnpm-workspace.yaml",
+    "sha256": "8ed94752315b0e62bfaaf9da2a7a0f026356dedddcb0cc93b575d15ee5342cde",
+    "size": 27,
+    "type": "file",
+  },
+]
+`;

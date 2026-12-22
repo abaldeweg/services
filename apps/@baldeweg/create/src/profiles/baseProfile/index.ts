@@ -1,8 +1,8 @@
 import { log, text } from "@clack/prompts"
-import { run as runCommand } from "../utils/command.js"
-import { create as createFile } from "../utils/file.js"
-import { render as renderTemplate } from "../utils/template.js"
-import type { Profile } from "../types/types.js"
+import { run as runCommand } from "../../utils/command.js"
+import { create as createFile } from "../../utils/file.js"
+import { render as renderTemplate } from "../../utils/template.js"
+import type { Profile } from "../../types/types.js"
 
 /**
  * Creates basic directory structure and files.
@@ -86,7 +86,11 @@ export const baseProfile: Profile = {
       ].join("\n") + "\n",
     )
 
-    await renderTemplate("base/eslint.config.ts.ejs", "eslint.config.ts")
+    await renderTemplate(
+      "baseProfile",
+      "eslint.config.ts.ejs",
+      "eslint.config.ts",
+    )
 
     await createFile(
       ".",
