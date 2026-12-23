@@ -158,6 +158,10 @@
         var(--b-color-orange-700),
         var(--b-color-orange-200)
     );
+    --color-primary-container: light-dark(
+        var(--b-color-orange-100),
+        var(--b-color-orange-800)
+    );
 
     --color-error: light-dark(var(--b-color-red-600), var(--b-color-red-400));
     --color-on-error: light-dark(

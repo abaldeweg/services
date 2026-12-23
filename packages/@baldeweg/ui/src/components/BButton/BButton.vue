@@ -104,7 +104,7 @@ const emit = defineEmits<{
     color-mix(in oklch, var(--color-primary-container) 80%, black),
     color-mix(in oklch, var(--color-primary-container) 80%, white)
   );
-  color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .btn_outline_danger {
