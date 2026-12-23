@@ -10,6 +10,7 @@ import eslintPluginImport from "eslint-plugin-import";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import pluginVueA11y from "eslint-plugin-vuejs-accessibility";
 
 export default defineConfig([
   {
@@ -49,4 +50,5 @@ export default defineConfig([
     files: ["apps/@baldeweg/ui/**/*.{js,mjs,cjs,ts,mts,cts,vue}"],
     extends: [...(storybook.configs["flat/recommended"] as any)],
   },
+  ...pluginVueA11y.configs["flat/recommended"],
 ]);

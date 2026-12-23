@@ -13,10 +13,11 @@
     "@vue/eslint-config-typescript": "14.9.0",
     "eslint": "10.17.0",
     "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-storybook": "11.0.5",
-    "eslint-plugin-vue": "10.13.0",
-    "globals": "17.15.0",
+    "eslint-plugin-vuejs-accessibility": "2.6.3",
+    "eslint-plugin-storybook": "11.0.8",
+    "eslint-plugin-vue": "10.14.0",
+    "globals": "17.15.1",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   }
 }
