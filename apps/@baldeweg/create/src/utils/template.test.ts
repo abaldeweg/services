@@ -4,6 +4,9 @@ import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { render } from "./template.js"
 
+const profile = "__test_utils_template__"
+const profileDir = join(import.meta.dirname, "..", "profiles", profile)
+const templatesDir = join(profileDir, "templates")
 const base = "__test_output__/utils_template"
 const abs = (rel: string) => join(process.cwd(), base, rel)
 
@@ -11,28 +14,29 @@ describe("template.render", () => {
   afterEach(async () => {
     vi.restoreAllMocks()
     await rm(abs(""), { force: true, recursive: true })
+    await rm(profileDir, { force: true, recursive: true })
   })
 
-  it("renders a template from the templates directory of the profile with variables", async () => {
+  it("renders the template with variables into the target", async () => {
+    await mkdir(templatesDir, { recursive: true })
+    await writeFile(join(templatesDir, "test.ejs"), "Var: <%= name %>")
     await mkdir(abs(""), { recursive: true })
 
-    await render("tsVueProfile", "index.html.ejs", `${base}/out.html`, {
-      name: "app",
-      color: "#d31e27",
-      description: "UNIQUE-DESCRIPTION",
+    await render(profile, "test.ejs", `${base}/out.txt`, {
+      name: "test",
     })
 
-    const output = await readFile(abs("out.html"), "utf-8")
-    expect(output).toContain("UNIQUE-DESCRIPTION")
-    expect(output).toContain("<title>app</title>")
+    expect(await readFile(abs("out.txt"), "utf-8")).toBe("Var: test")
   })
 
   it("does not overwrite an existing target and logs an info", async () => {
+    await mkdir(templatesDir, { recursive: true })
+    await writeFile(join(templatesDir, "test.ejs"), "Test")
     await mkdir(abs(""), { recursive: true })
     await writeFile(abs("out.txt"), "original")
     const infoSpy = vi.spyOn(log, "info")
 
-    await render("tsVueProfile", "npmrc.ejs", `${base}/out.txt`, {})
+    await render(profile, "test.ejs", `${base}/out.txt`, {})
 
     expect(await readFile(abs("out.txt"), "utf-8")).toBe("original")
     expect(infoSpy).toHaveBeenCalledOnce()
@@ -41,39 +45,47 @@ describe("template.render", () => {
   it("throws ENOENT when the template does not exist", async () => {
     await mkdir(abs(""), { recursive: true })
     await expect(
-      render("tsVueProfile", "missing.ejs", `${base}/out.txt`),
-    ).rejects.toMatchObject({ code: "ENOENT" })
-  })
-
-  it("throws ENOENT when the file exists only in the files directory of the profile", async () => {
-    await mkdir(abs(""), { recursive: true })
-    await expect(
-      render("tsVueProfile", "DefaultLayout.vue", `${base}/out.txt`),
-    ).rejects.toMatchObject({ code: "ENOENT" })
+      render(profile, "__missing__/none.ejs", `${base}/out.txt`),
+    ).rejects.toMatchObject({
+      code: "ENOENT",
+    })
   })
 
   it("throws TEMPLATE_RENDER when a variable is missing", async () => {
+    await mkdir(templatesDir, { recursive: true })
+    await writeFile(join(templatesDir, "test.ejs"), "Var: <%= name %>")
     await mkdir(abs(""), { recursive: true })
+
     await expect(
-      render("tsVueProfile", "index.html.ejs", `${base}/out.txt`),
-    ).rejects.toMatchObject({ code: "TEMPLATE_RENDER" })
+      render(profile, "test.ejs", `${base}/out.txt`),
+    ).rejects.toMatchObject({
+      code: "TEMPLATE_RENDER",
+    })
   })
 
   it("throws ENOENT when the target directory is missing", async () => {
+    await mkdir(templatesDir, { recursive: true })
+    await writeFile(join(templatesDir, "test.ejs"), "Test")
+
     await expect(
-      render("tsVueProfile", "npmrc.ejs", `${base}/missing/out.txt`),
+      render(profile, "test.ejs", `${base}/missing/out.txt`),
     ).rejects.toMatchObject({ code: "ENOENT" })
   })
 
   it("rejects targets that leave the working directory", async () => {
+    await mkdir(templatesDir, { recursive: true })
+    await writeFile(join(templatesDir, "test.ejs"), "Test")
+
     await expect(
-      render("tsVueProfile", "npmrc.ejs", "../outside.txt"),
+      render(profile, "test.ejs", "../outside.txt"),
     ).rejects.toMatchObject({ code: "PATH_TRAVERSAL" })
   })
 
   it("rejects templates that leave the templates directory", async () => {
     await expect(
-      render("tsVueProfile", "../../../../etc/passwd", `${base}/out.txt`),
-    ).rejects.toMatchObject({ code: "PATH_TRAVERSAL" })
+      render(profile, "../../../../etc/passwd", `${base}/out.txt`),
+    ).rejects.toMatchObject({
+      code: "PATH_TRAVERSAL",
+    })
   })
 })

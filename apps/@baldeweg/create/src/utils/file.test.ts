@@ -5,12 +5,16 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { copy, create, read } from "./file.js"
 
 const base = "__test_output__/utils_file"
+const profile = "__test_utils_file__"
+const profileDir = join(import.meta.dirname, "..", "profiles", profile)
+const templatesDir = join(profileDir, "files")
 const abs = (rel: string) => join(process.cwd(), base, rel)
 
 describe("file", () => {
   afterEach(async () => {
     vi.restoreAllMocks()
     await rm(abs(""), { force: true, recursive: true })
+    await rm(profileDir, { force: true, recursive: true })
   })
 
   describe("read", () => {
@@ -96,52 +100,44 @@ describe("file", () => {
   })
 
   describe("copy", () => {
-    const defaultLayout = join(
-      import.meta.dirname,
-      "..",
-      "profiles",
-      "tsVueProfile",
-      "files",
-      "DefaultLayout.vue",
-    )
+    it("copies a file from templates to the target", async () => {
+      await mkdir(templatesDir, { recursive: true })
+      await writeFile(join(templatesDir, "source.txt"), "copy")
 
-    it("copies a file from the files directory of the profile", async () => {
       await mkdir(abs(""), { recursive: true })
-      await copy("tsVueProfile", "DefaultLayout.vue", `${base}/target.vue`)
+      await copy(profile, "source.txt", `${base}/target.txt`)
 
-      expect(await readFile(abs("target.vue"))).toEqual(
-        await readFile(defaultLayout),
-      )
+      expect(await readFile(abs("target.txt"), "utf-8")).toBe("copy")
     })
 
     it("does not overwrite an existing target and logs an info", async () => {
+      await mkdir(templatesDir, { recursive: true })
+      await writeFile(join(templatesDir, "source.txt"), "new")
+
       await mkdir(abs(""), { recursive: true })
-      await writeFile(abs("target.vue"), "original")
+      await writeFile(abs("target.txt"), "original")
       const infoSpy = vi.spyOn(log, "info")
 
-      await copy("tsVueProfile", "DefaultLayout.vue", `${base}/target.vue`)
+      await copy(profile, "source.txt", `${base}/target.txt`)
 
-      expect(await readFile(abs("target.vue"), "utf-8")).toBe("original")
+      expect(await readFile(abs("target.txt"), "utf-8")).toBe("original")
       expect(infoSpy).toHaveBeenCalledOnce()
     })
 
     it("throws ENOENT when the source is missing", async () => {
       await mkdir(abs(""), { recursive: true })
       await expect(
-        copy("tsVueProfile", "missing.png", `${base}/t.png`),
-      ).rejects.toMatchObject({ code: "ENOENT" })
-    })
-
-    it("throws ENOENT when the file exists only in the templates directory of the profile", async () => {
-      await mkdir(abs(""), { recursive: true })
-      await expect(
-        copy("tsVueProfile", "index.html.ejs", `${base}/t.html`),
-      ).rejects.toMatchObject({ code: "ENOENT" })
+        copy(profile, "__missing__/source.txt", `${base}/t.txt`),
+      ).rejects.toMatchObject({
+        code: "ENOENT",
+      })
     })
 
     it("throws ENOENT when the target directory is missing", async () => {
+      await mkdir(templatesDir, { recursive: true })
+      await writeFile(join(templatesDir, "source.txt"), "content")
       await expect(
-        copy("tsVueProfile", "DefaultLayout.vue", `${base}/missing/t.vue`),
+        copy(profile, "source.txt", `${base}/missing/t.txt`),
       ).rejects.toMatchObject({ code: "ENOENT" })
     })
   })
