@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.22.0
+
+- New vars for colors, see packages/@baldeweg/ui/src/globals.css
+- Adjusted values for spacing.
+- Font variables are now defined in `:root` as `--b-font-family-sans`, `--b-font-family-serif`, `--b-font-family-mono`.
+- Renamed theme vars and utilities:
+    - `--font-sans` to `--font-body` (`font-sans` to `font-body`)
+    - `--font-serif` to `--font-heading` (`font-serif` to `font-heading`)
+    - `--font-mono` to `--font-code` (`font-mono` to `font-code`)
+
 ## v0.21.0
 
 - Add backdrop filters

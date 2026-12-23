@@ -47,12 +47,17 @@ The defaults for CSS properties can be overridden.
 
 ```css
 :root {
-    --b-color-neutral-100: #ffffff;
-    --b-color-neutral-200: #d6d6d6;
-    --b-color-neutral-400: #a3a3a3;
-    --b-color-neutral-600: #858585;
-    --b-color-neutral-800: #525252;
-    --b-color-neutral-900: #292929;
+    --b-color-neutral-50: oklch(95.815% 0 none);
+    --b-color-neutral-100: oklch(89.755% 0 none);
+    --b-color-neutral-200: oklch(80.78% 0 none);
+    --b-color-neutral-300: oklch(72.838% 0 none);
+    --b-color-neutral-400: oklch(65.335% 0 none);
+    --b-color-neutral-500: oklch(57.951% 0 none);
+    --b-color-neutral-600: oklch(51.73% 0 none);
+    --b-color-neutral-700: oklch(43.495% 0 none);
+    --b-color-neutral-800: oklch(34.07% 0 none);
+    --b-color-neutral-900: oklch(23.503% 0 none);
+    --b-color-neutral-950: oklch(17.764% 0 none);
 
     --b-color-orange-50: oklch(0.959 0.019 29.546);
     --b-color-orange-100: oklch(0.9 0.049 32.144);
@@ -79,9 +84,9 @@ The defaults for CSS properties can be overridden.
     --b-color-blue-500: #0074d9;
     --b-color-blue-900: #004a8c;
 
-    --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
-    --font-mono: Consolas, "Liberation Mono", "Lucida Console";
+    --font-heading: var(--b-font-family-serif);
+    --font-body: var(--b-font-family-sans);
+    --font-code: var(--b-font-family-mono);
 
     --breakpoint-small: 48rem;
     --breakpoint-medium: 64rem;
@@ -91,11 +96,12 @@ The defaults for CSS properties can be overridden.
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 40px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
 
     --text-s: 0.8rem;
     --text-m: 1rem;
@@ -154,6 +160,8 @@ The defaults for CSS properties can be overridden.
 
     --default-transition-duration: 200ms;
     --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+
+    --b-spacing-base: 0.25rem;
 }
 ```
 
@@ -285,7 +293,7 @@ Some class names support arbitrary values, which can be used by wrapping the val
 
 ### Typography
 
-- Font Family: `font-sans`, `font-serif`, `font-mono`
+- Font Family: `font-body`, `font-heading`, `font-code`
 - Font Size: `text-{size}`
 - Font Weight: `font-normal`, `font-bold`
 - Font Style: `italic`, `not-italic`

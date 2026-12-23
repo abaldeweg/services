@@ -70,7 +70,7 @@ withDefaults(defineProps<Props>(), {
   line-height: 0;
 }
 .card_title {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
