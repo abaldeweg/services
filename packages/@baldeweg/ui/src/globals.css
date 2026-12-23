@@ -5,12 +5,25 @@
 :root {
     color-scheme: light dark;
 
+    --b-color-neutral-50: oklch(100% 0.00011 271.152);
     --b-color-neutral-100: oklch(100% 0.00011 271.152);
     --b-color-neutral-200: oklch(87.61% 0.0001 271.152);
     --b-color-neutral-400: oklch(71.547% 0.00008 271.152);
     --b-color-neutral-600: oklch(61.671% 0.00007 271.152);
     --b-color-neutral-800: oklch(43.861% 0.00005 271.152);
     --b-color-neutral-900: oklch(28.094% 0.00003 271.152);
+
+    --b-color-neutral-50: oklch(0.9581468870268093 0 none);
+    --b-color-neutral-100: oklch(0.8975468705785317 0 none);
+    --b-color-neutral-200: oklch(0.80779623784442 0 none);
+    --b-color-neutral-300: oklch(0.7283778541209173 0 none);
+    --b-color-neutral-400: oklch(0.653350950340412 0 none);
+    --b-color-neutral-500: oklch(0.5795099213745528 0 none);
+    --b-color-neutral-600: oklch(0.5173031169743567 0 none);
+    --b-color-neutral-700: oklch(0.4349468506513964 0 none);
+    --b-color-neutral-800: oklch(0.3406970568972224 0 none);
+    --b-color-neutral-900: oklch(0.23503112514957922 0 none);
+    --b-color-neutral-950: oklch(0.17763777307657064 0 none);
 
     --b-color-orange-50: oklch(96.26% 0.016 52.56);
     --b-color-orange-100: oklch(92.34% 0.033 51.23);
@@ -71,6 +84,24 @@
     --b-color-blue-800: oklch(33.1% 0.099 251.87);
     --b-color-blue-900: oklch(21.68% 0.058 247.83);
     --b-color-blue-950: oklch(18.03% 0.045 244.78);
+
+    --b-font-sans:
+        "Open Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+    --b-font-serif:
+        Georgia, Constantia, "DejaVu Serif", "Times New Roman", serif;
+    --b-font-mono: Consolas, "Liberation Mono", "Lucida Console", monospace;
+
+    --b-font-size-base: 1rem;
+    --b-font-size-step: 0.2rem;
+
+    --b-leading-base: 1;
+    --b-leading-step: 0.25;
+
+    --b-tracking-base: 0em;
+    --b-tracking-step: 0.025em;
+
+    --b-spacing-base: 4px;
+    --b-spacing-step: 4px;
 }
 
 @theme {
@@ -124,7 +155,7 @@
 
     --color-primary: light-dark(
         var(--b-color-orange-500),
-        var(--b-color-orange-100)
+        var(--b-color-orange-500)
     );
     --color-on-primary: light-dark(
         var(--b-color-neutral-100),
@@ -135,19 +166,19 @@
         var(--b-color-orange-200)
     );
 
-    --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-100));
+    --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-500));
     --color-on-error: light-dark(
         var(--b-color-neutral-100),
         var(--b-color-neutral-900)
     );
     --color-error-hover: light-dark(
-        var(--b-color-red-900),
-        var(--b-color-red-100)
+        var(--b-color-red-800),
+        var(--b-color-red-200)
     );
 
     --color-success: light-dark(
         var(--b-color-green-500),
-        var(--b-color-green-100)
+        var(--b-color-green-500)
     );
     --color-on-success: light-dark(
         var(--b-color-neutral-100),
@@ -156,14 +187,14 @@
 
     --color-warning: light-dark(
         var(--b-color-yellow-500),
-        var(--b-color-yellow-100)
+        var(--b-color-yellow-500)
     );
     --color-on-warning: light-dark(
         var(--b-color-neutral-100),
         var(--b-color-neutral-900)
     );
 
-    --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-100));
+    --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-500));
     --color-on-info: light-dark(
         var(--b-color-neutral-100),
         var(--b-color-neutral-900)
@@ -171,9 +202,22 @@
 
     --color-focus: light-dark(var(--b-color-blue-500), var(--b-color-blue-100));
 
-    --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
-    --font-mono: Consolas, "Liberation Mono", "Lucida Console";
+    --font-sans: var(--b-font-sans);
+    --font-serif: var(--b-font-serif);
+    --font-mono: var(--b-font-mono);
+
+    --text-s: calc(var(--b-font-size-base) - 1 * var(--b-font-size-step));
+    --text-m: var(--b-font-size-base);
+    --text-l: calc(var(--b-font-size-base) + 1 * var(--b-font-size-step));
+    --text-xl: calc(var(--b-font-size-base) + 2 * var(--b-font-size-step));
+    --text-2xl: calc(var(--b-font-size-base) + 3 * var(--b-font-size-step));
+    --text-3xl: calc(var(--b-font-size-base) + 4 * var(--b-font-size-step));
+
+    --leading-m: var(--b-leading-base);
+
+    --tracking-s: calc(var(--b-tracking-base) - 1 * var(--b-tracking-step));
+    --tracking-m: var(--b-tracking-base);
+    --tracking-l: calc(var(--b-tracking-base) + 1 * var(--b-tracking-step));
 
     --breakpoint-small: 48rem;
     --breakpoint-medium: 64rem;
@@ -183,24 +227,11 @@
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 60px;
-
-    --text-s: 0.8rem;
-    --text-m: 1rem;
-    --text-l: 1.2rem;
-    --text-xl: 1.4rem;
-    --text-2xl: 1.6rem;
-    --text-3xl: 1.8rem;
-
-    --tracking-s: -0.025em;
-    --tracking-m: 0em;
-    --tracking-l: 0.025em;
-
-    --leading-m: 1;
+    --spacing-s: var(--b-spacing-base);
+    --spacing-m: calc(var(--b-spacing-base) + 1 * var(--b-spacing-step));
+    --spacing-l: calc(var(--b-spacing-base) + 2 * var(--b-spacing-step));
+    --spacing-xl: calc(var(--b-spacing-base) + 3 * var(--b-spacing-step));
+    --spacing-2xl: calc(var(--b-spacing-base) + 4 * var(--b-spacing-step));
 
     --radius-s: 10px;
     --radius-m: 20px;
