@@ -74,7 +74,7 @@ const handleNavigation = (event: Event): void => {
     <a
       :href="href"
       @click="handleNavigation"
-      class="navigation_link gap-xl py-m px-xl text-on-surface flex flex-row no-underline"
+      class="navigation_link gap-l py-m px-xl text-on-surface flex flex-row no-underline"
       :class="[direction === 'vertical' && 'flex-col items-center']"
       rel="noopener noreferrer"
     >
