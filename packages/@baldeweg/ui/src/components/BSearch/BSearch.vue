@@ -51,7 +51,7 @@ const emit = defineEmits<{
     <div class="small:w-auto w-full text-right">
       <button
         type="reset"
-        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        class="py-m px-l m-none text-on-surface-low cursor-pointer border-none bg-transparent"
         :class="{ 'text-primary': branded }"
         @click="emit('reset')"
         v-if="reset"
@@ -62,7 +62,7 @@ const emit = defineEmits<{
       </button>
       <button
         type="button"
-        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        class="py-m px-l m-none text-on-surface-low cursor-pointer border-none bg-transparent"
         :class="{ 'text-primary': branded }"
         @click="emit('filter')"
         v-if="filter"
@@ -72,7 +72,7 @@ const emit = defineEmits<{
         </BMaterialIcon>
       </button>
       <button
-        class="py-m px-l m-none text-outline cursor-pointer border-none bg-transparent"
+        class="py-m px-l m-none text-on-surface-low cursor-pointer border-none bg-transparent"
         :class="{ 'text-primary': branded }"
       >
         <BMaterialIcon
