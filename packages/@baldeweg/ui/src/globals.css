@@ -123,8 +123,8 @@
         var(--b-color-neutral-900)
     );
     --color-surface-higher: light-dark(
-        var(--b-color-neutral-900),
-        var(--b-color-neutral-50)
+        var(--b-color-neutral-700),
+        var(--b-color-neutral-200)
     );
 
     --color-surface-container: light-dark(
@@ -159,10 +159,10 @@
         var(--b-color-orange-200)
     );
 
-    --color-error: light-dark(var(--b-color-red-500), var(--b-color-red-500));
+    --color-error: light-dark(var(--b-color-red-600), var(--b-color-red-400));
     --color-on-error: light-dark(
         var(--b-color-neutral-50),
-        var(--b-color-neutral-900)
+        var(--b-color-neutral-950)
     );
     --color-error-hover: light-dark(
         var(--b-color-red-800),
