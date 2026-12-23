@@ -1,6 +1,6 @@
 {
   "name": "@baldeweg/ui",
-  "version": "0.20.4",
+  "version": "0.21.1",
   "scripts": {
     "dev": "storybook dev -p 6006 --disable-telemetry",
     "build": "vite build",
@@ -16,35 +16,35 @@
   "peerDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
-    "vue": "3.5.47",
-    "vue-router": "5.7.1"
+    "vue": "3.5.48",
+    "vue-router": "5.7.6"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "11.0.5",
-    "@storybook/addon-docs": "11.0.5",
-    "@storybook/vue3-vite": "11.0.5",
+    "@storybook/addon-a11y": "11.0.8",
+    "@storybook/addon-docs": "11.0.8",
+    "@storybook/vue3-vite": "11.0.8",
     "@tailwindcss/vite": "4.3.5",
     "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
-    "@vitejs/plugin-vue": "6.1.1",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
     "eslint": "10.17.0",
     "jsdom": "31.3.0",
-    "knip": "6.56.0",
+    "knip": "6.57.0",
     "prettier": "3.10.3",
-    "storybook": "11.0.5",
+    "storybook": "11.0.8",
     "storybook-addon-tag-badges": "4.1.2",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.3",
+    "vite": "8.4.5",
     "vite-plugin-vue-devtools": "8.2.1",
     "vite-plugin-webfont-dl": "3.14.1",
     "vitest": "5.1.2",
-    "vue": "3.5.47",
-    "vue-router": "5.7.1",
-    "vue-tsc": "3.4.1"
+    "vue": "3.5.48",
+    "vue-router": "5.7.6",
+    "vue-tsc": "3.4.4"
   },
   "files": [
     "dist"

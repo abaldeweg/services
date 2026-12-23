@@ -1,36 +1,207 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+:root {
+    color-scheme: light dark;
+
+    --b-color-neutral-50: oklch(95.815% 0 none);
+    --b-color-neutral-100: oklch(89.755% 0 none);
+    --b-color-neutral-200: oklch(80.78% 0 none);
+    --b-color-neutral-300: oklch(72.838% 0 none);
+    --b-color-neutral-400: oklch(65.335% 0 none);
+    --b-color-neutral-500: oklch(57.951% 0 none);
+    --b-color-neutral-600: oklch(51.73% 0 none);
+    --b-color-neutral-700: oklch(43.495% 0 none);
+    --b-color-neutral-800: oklch(34.07% 0 none);
+    --b-color-neutral-900: oklch(23.503% 0 none);
+    --b-color-neutral-950: oklch(17.764% 0 none);
+
+    --b-color-neutral-50: oklch(0.9581468870268093 0 none);
+    --b-color-neutral-100: oklch(0.8975468705785317 0 none);
+    --b-color-neutral-200: oklch(0.80779623784442 0 none);
+    --b-color-neutral-300: oklch(0.7283778541209173 0 none);
+    --b-color-neutral-400: oklch(0.653350950340412 0 none);
+    --b-color-neutral-500: oklch(0.5795099213745528 0 none);
+    --b-color-neutral-600: oklch(0.5173031169743567 0 none);
+    --b-color-neutral-700: oklch(0.4349468506513964 0 none);
+    --b-color-neutral-800: oklch(0.3406970568972224 0 none);
+    --b-color-neutral-900: oklch(0.23503112514957922 0 none);
+    --b-color-neutral-950: oklch(0.17763777307657064 0 none);
+
+    --b-color-orange-50: oklch(96.26% 0.016 52.56);
+    --b-color-orange-100: oklch(92.34% 0.033 51.23);
+    --b-color-orange-200: oklch(85.02% 0.069 52.12);
+    --b-color-orange-300: oklch(77.79% 0.105 50.8);
+    --b-color-orange-400: oklch(71.04% 0.141 48.95);
+    --b-color-orange-500: oklch(65.02% 0.171 45.69);
+    --b-color-orange-600: oklch(55.29% 0.144 45.67);
+    --b-color-orange-700: oklch(45.11% 0.114 46.34);
+    --b-color-orange-800: oklch(34.34% 0.082 47.56);
+    --b-color-orange-900: oklch(22.47% 0.047 48.77);
+    --b-color-orange-950: oklch(18.6% 0.035 53.04);
+
+    --b-color-red-50: oklch(94.65% 0.025 17.61);
+    --b-color-red-100: oklch(89.32% 0.051 18.15);
+    --b-color-red-200: oklch(79.19% 0.11 19.81);
+    --b-color-red-300: oklch(70.46% 0.169 22.38);
+    --b-color-red-400: oklch(64% 0.22 26.04);
+    --b-color-red-500: oklch(60.64% 0.245 28.87);
+    --b-color-red-600: oklch(51.42% 0.207 28.79);
+    --b-color-red-700: oklch(41.6% 0.166 28.56);
+    --b-color-red-800: oklch(31.34% 0.123 28.26);
+    --b-color-red-900: oklch(20.02% 0.074 27.1);
+    --b-color-red-950: oklch(16.42% 0.059 26.7);
+
+    --b-color-green-50: oklch(97.42% 0.044 145.23);
+    --b-color-green-100: oklch(95.17% 0.086 144.87);
+    --b-color-green-200: oklch(91.35% 0.167 144.06);
+    --b-color-green-300: oklch(88.67% 0.234 143.28);
+    --b-color-green-400: oklch(87.16% 0.279 142.72);
+    --b-color-green-500: oklch(86.64% 0.295 142.5);
+    --b-color-green-600: oklch(73.23% 0.249 142.5);
+    --b-color-green-700: oklch(59.17% 0.201 142.5);
+    --b-color-green-800: oklch(44.21% 0.15 142.5);
+    --b-color-green-900: oklch(27.82% 0.095 142.5);
+    --b-color-green-950: oklch(22.56% 0.077 142.5);
+
+    --b-color-yellow-50: oklch(97.34% 0.021 79.1);
+    --b-color-yellow-100: oklch(94.64% 0.041 80.33);
+    --b-color-yellow-200: oklch(89.55% 0.083 79.53);
+    --b-color-yellow-300: oklch(84.65% 0.119 78.33);
+    --b-color-yellow-400: oklch(79.98% 0.148 74.62);
+    --b-color-yellow-500: oklch(75.79% 0.163 68.88);
+    --b-color-yellow-600: oklch(64.29% 0.138 69.1);
+    --b-color-yellow-700: oklch(52.32% 0.11 70.81);
+    --b-color-yellow-800: oklch(39.53% 0.082 72.07);
+    --b-color-yellow-900: oklch(25.46% 0.049 76.47);
+    --b-color-yellow-950: oklch(21.06% 0.04 79.56);
+
+    --b-color-blue-50: oklch(95.73% 0.022 243.8);
+    --b-color-blue-100: oklch(91.58% 0.044 245.12);
+    --b-color-blue-200: oklch(83.43% 0.088 245.93);
+    --b-color-blue-300: oklch(75.99% 0.13 246.69);
+    --b-color-blue-400: oklch(69.08% 0.17 249.5);
+    --b-color-blue-500: oklch(63.21% 0.202 254.09);
+    --b-color-blue-600: oklch(53.74% 0.169 253.6);
+    --b-color-blue-700: oklch(43.85% 0.134 252.79);
+    --b-color-blue-800: oklch(33.1% 0.099 251.87);
+    --b-color-blue-900: oklch(21.68% 0.058 247.83);
+    --b-color-blue-950: oklch(18.03% 0.045 244.78);
+
+    --b-spacing-base: 0.25rem;
+
+    --b-font-family-sans:
+        "Open Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+    --b-font-family-serif:
+        Georgia, Constantia, "DejaVu Serif", "Times New Roman", serif;
+    --b-font-family-mono:
+        Consolas, "Liberation Mono", "Lucida Console", monospace;
+}
+
 @theme {
     --*: initial;
 
-    --color-neutral-950: #292929;
-    --color-neutral-800: #525252;
-    --color-neutral-600: #858585;
-    --color-neutral-400: #a3a3a3;
-    --color-neutral-200: #d6d6d6;
-    --color-neutral-100: #ffffff;
+    --color-surface: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+    --color-on-surface: light-dark(
+        var(--b-color-neutral-900),
+        var(--b-color-neutral-50)
+    );
+    --color-on-surface-low: light-dark(
+        var(--b-color-neutral-600),
+        var(--b-color-neutral-400)
+    );
 
-    --color-primary-900: #c1571a;
-    --color-primary-500: #e9915d;
-    --color-primary-100: #f3c2a5;
+    --color-on-surface-high: light-dark(
+        var(--b-color-neutral-800),
+        var(--b-color-neutral-200)
+    );
+    --color-on-surface-higher: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+    --color-surface-higher: light-dark(
+        var(--b-color-neutral-700),
+        var(--b-color-neutral-200)
+    );
 
-    --color-red-900: #ed0c0c;
-    --color-red-500: #ff7373;
-    --color-red-100: #f65a5a;
-    --color-green-900: #008a00;
-    --color-green-500: #8bff8b;
-    --color-green-100: #60f060;
-    --color-yellow-900: #774b06;
-    --color-yellow-500: #f8eb8c;
-    --color-yellow-100: #cccc00;
-    --color-blue-900: #0074d9;
-    --color-blue-500: #85b4ff;
-    --color-blue-100: #1793ff;
+    --color-surface-container: light-dark(
+        var(--b-color-neutral-200),
+        var(--b-color-neutral-800)
+    );
 
-    --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
-    --font-mono: Consolas, "Liberation Mono", "Lucida Console";
+    --color-outline: light-dark(
+        var(--b-color-neutral-400),
+        var(--b-color-neutral-600)
+    );
+    --color-outline-low: light-dark(
+        var(--b-color-neutral-200),
+        var(--b-color-neutral-800)
+    );
+
+    --color-disabled: light-dark(
+        var(--b-color-neutral-600),
+        var(--b-color-neutral-400)
+    );
+
+    --color-primary: light-dark(
+        var(--b-color-orange-500),
+        var(--b-color-orange-500)
+    );
+    --color-on-primary: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+    --color-primary-hover: light-dark(
+        var(--b-color-orange-700),
+        var(--b-color-orange-200)
+    );
+    --color-primary-container: light-dark(
+        var(--b-color-orange-100),
+        var(--b-color-orange-800)
+    );
+
+    --color-error: light-dark(var(--b-color-red-600), var(--b-color-red-400));
+    --color-on-error: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-950)
+    );
+    --color-error-hover: light-dark(
+        var(--b-color-red-800),
+        var(--b-color-red-200)
+    );
+
+    --color-success: light-dark(
+        var(--b-color-green-500),
+        var(--b-color-green-500)
+    );
+    --color-on-success: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+
+    --color-warning: light-dark(
+        var(--b-color-yellow-500),
+        var(--b-color-yellow-500)
+    );
+    --color-on-warning: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+
+    --color-info: light-dark(var(--b-color-blue-500), var(--b-color-blue-500));
+    --color-on-info: light-dark(
+        var(--b-color-neutral-50),
+        var(--b-color-neutral-900)
+    );
+
+    --color-focus: light-dark(var(--b-color-blue-500), var(--b-color-blue-100));
+
+    --font-heading: var(--b-font-family-serif);
+    --font-body: var(--b-font-family-sans);
+    --font-code: var(--b-font-family-mono);
 
     --breakpoint-small: 48rem;
     --breakpoint-medium: 64rem;
@@ -40,11 +211,12 @@
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 60px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
 
     --text-s: 0.8rem;
     --text-m: 1rem;
@@ -52,9 +224,6 @@
     --text-xl: 1.4rem;
     --text-2xl: 1.6rem;
     --text-3xl: 1.8rem;
-
-    --font-weight-normal: 500;
-    --font-weight-bold: 900;
 
     --tracking-s: -0.025em;
     --tracking-m: 0em;
@@ -85,14 +254,6 @@
     --text-shadow-m: 0px 2px 2px rgb(0 0 0 / 0.5);
     --text-shadow-l: 0px 3px 3px rgb(0 0 0 / 0.5);
 
-    --animate-spin: spin 2s linear infinite;
-
-    @keyframes spin {
-        to {
-            transform: rotate(360deg);
-        }
-    }
-
     --blur-s: 5px;
     --blur-m: 10px;
     --blur-l: 20px;
@@ -111,35 +272,20 @@
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.3, 0, 0.2, 1);
 
-    --default-transition-duration: 200ms;
-    --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
-}
+    --duration-m: 200ms;
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-neutral-950: #ffffff;
-        --color-neutral-800: #d6d6d6;
-        --color-neutral-600: #a3a3a3;
-        --color-neutral-400: #858585;
-        --color-neutral-200: #525252;
-        --color-neutral-100: #292929;
+    --default-transition-duration: var(--duration-m);
+    --default-transition-timing-function: var(--ease-in-out);
 
-        --color-primary-900: #f3c2a5;
-        --color-primary-500: #e9915d;
-        --color-primary-100: #c1571a;
+    --animate-spin: spin 2s linear infinite;
 
-        --color-red-900: #f65a5a;
-        --color-red-500: #ff7373;
-        --color-red-100: #ed0c0c;
-        --color-green-900: #60f060;
-        --color-green-500: #8bff8b;
-        --color-green-100: #008a00;
-        --color-yellow-900: #cccc00;
-        --color-yellow-500: #f8eb8c;
-        --color-yellow-100: #774b06;
-        --color-blue-900: #1793ff;
-        --color-blue-500: #85b4ff;
-        --color-blue-100: #0074d9;
+    --font-weight-normal: 500;
+    --font-weight-bold: 900;
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
     }
 }
 
@@ -147,23 +293,23 @@
     body {
         --masthead-top-height: 50px;
 
-        background: var(--color-neutral-100);
-        accent-color: var(--color-primary-900);
-        color: var(--color-neutral-950);
-        font-family: var(--font-sans);
+        background: var(--color-surface);
+        accent-color: var(--color-primary);
+        color: var(--color-on-surface);
+        font-family: var(--font-body);
         padding: var(--spacing-none);
         margin: var(--spacing-none);
         scrollbar-gutter: stable;
     }
 
     ::selection {
-        color: var(--color-neutral-100);
-        background: var(--color-primary-900);
+        color: var(--color-on-primary);
+        background: var(--color-primary);
     }
 
     ::-moz-selection {
-        color: var(--color-neutral-100);
-        background: var(--color-primary-900);
+        color: var(--color-on-primary);
+        background: var(--color-primary);
     }
 
     ::-webkit-scrollbar {
@@ -172,17 +318,17 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--color-neutral-600);
+        background: var(--color-on-surface-low);
         border-radius: var(--radius-full);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: var(--color-neutral-800);
+        background: var(--color-on-surface-high);
     }
 
     ::-webkit-scrollbar-track-piece {
-        border-left: 1px solid var(--color-neutral-200);
-        background: var(--color-neutral-100);
+        border-left: 1px solid var(--color-outline-low);
+        background: var(--color-surface);
     }
 
     img,
@@ -195,10 +341,10 @@
 
     .link,
     .link:hover {
-        color: var(--color-neutral-950);
+        color: var(--color-on-surface);
         text-decoration: underline;
         text-underline-offset: 3px;
-        text-decoration-color: var(--color-primary-900);
+        text-decoration-color: var(--color-primary);
     }
 
     .link:hover {
@@ -213,7 +359,7 @@
     .h6 {
         margin: var(--spacing-none);
         margin-bottom: var(--spacing-l);
-        font-family: var(--font-serif);
+        font-family: var(--font-heading);
         word-break: break-all;
     }
 

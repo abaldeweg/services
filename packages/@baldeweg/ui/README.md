@@ -47,33 +47,46 @@ The defaults for CSS properties can be overridden.
 
 ```css
 :root {
-    --color-neutral-950: #292929;
-    --color-neutral-800: #525252;
-    --color-neutral-600: #858585;
-    --color-neutral-400: #a3a3a3;
-    --color-neutral-200: #d6d6d6;
-    --color-neutral-100: #ffffff;
+    --b-color-neutral-50: oklch(95.815% 0 none);
+    --b-color-neutral-100: oklch(89.755% 0 none);
+    --b-color-neutral-200: oklch(80.78% 0 none);
+    --b-color-neutral-300: oklch(72.838% 0 none);
+    --b-color-neutral-400: oklch(65.335% 0 none);
+    --b-color-neutral-500: oklch(57.951% 0 none);
+    --b-color-neutral-600: oklch(51.73% 0 none);
+    --b-color-neutral-700: oklch(43.495% 0 none);
+    --b-color-neutral-800: oklch(34.07% 0 none);
+    --b-color-neutral-900: oklch(23.503% 0 none);
+    --b-color-neutral-950: oklch(17.764% 0 none);
 
-    --color-primary-900: #c1571a;
-    --color-primary-500: #e9915d;
-    --color-primary-100: #f3c2a5;
+    --b-color-orange-50: oklch(0.959 0.019 29.546);
+    --b-color-orange-100: oklch(0.9 0.049 32.144);
+    --b-color-orange-200: oklch(0.81 0.104 36.179);
+    --b-color-orange-300: oklch(0.731 0.164 42.499);
+    --b-color-orange-400: oklch(0.652 0.172 45.661);
+    --b-color-orange-500: oklch(0.597 0.157 45.792);
+    --b-color-orange-600: oklch(0.52 0.136 46.054);
+    --b-color-orange-700: oklch(0.433 0.114 46.173);
+    --b-color-orange-800: oklch(0.338 0.089 45.678);
+    --b-color-orange-900: oklch(0.238 0.063 45.795);
+    --b-color-orange-950: oklch(0.18 0.048 44.712);
 
-    --color-red-900: #ed0c0c;
-    --color-red-500: #ff7373;
-    --color-red-100: #f65a5a;
-    --color-green-900: #008a00;
-    --color-green-500: #8bff8b;
-    --color-green-100: #60f060;
-    --color-yellow-900: #774b06;
-    --color-yellow-500: #f8eb8c;
-    --color-yellow-100: #cccc00;
-    --color-blue-900: #0074d9;
-    --color-blue-500: #85b4ff;
-    --color-blue-100: #1793ff;
+    --b-color-red-100: #f65a5a;
+    --b-color-red-500: #ed0c0c;
+    --b-color-red-900: #8a0808;
+    --b-color-green-100: #60f060;
+    --b-color-green-500: #008a00;
+    --b-color-green-900: #005c00;
+    --b-color-yellow-100: #cccc00;
+    --b-color-yellow-500: #774b06;
+    --b-color-yellow-900: #4a2f03;
+    --b-color-blue-100: #1793ff;
+    --b-color-blue-500: #0074d9;
+    --b-color-blue-900: #004a8c;
 
-    --font-sans: "Open Sans", "Liberation Sans", "Helvetica Neue", Arial;
-    --font-serif: Georgia, Constantia, "DejaVu Serif", "Times New Roman";
-    --font-mono: Consolas, "Liberation Mono", "Lucida Console";
+    --font-heading: var(--b-font-family-serif);
+    --font-body: var(--b-font-family-sans);
+    --font-code: var(--b-font-family-mono);
 
     --breakpoint-small: 48rem;
     --breakpoint-medium: 64rem;
@@ -83,11 +96,12 @@ The defaults for CSS properties can be overridden.
     --container-large: 48rem;
 
     --spacing-none: 0px;
-    --spacing-s: 3px;
-    --spacing-m: 5px;
-    --spacing-l: 10px;
-    --spacing-xl: 20px;
-    --spacing-2xl: 40px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
 
     --text-s: 0.8rem;
     --text-m: 1rem;
@@ -146,6 +160,8 @@ The defaults for CSS properties can be overridden.
 
     --default-transition-duration: 200ms;
     --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+
+    --b-spacing-base: 0.25rem;
 }
 ```
 
@@ -167,7 +183,7 @@ Most of the [Tailwind utility classes](https://tailwindcss.com/docs/) are availa
 
 ### Colors and Sizes
 
-- Colors: `neutral` with the shades `950`, `800`, `600`, `400`, `200`, `100` and `primary`, `red`, `green`, `yellow`, `blue`, with the shades `900`, `500` and `100`
+- Colors: semantic tokens `surface`, `surface-container`, `surface-higher`, `on-surface-higher`, `on-surface`, `on-surface-high`, `on-surface-low`, `outline`, `outline-low`, `disabled`, `primary`, `on-primary`, `primary-hover`, `primary-container`, `focus`, `error`, `on-error`, `error-hover`, `success`, `on-success`, `warning`, `on-warning`, `info`, `on-info`
 - Fonts: `sans`, `serif`, `mono`
 - Font Weight: `normal`, `bold`
 - Spacing: `none`, `s`, `m`, `l`, `xl`, `2xl`
@@ -182,18 +198,18 @@ Most of the [Tailwind utility classes](https://tailwindcss.com/docs/) are availa
 
 ### States
 
-States can be used by prefixing class names with the state and a colon, e.g. `hover:bg-primary-900`. This works for pseudo-classes, pseudo-elements, print and attribute selectors.
+States can be used by prefixing class names with the state and a colon, e.g. `hover:bg-primary`. This works for pseudo-classes, pseudo-elements, print and attribute selectors.
 
 Example for `:hover`:
 
 ```css
-hover: bg-primary-900;
+hover: bg-primary;
 ```
 
 Example for `::after`:
 
 ```css
-after: bg-primary-900;
+after: bg-primary;
 ```
 
 Example for print:
@@ -211,7 +227,7 @@ data-size:p-xl
 
 ### Breakpoints
 
-Breakpoints can be used by prefixing class names with the breakpoint name and a colon, e.g. `small:bg-primary-900`.
+Breakpoints can be used by prefixing class names with the breakpoint name and a colon, e.g. `small:bg-primary`.
 
 | Breakpoint | Min Width | Width for 16px Base Font Size |
 | ---------- | --------- | ----------------------------- |
@@ -220,7 +236,7 @@ Breakpoints can be used by prefixing class names with the breakpoint name and a 
 
 ### Container Queries
 
-Container queries can be used by adding class name `@container` to the container element. The items also need the `@` prefix and the size, e.g. `@medium:bg-primary-900`. A container name is defined by adding `/[NAME]` to the element's class, e.g. `@medium/[NAME]:bg-primary-900`.
+Container queries can be used by adding class name `@container` to the container element. The items also need the `@` prefix and the size, e.g. `@medium:bg-primary`. A container name is defined by adding `/[NAME]` to the element's class, e.g. `@medium/[NAME]:bg-primary`.
 
 | Container Name | Container Size | Width for 16px Base Font Size |
 | -------------- | -------------- | ----------------------------- |
@@ -277,7 +293,7 @@ Some class names support arbitrary values, which can be used by wrapping the val
 
 ### Typography
 
-- Font Family: `font-sans`, `font-serif`, `font-mono`
+- Font Family: `font-body`, `font-heading`, `font-code`
 - Font Size: `text-{size}`
 - Font Weight: `font-normal`, `font-bold`
 - Font Style: `italic`, `not-italic`

@@ -5,7 +5,13 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { render } from "./template.js"
 
 const templatesSubDir = "__test_utils_template__"
-const templatesDir = join(__dirname, "..", "..", "templates", templatesSubDir)
+const templatesDir = join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "templates",
+  templatesSubDir,
+)
 const base = "__test_output__/utils_template"
 const abs = (rel: string) => join(process.cwd(), base, rel)
 
