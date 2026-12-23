@@ -10,6 +10,7 @@ import eslintPluginImport from "eslint-plugin-import";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import e18e from '@e18e/eslint-plugin';
 
 export default defineConfig([
   {
@@ -49,4 +50,5 @@ export default defineConfig([
     files: ["apps/@baldeweg/ui/**/*.{js,mjs,cjs,ts,mts,cts,vue}"],
     extends: [...(storybook.configs["flat/recommended"] as any)],
   },
+  e18e.configs.recommended,
 ]);

@@ -8,6 +8,7 @@
   "type": "module",
   "license": "MIT",
   "devDependencies": {
+    "@e18e/eslint-plugin": "0.8.1",
     "@eslint/js": "10.0.1",
     "@vitest/eslint-plugin": "1.6.28",
     "@vue/eslint-config-typescript": "14.9.0",
