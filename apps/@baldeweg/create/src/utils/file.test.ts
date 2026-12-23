@@ -96,30 +96,32 @@ describe("file", () => {
   })
 
   describe("copy", () => {
-    const favicon = join(
+    const defaultLayout = join(
       import.meta.dirname,
       "..",
       "profiles",
       "tsVueProfile",
       "files",
-      "favicon.ico",
+      "DefaultLayout.vue",
     )
 
     it("copies a file from the files directory of the profile", async () => {
       await mkdir(abs(""), { recursive: true })
-      await copy("tsVueProfile", "favicon.ico", `${base}/target.ico`)
+      await copy("tsVueProfile", "DefaultLayout.vue", `${base}/target.vue`)
 
-      expect(await readFile(abs("target.ico"))).toEqual(await readFile(favicon))
+      expect(await readFile(abs("target.vue"))).toEqual(
+        await readFile(defaultLayout),
+      )
     })
 
     it("does not overwrite an existing target and logs an info", async () => {
       await mkdir(abs(""), { recursive: true })
-      await writeFile(abs("target.ico"), "original")
+      await writeFile(abs("target.vue"), "original")
       const infoSpy = vi.spyOn(log, "info")
 
-      await copy("tsVueProfile", "favicon.ico", `${base}/target.ico`)
+      await copy("tsVueProfile", "DefaultLayout.vue", `${base}/target.vue`)
 
-      expect(await readFile(abs("target.ico"), "utf-8")).toBe("original")
+      expect(await readFile(abs("target.vue"), "utf-8")).toBe("original")
       expect(infoSpy).toHaveBeenCalledOnce()
     })
 
@@ -139,7 +141,7 @@ describe("file", () => {
 
     it("throws ENOENT when the target directory is missing", async () => {
       await expect(
-        copy("tsVueProfile", "favicon.ico", `${base}/missing/t.ico`),
+        copy("tsVueProfile", "DefaultLayout.vue", `${base}/missing/t.vue`),
       ).rejects.toMatchObject({ code: "ENOENT" })
     })
   })
