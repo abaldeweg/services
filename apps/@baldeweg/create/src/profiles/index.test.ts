@@ -3,7 +3,7 @@ import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, relative } from "node:path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { getProfile } from "../profiles/index.js"
+import { getProfile } from "./index.js"
 
 vi.mock("../utils/command.js", () => ({
   run: vi.fn(async () => {}),
