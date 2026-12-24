@@ -1,6 +1,7 @@
 package cors
 
 import (
+	"errors"
 	"strings"
 
 	"github.com/gin-contrib/cors"
@@ -14,17 +15,13 @@ func CORS(allowOrigins, allowHeaders string) (gin.HandlerFunc, error) {
 	config := cors.DefaultConfig()
 
 	origins := trimAndSplit(allowOrigins)
+	if len(origins) == 0 {
+		return nil, errors.New(`cors: allowed origins must be set; use "*" to allow all origins`)
+	}
 	for i, o := range origins {
 		origins[i] = normalizeOrigin(o)
 	}
-
-	if len(origins) > 0 {
-		config.AllowOrigins = origins
-		config.AllowAllOrigins = false
-	} else {
-		config.AllowOrigins = nil
-		config.AllowAllOrigins = true
-	}
+	config.AllowOrigins = origins
 
 	headers := trimAndSplit(allowHeaders)
 	if len(headers) > 0 {

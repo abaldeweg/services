@@ -57,15 +57,20 @@ func TestCORSMiddleware_DisallowedOrigin(t *testing.T) {
 	}
 }
 
-func TestCORSMiddleware_AllowAllOriginsWhenEmpty(t *testing.T) {
-	r := setupCORSRouter("", "")
+func TestCORSMiddleware_EmptyOriginsReturnsError(t *testing.T) {
+	if _, err := cors.CORS("", ""); err == nil {
+		t.Fatal("expected error for empty allowed origins, got nil")
+	}
+}
+
+func TestCORSMiddleware_AllowAllOriginsWithWildcard(t *testing.T) {
+	r := setupCORSRouter("*", "")
 
 	w := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/test", nil)
 	req.Header.Set("Origin", "http://test.localhost")
 	r.ServeHTTP(w, req)
 
-	t.Logf("Headers: %+v", w.Header())
 	if w.Code != http.StatusOK {
 		t.Fatalf("expected status 200, got %d", w.Code)
 	}
