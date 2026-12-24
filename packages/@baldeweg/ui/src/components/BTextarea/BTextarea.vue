@@ -28,7 +28,7 @@ const emit = defineEmits<{
     </div>
     <div class="py-m">
       <textarea
-        class="p-l text-m rounded-m focus:border-primary border-outline bg-surface text-on-surface m-0 box-border w-full resize-y border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] focus:outline-none"
+        class="p-l text-body rounded-m focus:border-primary border-outline bg-surface text-on-surface m-0 box-border w-full resize-y border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] focus:outline-none"
         v-bind="$attrs"
         :value="modelValue"
         :name="name"
@@ -41,7 +41,7 @@ const emit = defineEmits<{
         "
       />
     </div>
-    <p v-if="help" class="text-s text-on-surface-high">
+    <p v-if="help" class="text-label text-on-surface-high">
       {{ help }}
     </p>
   </div>

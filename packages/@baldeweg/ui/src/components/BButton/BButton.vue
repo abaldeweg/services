@@ -22,7 +22,7 @@ const emit = defineEmits<{
 
 <template>
   <button
-    class="text-m rounded-m font-body relative m-0 inline-block cursor-pointer overflow-hidden text-center no-underline"
+    class="text-body rounded-m font-body relative m-0 inline-block cursor-pointer overflow-hidden text-center no-underline"
     :class="{
       btn_primary:
         design === 'primary' ||

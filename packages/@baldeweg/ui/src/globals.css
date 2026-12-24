@@ -4,6 +4,8 @@
 :root {
     color-scheme: light dark;
 
+    --text-base: 1rem;
+
     --b-color-neutral-50: oklch(95.815% 0 none);
     --b-color-neutral-100: oklch(89.755% 0 none);
     --b-color-neutral-200: oklch(80.78% 0 none);
@@ -218,12 +220,15 @@
     --spacing-xl: calc(var(--spacing) * 5);
     --spacing-2xl: calc(var(--spacing) * 15);
 
-    --text-s: 0.8rem;
-    --text-m: 1rem;
-    --text-l: 1.2rem;
-    --text-xl: 1.4rem;
-    --text-2xl: 1.6rem;
-    --text-3xl: 1.8rem;
+    --text-label: calc(var(--text-base) * 0.8);
+    --text-body-small: calc(var(--text-base) * 0.8);
+    --text-body: var(--text-base);
+    --text-heading-1: calc(var(--text-base) * 1.8);
+    --text-heading-2: calc(var(--text-base) * 1.6);
+    --text-heading-3: calc(var(--text-base) * 1.4);
+    --text-heading-4: calc(var(--text-base) * 1.2);
+    --text-heading-5: calc(var(--text-base) * 1);
+    --text-heading-6: calc(var(--text-base) * 1);
 
     --tracking-s: -0.025em;
     --tracking-m: 0em;
@@ -364,26 +369,26 @@
     }
 
     .h1 {
-        font-size: var(--text-3xl);
+        font-size: var(--text-heading-1);
     }
 
     .h2 {
-        font-size: var(--text-2xl);
+        font-size: var(--text-heading-2);
     }
 
     .h3 {
-        font-size: var(--text-xl);
+        font-size: var(--text-heading-3);
     }
 
     .h4 {
-        font-size: var(--text-l);
+        font-size: var(--text-heading-4);
     }
 
     .h5 {
-        font-size: var(--text-m);
+        font-size: var(--text-heading-5);
     }
 
     .h6 {
-        font-size: var(--text-m);
+        font-size: var(--text-heading-6);
     }
 }
