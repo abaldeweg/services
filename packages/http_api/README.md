@@ -83,6 +83,7 @@ func NewApp() (*App, error) {
  // Config
  cfg := config.NewConfig()
  cfg.LoadEnv()
+ cfg.Viper.SetDefault("CORS_ALLOW_ORIGIN", "*")
  a.Config = cfg.Viper
 
  // Mode
@@ -484,6 +485,19 @@ import (
 r := gin.Default()
 
 // Pass allowed origins and allowed headers as comma-separated strings.
-// An empty origin string allows all origins ("*").
-r.Use(cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type"))
+// Use "*" to allow all origins. An empty origin string returns an error.
+corsHandler, err := cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type")
+if err != nil {
+    return err
+}
+r.Use(corsHandler)
+```
+
+`CORS` returns an error for an empty or invalid origin list (e.g. origins without an `http://` or `https://` scheme). Call it before registering routes.
+
+Used in `NewApp`, the default for `CORS_ALLOW_ORIGIN` is `*` if the variable is not set:
+
+```go
+cfg.LoadEnv()
+cfg.Viper.SetDefault("CORS_ALLOW_ORIGIN", "*")
 ```

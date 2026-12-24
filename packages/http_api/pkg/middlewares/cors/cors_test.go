@@ -10,12 +10,22 @@ import (
 )
 
 func setupCORSRouter(allowOrigins, allowHeaders string) *gin.Engine {
+	handler, err := cors.CORS(allowOrigins, allowHeaders)
+	if err != nil {
+		panic(err)
+	}
 	r := gin.New()
-	r.Use(cors.CORS(allowOrigins, allowHeaders))
+	r.Use(handler)
 	r.GET("/test", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 	return r
+}
+
+func TestCORS_InvalidOriginReturnsError(t *testing.T) {
+	if _, err := cors.CORS("ftp://localhost", ""); err == nil {
+		t.Fatal("expected error for origin without http/https scheme, got nil")
+	}
 }
 
 func TestCORSMiddleware_AllowedOrigin(t *testing.T) {
@@ -47,15 +57,20 @@ func TestCORSMiddleware_DisallowedOrigin(t *testing.T) {
 	}
 }
 
-func TestCORSMiddleware_AllowAllOriginsWhenEmpty(t *testing.T) {
-	r := setupCORSRouter("", "")
+func TestCORSMiddleware_EmptyOriginsReturnsError(t *testing.T) {
+	if _, err := cors.CORS("", ""); err == nil {
+		t.Fatal("expected error for empty allowed origins, got nil")
+	}
+}
+
+func TestCORSMiddleware_AllowAllOriginsWithWildcard(t *testing.T) {
+	r := setupCORSRouter("*", "")
 
 	w := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/test", nil)
 	req.Header.Set("Origin", "http://test.localhost")
 	r.ServeHTTP(w, req)
 
-	t.Logf("Headers: %+v", w.Header())
 	if w.Code != http.StatusOK {
 		t.Fatalf("expected status 200, got %d", w.Code)
 	}
@@ -82,8 +97,12 @@ func TestCORSMiddleware_OriginWithoutScheme(t *testing.T) {
 
 func TestCORS_PreflightAndWildcard(t *testing.T) {
 	gin.SetMode(gin.TestMode)
+	corsHandler, err := cors.CORS("*", "Authorization, Content-Type")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 	r := gin.New()
-	r.Use(cors.CORS("*", "Authorization, Content-Type"))
+	r.Use(corsHandler)
 
 	r.GET("/test", func(c *gin.Context) {
 		c.String(http.StatusOK, "ok")
