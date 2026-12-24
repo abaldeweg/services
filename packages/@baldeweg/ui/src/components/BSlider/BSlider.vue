@@ -100,14 +100,14 @@ onUnmounted(() => {
 
 .slider:hover .slider_arrow_left.isVisible {
   left: 0;
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
+  border-top-right-radius: var(--radius-m);
+  border-bottom-right-radius: var(--radius-m);
 }
 
 .slider:hover .slider_arrow_right.isVisible {
   right: 0;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
+  border-top-left-radius: var(--radius-m);
+  border-bottom-left-radius: var(--radius-m);
 }
 
 .slider_arrow_left:focus,

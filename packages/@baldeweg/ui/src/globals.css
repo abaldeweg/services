@@ -91,6 +91,9 @@
     --b-color-blue-950: oklch(18.03% 0.045 244.78);
 
     --b-spacing-base: 0.25rem;
+    --b-tracking-base: 0.025em;
+    --b-leading-base: 1;
+    --b-radius-base: 20px;
 
     --b-font-family-sans:
         "Open Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
@@ -230,15 +233,15 @@
     --text-heading-5: calc(var(--text-base) * 1);
     --text-heading-6: calc(var(--text-base) * 1);
 
-    --tracking-s: -0.025em;
-    --tracking-m: 0em;
-    --tracking-l: 0.025em;
+    --tracking-s: calc(var(--b-tracking-base) * -1);
+    --tracking-m: calc(var(--b-tracking-base) * 0);
+    --tracking-l: var(--b-tracking-base);
 
-    --leading-m: 1;
+    --leading-m: var(--b-leading-base);
 
-    --radius-s: 10px;
-    --radius-m: 20px;
-    --radius-l: 40px;
+    --radius-s: calc(var(--b-radius-base) * 0.5);
+    --radius-m: var(--b-radius-base);
+    --radius-l: calc(var(--b-radius-base) * 2);
     --radius-full: 9999px;
 
     --shadow-s: 0 2px 2px 1px rgb(0 0 0 / 0.3);
