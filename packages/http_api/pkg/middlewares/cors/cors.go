@@ -8,8 +8,9 @@ import (
 )
 
 // CORS returns a Gin middleware for CORS handling configured
-// with allowed origins and headers.
-func CORS(allowOrigins, allowHeaders string) gin.HandlerFunc {
+// with allowed origins and headers. It returns an error for invalid
+// configurations instead of panicking.
+func CORS(allowOrigins, allowHeaders string) (gin.HandlerFunc, error) {
 	config := cors.DefaultConfig()
 
 	origins := trimAndSplit(allowOrigins)
@@ -30,7 +31,11 @@ func CORS(allowOrigins, allowHeaders string) gin.HandlerFunc {
 		config.AddAllowHeaders(headers...)
 	}
 
-	return cors.New(config)
+	if err := config.Validate(); err != nil {
+		return nil, err
+	}
+
+	return cors.New(config), nil
 }
 
 // normalizeOrigin ensures an origin has a scheme or valid wildcard format.

@@ -136,6 +136,10 @@ func (s *Server) SetCORS(corsAllowOrigin, corsAllowHeaders string) error {
 	if s.router == nil {
 		return errors.New("server: router is not initialized")
 	}
-	s.router.Use(cors.CORS(corsAllowOrigin, corsAllowHeaders))
+	handler, err := cors.CORS(corsAllowOrigin, corsAllowHeaders)
+	if err != nil {
+		return err
+	}
+	s.router.Use(handler)
 	return nil
 }

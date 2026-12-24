@@ -485,5 +485,11 @@ r := gin.Default()
 
 // Pass allowed origins and allowed headers as comma-separated strings.
 // An empty origin string allows all origins ("*").
-r.Use(cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type"))
+corsHandler, err := cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type")
+if err != nil {
+    return err
+}
+r.Use(corsHandler)
 ```
+
+`CORS` returns an error for invalid origins (e.g. origins without an `http://` or `https://` scheme). Call it before registering routes.
