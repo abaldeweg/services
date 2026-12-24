@@ -1,11 +1,5 @@
 # Changelog
 
-## v0.23.0
-
-- Replaced the text size vars `--text-s`, `--text-m`, `--text-l`, `--text-xl`, `--text-2xl` and `--text-3xl` with a scale based on `--text-base` (`1rem`) in `:root`.
-    - `--text-label` (0.8rem), `--text-body-small` (0.8rem), `--text-body` (1rem)
-    - `--text-heading-1` (1.8rem) to `--text-heading-6` (1rem)
-
 ## v0.22.0
 
 - New vars for colors, see packages/@baldeweg/ui/src/globals.css
@@ -15,6 +9,9 @@
     - `--font-sans` to `--font-body` (`font-sans` to `font-body`)
     - `--font-serif` to `--font-heading` (`font-serif` to `font-heading`)
     - `--font-mono` to `--font-code` (`font-mono` to `font-code`)
+- Replaced the text size vars `--text-s`, `--text-m`, `--text-l`, `--text-xl`, `--text-2xl` and `--text-3xl` with a scale based on `--text-base` (`1rem`) in `:root`.
+    - `--text-label` (0.8rem), `--text-body-small` (0.8rem), `--text-body` (1rem)
+    - `--text-heading-1` (1.8rem) to `--text-heading-6` (1rem)
 
 ## v0.21.0
 
