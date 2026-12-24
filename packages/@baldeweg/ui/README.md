@@ -103,12 +103,17 @@ The defaults for CSS properties can be overridden.
     --spacing-xl: calc(var(--spacing) * 5);
     --spacing-2xl: calc(var(--spacing) * 15);
 
-    --text-s: 0.8rem;
-    --text-m: 1rem;
-    --text-l: 1.2rem;
-    --text-xl: 1.5rem;
-    --text-2xl: 1.6rem;
-    --text-3xl: 1.8rem;
+    --text-base: 1rem;
+
+    --text-label: calc(var(--text-base) * 0.8);
+    --text-body-small: calc(var(--text-base) * 0.8);
+    --text-body: var(--text-base);
+    --text-heading-1: calc(var(--text-base) * 1.8);
+    --text-heading-2: calc(var(--text-base) * 1.6);
+    --text-heading-3: calc(var(--text-base) * 1.4);
+    --text-heading-4: calc(var(--text-base) * 1.2);
+    --text-heading-5: calc(var(--text-base) * 1);
+    --text-heading-6: calc(var(--text-base) * 1);
 
     --font-weight-normal: 500;
     --font-weight-bold: 900;

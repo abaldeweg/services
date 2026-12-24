@@ -46,7 +46,7 @@ const emit = defineEmits<{
     <div class="py-m">
       <input
         :class="[
-          'p-l text-m rounded-m border-outline bg-surface text-on-surface m-0 box-border w-full border',
+          'p-l text-body rounded-m border-outline bg-surface text-on-surface m-0 box-border w-full border',
           'focus:border-primary hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] focus:outline-none',
           type === 'color' && 'h-[40px] w-[90px]',
           type === 'range' && 'p-0',
@@ -61,7 +61,7 @@ const emit = defineEmits<{
         "
       />
     </div>
-    <p v-if="help" class="text-s text-on-surface-high">
+    <p v-if="help" class="text-label text-on-surface-high">
       {{ help }}
     </p>
   </div>
