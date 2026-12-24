@@ -118,15 +118,10 @@ The defaults for CSS properties can be overridden.
     --font-weight-normal: 500;
     --font-weight-bold: 900;
 
-    --tracking-s: -0.025em;
-    --tracking-m: 0em;
-    --tracking-l: 0.025em;
+    --b-tracking-base: 0.025em;
+    --b-leading-base: 1;
+    --b-radius-base: 20px;
 
-    --leading-m: 1;
-
-    --radius-s: 10px;
-    --radius-m: 20px;
-    --radius-l: 40px;
     --radius-full: 9999px;
 
     --shadow-s: 0 2px 2px 1px rgb(0 0 0 / 0.3);

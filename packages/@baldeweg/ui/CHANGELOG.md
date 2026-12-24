@@ -2,6 +2,10 @@
 
 ## v0.22.0
 
+- Tracking, leading and radius are derived from base vars in `:root`: `--b-tracking-base`, `--b-leading-base` and `--b-radius-base`. Values are unchanged.
+    - `--radius-m` is the base (`--b-radius-base`), `--radius-s` is half and `--radius-l` is double.
+- `BSlider` arrow radius uses `--radius-m` instead of a hardcoded `20px`.
+
 - New vars for colors, see packages/@baldeweg/ui/src/globals.css
 - Adjusted values for spacing.
 - Font variables are now defined in `:root` as `--b-font-family-sans`, `--b-font-family-serif`, `--b-font-family-mono`.
