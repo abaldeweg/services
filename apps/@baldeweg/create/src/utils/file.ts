@@ -79,10 +79,14 @@ export const create = async (
 }
 
 /**
- * Copies a file from `templates/` to the target path. Useful for binaries and images.
+ * Copies a file from the `files/` directory of `profile` to the target path. Useful for binaries and images.
  */
-export const copy = async (source: string, target: string): Promise<void> => {
-  const absSource = getSourcePath(source)
+export const copy = async (
+  profile: string,
+  source: string,
+  target: string,
+): Promise<void> => {
+  const absSource = getSourcePath(profile, "files", source)
   const absTarget = getTargetPath(target)
 
   try {

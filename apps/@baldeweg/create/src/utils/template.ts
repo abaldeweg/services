@@ -5,14 +5,15 @@ import { UtilError } from "./errors.js"
 import { getSourcePath, getTargetPath } from "./paths.js"
 
 /**
- * Renders an EJS template from `templates/` into the target path and substitutes variables.
+ * Renders an EJS template from the `templates/` directory of `profile` into the target path and substitutes variables.
  */
 export const render = async (
+  profile: string,
   template: string,
   target: string,
   variables: Record<string, string | number | boolean> = {},
 ): Promise<void> => {
-  const absTemplate = getSourcePath(template)
+  const absTemplate = getSourcePath(profile, "templates", template)
   const absTarget = getTargetPath(target)
 
   let source: string

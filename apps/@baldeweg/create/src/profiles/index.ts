@@ -1,10 +1,10 @@
 import type { Profile } from "./../types/types.js"
-import { baseProfile } from "./baseProfile.js"
-import { devcontainerProfile } from "./devcontainerProfile.js"
-import { goModuleProfile } from "./goModuleProfile.js"
-import { notebookProfile } from "./notebookProfile.js"
-import { tsLibProfile } from "./tsLibProfile.js"
-import { tsVueProfile } from "./tsVueProfile.js"
+import { baseProfile } from "./baseProfile/index.js"
+import { devcontainerProfile } from "./devcontainerProfile/index.js"
+import { goModuleProfile } from "./goModuleProfile/index.js"
+import { notebookProfile } from "./notebookProfile/index.js"
+import { tsLibProfile } from "./tsLibProfile/index.js"
+import { tsVueProfile } from "./tsVueProfile/index.js"
 
 /**
  * Registry of available profiles.

@@ -1,16 +1,16 @@
 import { text, select } from "@clack/prompts"
 import { parse, stringify } from "yaml"
-import { run as runCommand } from "../utils/command.js"
-import { create as createDir } from "../utils/dir.js"
+import { run as runCommand } from "../../utils/command.js"
+import { create as createDir } from "../../utils/dir.js"
 import {
   create as createFile,
   exists as existsFile,
   read as readFile,
-} from "../utils/file.js"
-import { dirs as listPkgDirs, exists as existsPkg } from "../utils/pkg.js"
-import { slug } from "../utils/string.js"
-import { render as renderTemplate } from "../utils/template.js"
-import type { Profile } from "../types/types.js"
+} from "../../utils/file.js"
+import { dirs as listPkgDirs, exists as existsPkg } from "../../utils/pkg.js"
+import { slug } from "../../utils/string.js"
+import { render as renderTemplate } from "../../utils/template.js"
+import type { Profile } from "../../types/types.js"
 
 /**
  * Create a typescript library.
@@ -107,7 +107,11 @@ export const tsLibProfile: Profile = {
       ) + "\n",
     )
 
-    await renderTemplate("ts_lib/npmrc.ejs", `${outputDir}/${name}/.npmrc`)
+    await renderTemplate(
+      "tsLibProfile",
+      "npmrc.ejs",
+      `${outputDir}/${name}/.npmrc`,
+    )
 
     await createFile(
       `${outputDir}/${name}`,
@@ -138,7 +142,8 @@ export const tsLibProfile: Profile = {
     )
 
     await renderTemplate(
-      "ts_lib/vitest.config.ts.ejs",
+      "tsLibProfile",
+      "vitest.config.ts.ejs",
       `${outputDir}/${name}/vitest.config.ts`,
     )
 
@@ -150,13 +155,15 @@ export const tsLibProfile: Profile = {
     await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
 
     await renderTemplate(
-      "ts_lib/release.yaml.ejs",
+      "tsLibProfile",
+      "release.yaml.ejs",
       `.github/workflows/release_${slug(name)}.yaml`,
       { outputDir, name },
     )
 
     await renderTemplate(
-      "ts_lib/ci.yaml.ejs",
+      "tsLibProfile",
+      "ci.yaml.ejs",
       `.github/workflows/ci_${slug(name)}.yaml`,
       { name, outputDir },
     )
