@@ -23,7 +23,7 @@ func setupCORSRouter(allowOrigins, allowHeaders string) *gin.Engine {
 }
 
 func TestCORS_InvalidOriginReturnsError(t *testing.T) {
-	if _, err := cors.CORS("ftp://example.com", ""); err == nil {
+	if _, err := cors.CORS("ftp://localhost", ""); err == nil {
 		t.Fatal("expected error for origin without http/https scheme, got nil")
 	}
 }
