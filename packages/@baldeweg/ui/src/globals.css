@@ -4,8 +4,6 @@
 :root {
     color-scheme: light dark;
 
-    --text-base: 1rem;
-
     --b-color-neutral-50: oklch(95.815% 0 none);
     --b-color-neutral-100: oklch(89.755% 0 none);
     --b-color-neutral-200: oklch(80.78% 0 none);
@@ -90,17 +88,19 @@
     --b-color-blue-900: oklch(21.68% 0.058 247.83);
     --b-color-blue-950: oklch(18.03% 0.045 244.78);
 
-    --b-spacing-base: 0.25rem;
-    --b-tracking-base: 0.025em;
-    --b-leading-base: 1;
-    --b-radius-base: 20px;
-
     --b-font-family-sans:
         "Open Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
     --b-font-family-serif:
         Georgia, Constantia, "DejaVu Serif", "Times New Roman", serif;
     --b-font-family-mono:
         Consolas, "Liberation Mono", "Lucida Console", monospace;
+
+    --text-base: 1rem;
+    --b-tracking-base: 0.025em;
+    --b-leading-base: 1;
+
+    --b-spacing-base: 0.25rem;
+    --b-radius-base: 20px;
 }
 
 @theme {
@@ -208,21 +208,6 @@
     --font-body: var(--b-font-family-sans);
     --font-code: var(--b-font-family-mono);
 
-    --breakpoint-small: 48rem;
-    --breakpoint-medium: 64rem;
-
-    --container-small: 24rem;
-    --container-medium: 32rem;
-    --container-large: 48rem;
-
-    --spacing-none: 0px;
-    --spacing: var(--b-spacing-base);
-    --spacing-s: calc(var(--spacing) * 1);
-    --spacing-m: calc(var(--spacing) * 1.5);
-    --spacing-l: calc(var(--spacing) * 2.5);
-    --spacing-xl: calc(var(--spacing) * 5);
-    --spacing-2xl: calc(var(--spacing) * 15);
-
     --text-label: calc(var(--text-base) * 0.8);
     --text-body-small: calc(var(--text-base) * 0.8);
     --text-body: var(--text-base);
@@ -233,16 +218,34 @@
     --text-heading-5: calc(var(--text-base) * 1);
     --text-heading-6: calc(var(--text-base) * 1);
 
+    --font-weight-normal: 500;
+    --font-weight-bold: 900;
+
     --tracking-s: calc(var(--b-tracking-base) * -1);
     --tracking-m: calc(var(--b-tracking-base) * 0);
     --tracking-l: var(--b-tracking-base);
 
     --leading-m: var(--b-leading-base);
 
+    --spacing-none: 0px;
+    --spacing: var(--b-spacing-base);
+    --spacing-s: calc(var(--spacing) * 1);
+    --spacing-m: calc(var(--spacing) * 1.5);
+    --spacing-l: calc(var(--spacing) * 2.5);
+    --spacing-xl: calc(var(--spacing) * 5);
+    --spacing-2xl: calc(var(--spacing) * 15);
+
     --radius-s: calc(var(--b-radius-base) * 0.5);
     --radius-m: var(--b-radius-base);
     --radius-l: calc(var(--b-radius-base) * 2);
     --radius-full: 9999px;
+
+    --breakpoint-small: 48rem;
+    --breakpoint-medium: 64rem;
+
+    --container-small: 24rem;
+    --container-medium: 32rem;
+    --container-large: 48rem;
 
     --shadow-s: 0 2px 2px 1px rgb(0 0 0 / 0.3);
     --shadow-m: 0 5px 5px 2px rgb(0 0 0 / 0.3);
@@ -286,9 +289,6 @@
     --default-transition-timing-function: var(--ease-in-out);
 
     --animate-spin: spin 2s linear infinite;
-
-    --font-weight-normal: 500;
-    --font-weight-bold: 900;
 
     @keyframes spin {
         to {
