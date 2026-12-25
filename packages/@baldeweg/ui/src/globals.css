@@ -315,6 +315,7 @@
         accent-color: var(--color-primary);
         color: var(--color-on-surface);
         font-family: var(--font-body);
+        font-synthesis: none;
         padding: var(--spacing-none);
         margin: var(--spacing-none);
         scrollbar-gutter: stable;
