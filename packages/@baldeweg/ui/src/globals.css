@@ -99,8 +99,16 @@
     --b-tracking-base: 0.025em;
     --b-leading-base: 1;
 
+    --b-font-weight-offset: 0;
+
     --b-spacing-base: 0.25rem;
     --b-radius-base: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --b-font-weight-offset: -30;
+    }
 }
 
 @theme {
@@ -218,10 +226,10 @@
     --text-heading-5: calc(var(--text-base) * 1);
     --text-heading-6: calc(var(--text-base) * 1);
 
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
+    --font-weight-normal: calc(400 + var(--b-font-weight-offset));
+    --font-weight-medium: calc(500 + var(--b-font-weight-offset));
+    --font-weight-semibold: calc(600 + var(--b-font-weight-offset));
+    --font-weight-bold: calc(700 + var(--b-font-weight-offset));
 
     --tracking-s: calc(var(--b-tracking-base) * -1);
     --tracking-m: calc(var(--b-tracking-base) * 0);
