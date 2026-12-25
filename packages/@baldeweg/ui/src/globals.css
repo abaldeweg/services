@@ -97,7 +97,7 @@
 
     --b-text-base: 1rem;
     --b-tracking-base: 0.025em;
-    --b-leading-base: 1;
+    --b-leading-base: 1.5;
 
     --b-font-weight-offset: 0;
 
@@ -216,26 +216,37 @@
     --font-body: var(--b-font-family-sans);
     --font-code: var(--b-font-family-mono);
 
+    --tracking-s: calc(var(--b-tracking-base) * -1);
+    --tracking-m: calc(var(--b-tracking-base) * 0);
+    --tracking-l: var(--b-tracking-base);
+
+    --leading-s: calc(var(--b-leading-base) * 0.8);
+    --leading-m: var(--b-leading-base);
+    --leading-l: calc(var(--b-leading-base) * 1.2);
+
     --text-label: calc(var(--b-text-base) * 0.8);
+    --text-label--line-height: var(--leading-m);
     --text-body-small: calc(var(--b-text-base) * 0.8);
+    --text-body-small--line-height: var(--leading-m);
     --text-body: var(--b-text-base);
+    --text-body--line-height: var(--leading-m);
     --text-heading-1: calc(var(--b-text-base) * 1.8);
+    --text-heading-1--line-height: var(--leading-s);
     --text-heading-2: calc(var(--b-text-base) * 1.6);
+    --text-heading-2--line-height: var(--leading-s);
     --text-heading-3: calc(var(--b-text-base) * 1.4);
+    --text-heading-3--line-height: var(--leading-s);
     --text-heading-4: calc(var(--b-text-base) * 1.2);
+    --text-heading-4--line-height: var(--leading-s);
     --text-heading-5: calc(var(--b-text-base) * 1);
+    --text-heading-5--line-height: var(--leading-s);
     --text-heading-6: calc(var(--b-text-base) * 1);
+    --text-heading-6--line-height: var(--leading-s);
 
     --font-weight-normal: calc(400 + var(--b-font-weight-offset));
     --font-weight-medium: calc(500 + var(--b-font-weight-offset));
     --font-weight-semibold: calc(600 + var(--b-font-weight-offset));
     --font-weight-bold: calc(700 + var(--b-font-weight-offset));
-
-    --tracking-s: calc(var(--b-tracking-base) * -1);
-    --tracking-m: calc(var(--b-tracking-base) * 0);
-    --tracking-l: var(--b-tracking-base);
-
-    --leading-m: var(--b-leading-base);
 
     --spacing-none: 0px;
     --spacing: var(--b-spacing-base);
@@ -315,6 +326,8 @@
         accent-color: var(--color-primary);
         color: var(--color-on-surface);
         font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
         font-synthesis: none;
         padding: var(--spacing-none);
         margin: var(--spacing-none);
@@ -395,25 +408,31 @@
 
     .h1 {
         font-size: var(--text-heading-1);
+        line-height: var(--text-heading-1--line-height);
     }
 
     .h2 {
         font-size: var(--text-heading-2);
+        line-height: var(--text-heading-2--line-height);
     }
 
     .h3 {
         font-size: var(--text-heading-3);
+        line-height: var(--text-heading-3--line-height);
     }
 
     .h4 {
         font-size: var(--text-heading-4);
+        line-height: var(--text-heading-4--line-height);
     }
 
     .h5 {
         font-size: var(--text-heading-5);
+        line-height: var(--text-heading-5--line-height);
     }
 
     .h6 {
         font-size: var(--text-heading-6);
+        line-height: var(--text-heading-6--line-height);
     }
 }
