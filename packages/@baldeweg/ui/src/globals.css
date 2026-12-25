@@ -95,7 +95,7 @@
     --b-font-family-mono:
         Consolas, "Liberation Mono", "Lucida Console", monospace;
 
-    --text-base: 1rem;
+    --b-text-base: 1rem;
     --b-tracking-base: 0.025em;
     --b-leading-base: 1;
 
@@ -216,15 +216,15 @@
     --font-body: var(--b-font-family-sans);
     --font-code: var(--b-font-family-mono);
 
-    --text-label: calc(var(--text-base) * 0.8);
-    --text-body-small: calc(var(--text-base) * 0.8);
-    --text-body: var(--text-base);
-    --text-heading-1: calc(var(--text-base) * 1.8);
-    --text-heading-2: calc(var(--text-base) * 1.6);
-    --text-heading-3: calc(var(--text-base) * 1.4);
-    --text-heading-4: calc(var(--text-base) * 1.2);
-    --text-heading-5: calc(var(--text-base) * 1);
-    --text-heading-6: calc(var(--text-base) * 1);
+    --text-label: calc(var(--b-text-base) * 0.8);
+    --text-body-small: calc(var(--b-text-base) * 0.8);
+    --text-body: var(--b-text-base);
+    --text-heading-1: calc(var(--b-text-base) * 1.8);
+    --text-heading-2: calc(var(--b-text-base) * 1.6);
+    --text-heading-3: calc(var(--b-text-base) * 1.4);
+    --text-heading-4: calc(var(--b-text-base) * 1.2);
+    --text-heading-5: calc(var(--b-text-base) * 1);
+    --text-heading-6: calc(var(--b-text-base) * 1);
 
     --font-weight-normal: calc(400 + var(--b-font-weight-offset));
     --font-weight-medium: calc(500 + var(--b-font-weight-offset));
