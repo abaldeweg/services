@@ -1,6 +1,5 @@
 import { mkdir, rm, stat, writeFile } from "node:fs/promises"
 import { join } from "path"
-import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { create } from "./dir.js"
 
@@ -30,13 +29,12 @@ describe("dir.create", () => {
     })
   })
 
-  it("logs an info and does nothing when the directory already exists", async () => {
+  it("throws EXISTS when the directory already exists", async () => {
     await mkdir(abs("existing"), { recursive: true })
-    const infoSpy = vi.spyOn(log, "info")
 
-    await expect(create(`${base}/existing`)).resolves.toBeUndefined()
-
-    expect(infoSpy).toHaveBeenCalledOnce()
+    await expect(create(`${base}/existing`)).rejects.toMatchObject({
+      code: "EXISTS",
+    })
     expect((await stat(abs("existing"))).isDirectory()).toBe(true)
   })
 

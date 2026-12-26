@@ -1,7 +1,8 @@
-import { text, select } from "@clack/prompts"
+import { log, text, select } from "@clack/prompts"
 import { parse, stringify } from "yaml"
 import { run as runCommand } from "../../utils/command.js"
 import { create as createDir } from "../../utils/dir.js"
+import { UtilError } from "../../utils/errors.js"
 import {
   create as createFile,
   exists as existsFile,
@@ -66,127 +67,260 @@ export const tsLibProfile: Profile = {
       `${outputDir}/${name}/src`,
     ]
     for (const path of dirs) {
-      await createDir(path, { recursive: true })
+      try {
+        await createDir(path, { recursive: true })
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
-    await createFile(
-      `${outputDir}/${name}`,
-      "package.json",
-      JSON.stringify(
-        {
-          name,
-          type: "module",
-          version: "0.0.0",
-          main: "dist/index.js",
-          types: "dist/index.d.ts",
-          scripts: {
-            build: "tsc",
-            test: "vitest",
-            knip: "knip",
-            lint: "eslint",
-            "lint-fix": "eslint --fix",
-            prettier: "prettier --check .",
-            "prettier-fix": "prettier --write .",
+    try {
+      await createFile(
+        `${outputDir}/${name}`,
+        "package.json",
+        JSON.stringify(
+          {
+            name,
+            type: "module",
+            version: "0.0.0",
+            main: "dist/index.js",
+            types: "dist/index.d.ts",
+            scripts: {
+              build: "tsc",
+              test: "vitest",
+              knip: "knip",
+              lint: "eslint",
+              "lint-fix": "eslint --fix",
+              prettier: "prettier --check .",
+              "prettier-fix": "prettier --write .",
+            },
+            devDependencies: {
+              "@types/ejs": "3.1.5",
+              "@types/js-yaml": "4.0.9",
+              "@types/node": "24.8.1",
+              knip: "5.82.0",
+              prettier: "3.8.0",
+              typescript: "5.9.3",
+              vitest: "3.2.4",
+            },
+            repository: {
+              type: "git",
+              url: options.repo,
+            },
           },
-          devDependencies: {
-            "@types/ejs": "3.1.5",
-            "@types/js-yaml": "4.0.9",
-            "@types/node": "24.8.1",
-            knip: "5.82.0",
-            prettier: "3.8.0",
-            typescript: "5.9.3",
-            vitest: "3.2.4",
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "tsLibProfile",
+        "npmrc.ejs",
+        `${outputDir}/${name}/.npmrc`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        `${outputDir}/${name}`,
+        "tsconfig.json",
+        JSON.stringify(
+          {
+            compilerOptions: {
+              outDir: "./dist",
+              module: "nodenext",
+              target: "esnext",
+              types: ["vitest/globals"],
+              sourceMap: true,
+              declaration: true,
+              declarationMap: true,
+              noUncheckedIndexedAccess: true,
+              exactOptionalPropertyTypes: true,
+              strict: true,
+              verbatimModuleSyntax: true,
+              isolatedModules: true,
+              noUncheckedSideEffectImports: true,
+              moduleDetection: "force",
+              skipLibCheck: true,
+            },
           },
-          repository: {
-            type: "git",
-            url: options.repo,
-          },
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsLibProfile",
-      "npmrc.ejs",
-      `${outputDir}/${name}/.npmrc`,
-    )
+    try {
+      await renderTemplate(
+        "tsLibProfile",
+        "vitest.config.ts.ejs",
+        `${outputDir}/${name}/vitest.config.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `${outputDir}/${name}`,
-      "tsconfig.json",
-      JSON.stringify(
-        {
-          compilerOptions: {
-            outDir: "./dist",
-            module: "nodenext",
-            target: "esnext",
-            types: ["vitest/globals"],
-            sourceMap: true,
-            declaration: true,
-            declarationMap: true,
-            noUncheckedIndexedAccess: true,
-            exactOptionalPropertyTypes: true,
-            strict: true,
-            verbatimModuleSyntax: true,
-            isolatedModules: true,
-            noUncheckedSideEffectImports: true,
-            moduleDetection: "force",
-            skipLibCheck: true,
-          },
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+    try {
+      await createFile(`${outputDir}/${name}/src`, "index.ts", "")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsLibProfile",
-      "vitest.config.ts.ejs",
-      `${outputDir}/${name}/vitest.config.ts`,
-    )
+    try {
+      await createFile(`${outputDir}/${name}/src`, "index.test.ts", "")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(`${outputDir}/${name}/src`, "index.ts", "")
-    await createFile(`${outputDir}/${name}/src`, "index.test.ts", "")
+    try {
+      await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
+    try {
+      await createFile(
+        `${outputDir}/${name}`,
+        "CHANGELOG.md",
+        `# Changelog\n\n`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
+    try {
+      await renderTemplate(
+        "tsLibProfile",
+        "release.yaml.ejs",
+        `.github/workflows/release_${slug(name)}.yaml`,
+        { outputDir, name },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsLibProfile",
-      "release.yaml.ejs",
-      `.github/workflows/release_${slug(name)}.yaml`,
-      { outputDir, name },
-    )
-
-    await renderTemplate(
-      "tsLibProfile",
-      "ci.yaml.ejs",
-      `.github/workflows/ci_${slug(name)}.yaml`,
-      { name, outputDir },
-    )
+    try {
+      await renderTemplate(
+        "tsLibProfile",
+        "ci.yaml.ejs",
+        `.github/workflows/ci_${slug(name)}.yaml`,
+        { name, outputDir },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     if (!(await existsFile(".", "pnpm-workspace.yaml"))) {
-      await createFile(
-        ".",
-        "pnpm-workspace.yaml",
-        stringify({ packages: [] }) + "\n",
-      )
+      try {
+        await createFile(
+          ".",
+          "pnpm-workspace.yaml",
+          stringify({ packages: [] }) + "\n",
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
     const workspace: { packages?: string[] } =
       parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
-    await createFile(
-      ".",
-      "pnpm-workspace.yaml",
-      stringify({
-        ...workspace,
-        packages: [...(workspace.packages ?? []), `${outputDir}/${name}/`],
-      }),
-      { overwrite: true },
-    )
+    try {
+      await createFile(
+        ".",
+        "pnpm-workspace.yaml",
+        stringify({
+          ...workspace,
+          packages: [...(workspace.packages ?? []), `${outputDir}/${name}/`],
+        }),
+        { overwrite: true },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await runCommand("pnpm", ["install"])
+    try {
+      const { stdout, stderr } = await runCommand("pnpm", ["install"])
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
   },
 }

@@ -6,7 +6,6 @@ import {
   writeFile,
 } from "node:fs/promises"
 import { join } from "path"
-import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getSourcePath, getTargetPath } from "./paths.js"
 
@@ -65,8 +64,9 @@ export const create = async (
     await writeFile(target, content, { encoding: "utf8", flag })
   } catch (err) {
     if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
-      log.info(`File ${target} already exists. Skipping creation.`)
-      return
+      throw new UtilError("EXISTS", `File ${target} already exists`, {
+        cause: err,
+      })
     }
     const code =
       (err as NodeJS.ErrnoException | null)?.code === "ENOENT"
@@ -93,8 +93,9 @@ export const copy = async (
     await copyFileAsync(absSource, absTarget, constants.COPYFILE_EXCL)
   } catch (err) {
     if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
-      log.info(`File ${absTarget} already exists. Skipping copy.`)
-      return
+      throw new UtilError("EXISTS", `File ${absTarget} already exists`, {
+        cause: err,
+      })
     }
     const code =
       (err as NodeJS.ErrnoException | null)?.code === "ENOENT"

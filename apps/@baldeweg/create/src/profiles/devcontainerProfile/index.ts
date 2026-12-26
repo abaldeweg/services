@@ -1,5 +1,6 @@
-import { multiselect } from "@clack/prompts"
+import { log, multiselect } from "@clack/prompts"
 import { create as createDir } from "../../utils/dir.js"
+import { UtilError } from "../../utils/errors.js"
 import { create as createFile, read as readFile } from "../../utils/file.js"
 import type { Devcontainer, Profile } from "../../types/types.js"
 
@@ -29,42 +30,70 @@ export const devcontainerProfile: Profile = {
       ? (opts.ecosystems as string[])
       : []
 
-    await createDir(".devcontainer", { recursive: true })
-    await createFile(".devcontainer", "devcontainer.json", "{}\n")
+    try {
+      await createDir(".devcontainer", { recursive: true })
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(".devcontainer", "devcontainer.json", "{}\n")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // base
     const base = JSON.parse(
       await readFile(".devcontainer", "devcontainer.json"),
     ) as Devcontainer
-    await createFile(
-      ".devcontainer",
-      "devcontainer.json",
-      JSON.stringify(
-        {
-          ...base,
-          name: "Monorepo",
-          image: "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-          features: {
-            "ghcr.io/abaldeweg/services/bash:0.2.0": {},
-          },
-          postCreateCommand: [],
-          customizations: {
-            vscode: {
-              extensions: [
-                "mikestead.dotenv",
-                "EditorConfig.EditorConfig",
-                "DavidAnson.vscode-markdownlint",
-                "christian-kohler.path-intellisense",
-                "docker.docker",
-              ],
+    try {
+      await createFile(
+        ".devcontainer",
+        "devcontainer.json",
+        JSON.stringify(
+          {
+            ...base,
+            name: "Monorepo",
+            image: "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+            features: {
+              "ghcr.io/abaldeweg/services/bash:0.2.0": {},
+            },
+            postCreateCommand: [],
+            customizations: {
+              vscode: {
+                extensions: [
+                  "mikestead.dotenv",
+                  "EditorConfig.EditorConfig",
+                  "DavidAnson.vscode-markdownlint",
+                  "christian-kohler.path-intellisense",
+                  "docker.docker",
+                ],
+              },
             },
           },
-        },
-        null,
-        2,
-      ) + "\n",
-      { overwrite: true },
-    )
+          null,
+          2,
+        ) + "\n",
+        { overwrite: true },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // js
     if (ecosystems.includes("js")) {
@@ -84,12 +113,21 @@ export const devcontainerProfile: Profile = {
         "mrmlnc.vscode-apache",
         "redhat.vscode-yaml",
       )
-      await createFile(
-        ".devcontainer",
-        "devcontainer.json",
-        JSON.stringify(devcontainer, null, 2) + "\n",
-        { overwrite: true },
-      )
+      try {
+        await createFile(
+          ".devcontainer",
+          "devcontainer.json",
+          JSON.stringify(devcontainer, null, 2) + "\n",
+          { overwrite: true },
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
     // go
@@ -104,12 +142,21 @@ export const devcontainerProfile: Profile = {
         "mrmlnc.vscode-apache",
         "redhat.vscode-yaml",
       )
-      await createFile(
-        ".devcontainer",
-        "devcontainer.json",
-        JSON.stringify(devcontainer, null, 2) + "\n",
-        { overwrite: true },
-      )
+      try {
+        await createFile(
+          ".devcontainer",
+          "devcontainer.json",
+          JSON.stringify(devcontainer, null, 2) + "\n",
+          { overwrite: true },
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
     // python
@@ -125,12 +172,21 @@ export const devcontainerProfile: Profile = {
         "ms-python.black-formatter",
         "ms-python.isort",
       )
-      await createFile(
-        ".devcontainer",
-        "devcontainer.json",
-        JSON.stringify(devcontainer, null, 2) + "\n",
-        { overwrite: true },
-      )
+      try {
+        await createFile(
+          ".devcontainer",
+          "devcontainer.json",
+          JSON.stringify(devcontainer, null, 2) + "\n",
+          { overwrite: true },
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
     // remove duplicate extensions, keeping the first occurrence
@@ -140,11 +196,20 @@ export const devcontainerProfile: Profile = {
     devcontainer.customizations.vscode.extensions = [
       ...new Set(devcontainer.customizations.vscode.extensions),
     ]
-    await createFile(
-      ".devcontainer",
-      "devcontainer.json",
-      JSON.stringify(devcontainer, null, 2) + "\n",
-      { overwrite: true },
-    )
+    try {
+      await createFile(
+        ".devcontainer",
+        "devcontainer.json",
+        JSON.stringify(devcontainer, null, 2) + "\n",
+        { overwrite: true },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
   },
 }

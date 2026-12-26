@@ -1,7 +1,8 @@
-import { text } from "@clack/prompts"
+import { log, text } from "@clack/prompts"
 import { parse, stringify } from "yaml"
 import { run as runCommand } from "../../utils/command.js"
 import { create as createDir } from "../../utils/dir.js"
+import { UtilError } from "../../utils/errors.js"
 import {
   copy as copyFile,
   create as createFile,
@@ -110,372 +111,726 @@ export const tsVueProfile: Profile = {
       `apps/${name}/docker`,
     ]
     for (const path of dirs) {
-      await createDir(path, { recursive: true })
+      try {
+        await createDir(path, { recursive: true })
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
     // root
-    await createFile(`apps/${name}`, ".env", "VITE_BASE_URL=/\n")
+    try {
+      await createFile(`apps/${name}`, ".env", "VITE_BASE_URL=/\n")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "Dockerfile.ejs",
-      `apps/${name}/Dockerfile`,
-      {
-        name,
-      },
-    )
-
-    await renderTemplate(
-      "tsVueProfile",
-      "env.d.ts.ejs",
-      `apps/${name}/env.d.ts`,
-    )
-
-    await renderTemplate(
-      "tsVueProfile",
-      "index.html.ejs",
-      `apps/${name}/index.html`,
-      {
-        name,
-        color,
-        description,
-      },
-    )
-
-    await createFile(
-      `apps/${name}`,
-      "package.json",
-      JSON.stringify(
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "Dockerfile.ejs",
+        `apps/${name}/Dockerfile`,
         {
           name,
-          version: "0.0.0",
-          type: "module",
-          scripts: {
-            dev: "vite",
-            build: "vite build",
-            preview: "vite preview",
-            test: "vitest",
-            knip: "knip",
-            lint: "eslint",
-            "lint-fix": "eslint --fix",
-            prettier: "prettier --check .",
-            "prettier-fix": "prettier --write .",
-          },
-          dependencies: {
-            vue: "3.5.24",
-            "vue-router": "4.6.3",
-          },
-          devDependencies: {
-            "@baldeweg/ui": "0.18.1",
-            "@tsconfig/node24": "24.0.1",
-            "@types/ejs": "3.1.5",
-            "@types/jsdom": "27.0.0",
-            "@types/js-yaml": "4.0.9",
-            "@types/node": "24.10.0",
-            "@unhead/vue": "2.0.19",
-            "@vitejs/plugin-vue": "6.0.1",
-            "@vue/eslint-config-prettier": "10.2.0",
-            "@vue/test-utils": "2.4.6",
-            "@vue/tsconfig": "0.8.1",
-            axios: "1.13.2",
-            jsdom: "27.1.0",
-            knip: "5.82.0",
-            prettier: "3.6.2",
-            typescript: "5.9.3",
-            vite: "7.2.2",
-            "vite-plugin-pwa": "1.1.0",
-            "vite-plugin-vue-devtools": "8.0.5",
-            "vite-plugin-webfont-dl": "3.11.1",
-            vitest: "4.0.8",
-            "vue-i18n": "11.1.12",
-            "vue-tsc": "3.1.3",
-          },
-          license: options.license || undefined,
-          repository: {
-            type: "git",
-            url: options.repo,
-          },
         },
-        null,
-        2,
-      ) + "\n",
-    )
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate("tsVueProfile", "npmrc.ejs", `apps/${name}/.npmrc`)
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "env.d.ts.ejs",
+        `apps/${name}/env.d.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `apps/${name}`,
-      "tsconfig.app.json",
-      JSON.stringify(
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "index.html.ejs",
+        `apps/${name}/index.html`,
         {
-          extends: "@vue/tsconfig/tsconfig.dom.json",
-          include: ["env.d.ts", "src/**/*", "src/**/*.vue"],
-          exclude: ["src/**/*.test.ts"],
-          compilerOptions: {
-            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-            paths: {
-              "@/*": ["./src/*"],
+          name,
+          color,
+          description,
+        },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        `apps/${name}`,
+        "package.json",
+        JSON.stringify(
+          {
+            name,
+            version: "0.0.0",
+            type: "module",
+            scripts: {
+              dev: "vite",
+              build: "vite build",
+              preview: "vite preview",
+              test: "vitest",
+              knip: "knip",
+              lint: "eslint",
+              "lint-fix": "eslint --fix",
+              prettier: "prettier --check .",
+              "prettier-fix": "prettier --write .",
+            },
+            dependencies: {
+              vue: "3.5.24",
+              "vue-router": "4.6.3",
+            },
+            devDependencies: {
+              "@baldeweg/ui": "0.18.1",
+              "@tsconfig/node24": "24.0.1",
+              "@types/ejs": "3.1.5",
+              "@types/jsdom": "27.0.0",
+              "@types/js-yaml": "4.0.9",
+              "@types/node": "24.10.0",
+              "@unhead/vue": "2.0.19",
+              "@vitejs/plugin-vue": "6.0.1",
+              "@vue/eslint-config-prettier": "10.2.0",
+              "@vue/test-utils": "2.4.6",
+              "@vue/tsconfig": "0.8.1",
+              axios: "1.13.2",
+              jsdom: "27.1.0",
+              knip: "5.82.0",
+              prettier: "3.6.2",
+              typescript: "5.9.3",
+              vite: "7.2.2",
+              "vite-plugin-pwa": "1.1.0",
+              "vite-plugin-vue-devtools": "8.0.5",
+              "vite-plugin-webfont-dl": "3.11.1",
+              vitest: "4.0.8",
+              "vue-i18n": "11.1.12",
+              "vue-tsc": "3.1.3",
+            },
+            license: options.license || undefined,
+            repository: {
+              type: "git",
+              url: options.repo,
             },
           },
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `apps/${name}`,
-      "tsconfig.json",
-      JSON.stringify(
-        {
-          files: [],
-          references: [
-            {
-              path: "./tsconfig.node.json",
-            },
-            {
-              path: "./tsconfig.app.json",
-            },
-            {
-              path: "./tsconfig.vitest.json",
-            },
-          ],
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+    try {
+      await renderTemplate("tsVueProfile", "npmrc.ejs", `apps/${name}/.npmrc`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `apps/${name}`,
-      "tsconfig.node.json",
-      JSON.stringify(
-        {
-          extends: "@tsconfig/node24/tsconfig.json",
-          include: ["vite.config.*", "vitest.config.*", "eslint.config.*"],
-          compilerOptions: {
-            noEmit: true,
-            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-            module: "ESNext",
-            moduleResolution: "Bundler",
-            types: ["node"],
+    try {
+      await createFile(
+        `apps/${name}`,
+        "tsconfig.app.json",
+        JSON.stringify(
+          {
+            extends: "@vue/tsconfig/tsconfig.dom.json",
+            include: ["env.d.ts", "src/**/*", "src/**/*.vue"],
+            exclude: ["src/**/*.test.ts"],
+            compilerOptions: {
+              tsBuildInfoFile: "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+              paths: {
+                "@/*": ["./src/*"],
+              },
+            },
           },
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `apps/${name}`,
-      "tsconfig.vitest.json",
-      JSON.stringify(
-        {
-          extends: "./tsconfig.app.json",
-          include: ["src/**/*.test.ts", "env.d.ts"],
-          exclude: [],
-          compilerOptions: {
-            tsBuildInfoFile: "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
-            lib: [],
-            types: ["node", "jsdom", "vitest/globals"],
+    try {
+      await createFile(
+        `apps/${name}`,
+        "tsconfig.json",
+        JSON.stringify(
+          {
+            files: [],
+            references: [
+              {
+                path: "./tsconfig.node.json",
+              },
+              {
+                path: "./tsconfig.app.json",
+              },
+              {
+                path: "./tsconfig.vitest.json",
+              },
+            ],
           },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        `apps/${name}`,
+        "tsconfig.node.json",
+        JSON.stringify(
+          {
+            extends: "@tsconfig/node24/tsconfig.json",
+            include: ["vite.config.*", "vitest.config.*", "eslint.config.*"],
+            compilerOptions: {
+              noEmit: true,
+              tsBuildInfoFile: "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+              module: "ESNext",
+              moduleResolution: "Bundler",
+              types: ["node"],
+            },
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        `apps/${name}`,
+        "tsconfig.vitest.json",
+        JSON.stringify(
+          {
+            extends: "./tsconfig.app.json",
+            include: ["src/**/*.test.ts", "env.d.ts"],
+            exclude: [],
+            compilerOptions: {
+              tsBuildInfoFile:
+                "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
+              lib: [],
+              types: ["node", "jsdom", "vitest/globals"],
+            },
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "vite.config.ts.ejs",
+        `apps/${name}/vite.config.ts`,
+        {
+          name,
+          color,
+          description,
+          short_name: shortName,
         },
-        null,
-        2,
-      ) + "\n",
-    )
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "vite.config.ts.ejs",
-      `apps/${name}/vite.config.ts`,
-      {
-        name,
-        color,
-        description,
-        short_name: shortName,
-      },
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "cloudbuild.yaml.ejs",
+        `apps/${name}/cloudbuild.yaml`,
+        {
+          name,
+        },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "cloudbuild.yaml.ejs",
-      `apps/${name}/cloudbuild.yaml`,
-      {
-        name,
-      },
-    )
+    try {
+      await createFile(`apps/${name}`, "README.md", `# ${name}\n\n`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(`apps/${name}`, "README.md", `# ${name}\n\n`)
-
-    await createFile(`apps/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
+    try {
+      await createFile(`apps/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // src
-    await renderTemplate(
-      "tsVueProfile",
-      "App.vue.ejs",
-      `apps/${name}/src/App.vue`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "App.vue.ejs",
+        `apps/${name}/src/App.vue`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "main.ts.ejs",
-      `apps/${name}/src/main.ts`,
-      {
-        name,
-      },
-    )
-
-    await renderTemplate(
-      "tsVueProfile",
-      "unit.setup.ts.ejs",
-      `apps/${name}/src/unit.setup.ts`,
-    )
-
-    await renderTemplate(
-      "tsVueProfile",
-      "HomeWelcome.test.ts.ejs",
-      `apps/${name}/src/components/HomeWelcome.test.ts`,
-    )
-
-    await renderTemplate(
-      "tsVueProfile",
-      "HomeWelcome.vue.ejs",
-      `apps/${name}/src/components/HomeWelcome.vue`,
-    )
-
-    await createFile(
-      `apps/${name}/src/i18n/locales`,
-      "de.json",
-      JSON.stringify(
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "main.ts.ejs",
+        `apps/${name}/src/main.ts`,
         {
-          welcome: "Willkommen",
+          name,
         },
-        null,
-        2,
-      ) + "\n",
-    )
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `apps/${name}/src/i18n/locales`,
-      "en.json",
-      JSON.stringify(
-        {
-          welcome: "Welcome",
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "unit.setup.ts.ejs",
+        `apps/${name}/src/unit.setup.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "i18n_index.ts.ejs",
-      `apps/${name}/src/i18n/index.ts`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "HomeWelcome.test.ts.ejs",
+        `apps/${name}/src/components/HomeWelcome.test.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await copyFile(
-      "tsVueProfile",
-      "DefaultLayout.vue",
-      `apps/${name}/src/layouts/DefaultLayout.vue`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "HomeWelcome.vue.ejs",
+        `apps/${name}/src/components/HomeWelcome.vue`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "router_index.ts.ejs",
-      `apps/${name}/src/router/index.ts`,
-    )
+    try {
+      await createFile(
+        `apps/${name}/src/i18n/locales`,
+        "de.json",
+        JSON.stringify(
+          {
+            welcome: "Willkommen",
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "baldeweg-ui.d.ts.ejs",
-      `apps/${name}/src/types/baldeweg-ui.d.ts`,
-    )
+    try {
+      await createFile(
+        `apps/${name}/src/i18n/locales`,
+        "en.json",
+        JSON.stringify(
+          {
+            welcome: "Welcome",
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "HomeView.vue.ejs",
-      `apps/${name}/src/views/HomeView.vue`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "i18n_index.ts.ejs",
+        `apps/${name}/src/i18n/index.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "DefaultLayout.vue",
+        `apps/${name}/src/layouts/DefaultLayout.vue`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "router_index.ts.ejs",
+        `apps/${name}/src/router/index.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "baldeweg-ui.d.ts.ejs",
+        `apps/${name}/src/types/baldeweg-ui.d.ts`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "HomeView.vue.ejs",
+        `apps/${name}/src/views/HomeView.vue`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // public
-    await copyFile(
-      "tsVueProfile",
-      "android-chrome-192x192.png",
-      `apps/${name}/public/android-chrome-192x192.png`,
-    )
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "android-chrome-192x192.png",
+        `apps/${name}/public/android-chrome-192x192.png`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await copyFile(
-      "tsVueProfile",
-      "android-chrome-512x512.png",
-      `apps/${name}/public/android-chrome-512x512.png`,
-    )
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "android-chrome-512x512.png",
+        `apps/${name}/public/android-chrome-512x512.png`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await copyFile(
-      "tsVueProfile",
-      "apple-touch-icon.png",
-      `apps/${name}/public/apple-touch-icon.png`,
-    )
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "apple-touch-icon.png",
+        `apps/${name}/public/apple-touch-icon.png`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await copyFile(
-      "tsVueProfile",
-      "favicon.ico",
-      `apps/${name}/public/favicon.ico`,
-    )
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "favicon.ico",
+        `apps/${name}/public/favicon.ico`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await copyFile(
-      "tsVueProfile",
-      "favicon.svg",
-      `apps/${name}/public/favicon.svg`,
-    )
+    try {
+      await copyFile(
+        "tsVueProfile",
+        "favicon.svg",
+        `apps/${name}/public/favicon.svg`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "robots.txt.ejs",
-      `apps/${name}/public/robots.txt`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "robots.txt.ejs",
+        `apps/${name}/public/robots.txt`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // docker
-    await renderTemplate(
-      "tsVueProfile",
-      "httpd.conf.ejs",
-      `apps/${name}/docker/httpd.conf`,
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "httpd.conf.ejs",
+        `apps/${name}/docker/httpd.conf`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     // ci
-    await renderTemplate(
-      "tsVueProfile",
-      "release.yaml.ejs",
-      `.github/workflows/release_${slug(name)}.yaml`,
-      { name },
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "release.yaml.ejs",
+        `.github/workflows/release_${slug(name)}.yaml`,
+        { name },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "tsVueProfile",
-      "ci.yaml.ejs",
-      `.github/workflows/ci_${slug(name)}.yaml`,
-      { name },
-    )
+    try {
+      await renderTemplate(
+        "tsVueProfile",
+        "ci.yaml.ejs",
+        `.github/workflows/ci_${slug(name)}.yaml`,
+        { name },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     if (!(await existsFile(".", "pnpm-workspace.yaml"))) {
-      await createFile(
-        ".",
-        "pnpm-workspace.yaml",
-        stringify({ packages: [] }) + "\n",
-      )
+      try {
+        await createFile(
+          ".",
+          "pnpm-workspace.yaml",
+          stringify({ packages: [] }) + "\n",
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
     const workspace: { packages?: string[] } =
       parse(await readFile(".", "pnpm-workspace.yaml")) ?? {}
-    await createFile(
-      ".",
-      "pnpm-workspace.yaml",
-      stringify({
-        ...workspace,
-        packages: [...(workspace.packages ?? []), `apps/${name}/`],
-      }),
-      { overwrite: true },
-    )
+    try {
+      await createFile(
+        ".",
+        "pnpm-workspace.yaml",
+        stringify({
+          ...workspace,
+          packages: [...(workspace.packages ?? []), `apps/${name}/`],
+        }),
+        { overwrite: true },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await runCommand("pnpm", ["install"])
+    try {
+      const { stdout, stderr } = await runCommand("pnpm", ["install"])
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
   },
 }

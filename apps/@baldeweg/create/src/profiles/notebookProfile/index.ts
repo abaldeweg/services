@@ -1,6 +1,7 @@
-import { text } from "@clack/prompts"
+import { log, text } from "@clack/prompts"
 import { run as runCommand } from "../../utils/command.js"
 import { create as createDir } from "../../utils/dir.js"
+import { UtilError } from "../../utils/errors.js"
 import { create as createFile } from "../../utils/file.js"
 import { slug } from "../../utils/string.js"
 import type { Profile } from "../../types/types.js"
@@ -37,41 +38,128 @@ export const notebookProfile: Profile = {
       `notebooks/${name}/lib`,
     ]
     for (const path of dirs) {
-      await createDir(path, { recursive: true })
+      try {
+        await createDir(path, { recursive: true })
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
-    await createFile(`notebooks/${name}`, "README.md", "# Notebook")
+    try {
+      await createFile(`notebooks/${name}`, "README.md", "# Notebook")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(`notebooks/${name}`, "notebook.ipynb", "")
+    try {
+      await createFile(`notebooks/${name}`, "notebook.ipynb", "")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      `notebooks/${name}`,
-      "requirements.txt",
-      "ipywidgets==8.1.7\nmatplotlib==3.10.7\npandas == 2.3.3",
-    )
+    try {
+      await createFile(
+        `notebooks/${name}`,
+        "requirements.txt",
+        "ipywidgets==8.1.7\nmatplotlib==3.10.7\npandas == 2.3.3",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await runCommand("python", ["-m", "venv", ".venv"], `notebooks/${name}`)
-    await runCommand(
-      ".venv/bin/pip",
-      ["install", "-r", "requirements.txt"],
-      `notebooks/${name}`,
-    )
-    await runCommand(
-      ".venv/bin/pip",
-      ["install", "ipykernel"],
-      `notebooks/${name}`,
-    )
-    await runCommand(
-      ".venv/bin/python",
-      [
-        "-m",
-        "ipykernel",
-        "install",
-        "--user",
-        `--name=${slug(name)}-venv`,
-        `--display-name='${name} Venv'`,
-      ],
-      `notebooks/${name}`,
-    )
+    try {
+      const { stdout, stderr } = await runCommand(
+        "python",
+        ["-m", "venv", ".venv"],
+        `notebooks/${name}`,
+      )
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
+
+    try {
+      const { stdout, stderr } = await runCommand(
+        ".venv/bin/pip",
+        ["install", "-r", "requirements.txt"],
+        `notebooks/${name}`,
+      )
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
+
+    try {
+      const { stdout, stderr } = await runCommand(
+        ".venv/bin/pip",
+        ["install", "ipykernel"],
+        `notebooks/${name}`,
+      )
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
+
+    try {
+      const { stdout, stderr } = await runCommand(
+        ".venv/bin/python",
+        [
+          "-m",
+          "ipykernel",
+          "install",
+          "--user",
+          `--name=${slug(name)}-venv`,
+          `--display-name='${name} Venv'`,
+        ],
+        `notebooks/${name}`,
+      )
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
   },
 }

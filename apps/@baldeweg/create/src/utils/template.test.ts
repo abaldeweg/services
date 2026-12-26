@@ -1,6 +1,5 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { join } from "path"
-import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { render } from "./template.js"
 
@@ -29,17 +28,17 @@ describe("template.render", () => {
     expect(await readFile(abs("out.txt"), "utf-8")).toBe("Var: test")
   })
 
-  it("does not overwrite an existing target and logs an info", async () => {
+  it("throws EXISTS and does not overwrite an existing target", async () => {
     await mkdir(templatesDir, { recursive: true })
     await writeFile(join(templatesDir, "test.ejs"), "Test")
     await mkdir(abs(""), { recursive: true })
     await writeFile(abs("out.txt"), "original")
-    const infoSpy = vi.spyOn(log, "info")
 
-    await render(profile, "test.ejs", `${base}/out.txt`, {})
+    await expect(
+      render(profile, "test.ejs", `${base}/out.txt`, {}),
+    ).rejects.toMatchObject({ code: "EXISTS" })
 
     expect(await readFile(abs("out.txt"), "utf-8")).toBe("original")
-    expect(infoSpy).toHaveBeenCalledOnce()
   })
 
   it("throws ENOENT when the template does not exist", async () => {

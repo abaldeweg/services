@@ -1,6 +1,5 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { join } from "path"
-import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { copy, create, read } from "./file.js"
 
@@ -52,15 +51,15 @@ describe("file", () => {
       })
     })
 
-    it("does not overwrite an existing file and logs an info", async () => {
+    it("throws EXISTS and does not overwrite an existing file", async () => {
       await mkdir(abs(""), { recursive: true })
       await writeFile(abs("keep.txt"), "original")
-      const infoSpy = vi.spyOn(log, "info")
 
-      await create(base, "keep.txt", "new")
+      await expect(create(base, "keep.txt", "new")).rejects.toMatchObject({
+        code: "EXISTS",
+      })
 
       expect(await readFile(abs("keep.txt"), "utf-8")).toBe("original")
-      expect(infoSpy).toHaveBeenCalledOnce()
     })
 
     it("overwrites an existing file when overwrite is true", async () => {
@@ -110,18 +109,18 @@ describe("file", () => {
       expect(await readFile(abs("target.txt"), "utf-8")).toBe("copy")
     })
 
-    it("does not overwrite an existing target and logs an info", async () => {
+    it("throws EXISTS and does not overwrite an existing target", async () => {
       await mkdir(templatesDir, { recursive: true })
       await writeFile(join(templatesDir, "source.txt"), "new")
 
       await mkdir(abs(""), { recursive: true })
       await writeFile(abs("target.txt"), "original")
-      const infoSpy = vi.spyOn(log, "info")
 
-      await copy(profile, "source.txt", `${base}/target.txt`)
+      await expect(
+        copy(profile, "source.txt", `${base}/target.txt`),
+      ).rejects.toMatchObject({ code: "EXISTS" })
 
       expect(await readFile(abs("target.txt"), "utf-8")).toBe("original")
-      expect(infoSpy).toHaveBeenCalledOnce()
     })
 
     it("throws ENOENT when the source is missing", async () => {
