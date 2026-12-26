@@ -4,19 +4,20 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/abaldeweg/services/packages/http_api/pkg/mode"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files/v2"
 )
 
 // Doc represents the documentation configuration for the API.
 type Doc struct {
-	Mode string
+	Mode mode.Mode
 }
 
 // NewDoc creates a new instance of Doc with the specified mode.
-func NewDoc(mode string) *Doc {
+func NewDoc(m mode.Mode) *Doc {
 	return &Doc{
-		Mode: mode,
+		Mode: m,
 	}
 }
 
@@ -39,5 +40,5 @@ func (d *Doc) GenerateCLIMessage(port int) string {
 
 // isDevMode checks if the current mode is debug mode.
 func (d *Doc) isDevMode() bool {
-	return d.Mode == "dev" || d.Mode == ""
+	return d.Mode == mode.Dev
 }
