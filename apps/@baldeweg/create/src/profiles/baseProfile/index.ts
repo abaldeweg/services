@@ -220,7 +220,11 @@ export const baseProfile: Profile = {
         JSON.stringify(
           {
             $schema: "https://docs.renovatebot.com/renovate-schema.json",
-            extends: ["config:recommended", ":disableDependencyDashboard"],
+            extends: [
+              "config:recommended",
+              ":disableDependencyDashboard",
+              "helpers:pinGitHubActionDigests",
+            ],
             platformAutomerge: false,
             minimumReleaseAge: "1 day",
             minimumReleaseAgeBehaviour: "timestamp-optional",
