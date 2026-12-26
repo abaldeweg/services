@@ -1,7 +1,8 @@
 import { existsSync } from "fs"
-import { text, select } from "@clack/prompts"
+import { log, text, select } from "@clack/prompts"
 import { run as runCommand } from "../../utils/command.js"
 import { create as createDir } from "../../utils/dir.js"
+import { UtilError } from "../../utils/errors.js"
 import { create as createFile } from "../../utils/file.js"
 import { dirs as listPkgDirs, exists as existsPkg } from "../../utils/pkg.js"
 import { render as renderTemplate } from "../../utils/template.js"
@@ -56,52 +57,160 @@ export const goModuleProfile: Profile = {
 
     const dirs = [".github", ".github/workflows", `${outputDir}/${name}`]
     for (const path of dirs) {
-      await createDir(path, { recursive: true })
+      try {
+        await createDir(path, { recursive: true })
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
     }
 
-    await renderTemplate(
-      "goModuleProfile",
-      "main.go.ejs",
-      `${outputDir}/${name}/main.go`,
-    )
-
-    await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
-
-    await createFile(`${outputDir}/${name}`, "CHANGELOG.md", `# Changelog\n\n`)
-
-    await runCommand(
-      "go",
-      ["mod", "init", String(options.importPath)],
-      `${outputDir}/${name}`,
-    )
-
-    if (outputDir === "apps") {
+    try {
       await renderTemplate(
         "goModuleProfile",
-        "Dockerfile.ejs",
-        `${outputDir}/${name}/Dockerfile`,
-        { name },
+        "main.go.ejs",
+        `${outputDir}/${name}/main.go`,
       )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
     }
 
-    await renderTemplate(
-      "goModuleProfile",
-      "release.yaml.ejs",
-      `.github/workflows/release_${name}.yaml`,
-      { outputDir, name },
-    )
+    try {
+      await createFile(`${outputDir}/${name}`, "README.md", `# ${name}\n\n`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await renderTemplate(
-      "goModuleProfile",
-      "ci.yaml.ejs",
-      `.github/workflows/ci_${name}.yaml`,
-      { outputDir, name },
-    )
+    try {
+      await createFile(
+        `${outputDir}/${name}`,
+        "CHANGELOG.md",
+        `# Changelog\n\n`,
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      const { stdout, stderr } = await runCommand(
+        "go",
+        ["mod", "init", String(options.importPath)],
+        `${outputDir}/${name}`,
+      )
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
+
+    if (outputDir === "apps") {
+      try {
+        await renderTemplate(
+          "goModuleProfile",
+          "Dockerfile.ejs",
+          `${outputDir}/${name}/Dockerfile`,
+          { name },
+        )
+      } catch (err) {
+        if (err instanceof UtilError && err.code === "EXISTS") {
+          log.info(`${err.message}. Skipping.`)
+        } else {
+          log.error(err instanceof Error ? err.message : String(err))
+          throw err
+        }
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "goModuleProfile",
+        "release.yaml.ejs",
+        `.github/workflows/release_${name}.yaml`,
+        { outputDir, name },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "goModuleProfile",
+        "ci.yaml.ejs",
+        `.github/workflows/ci_${name}.yaml`,
+        { outputDir, name },
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
     if (!existsSync("go.work")) {
-      await runCommand("go", ["work", "init", `${outputDir}/${name}`])
+      try {
+        const { stdout, stderr } = await runCommand("go", [
+          "work",
+          "init",
+          `${outputDir}/${name}`,
+        ])
+        if (stdout.trim()) log.info(stdout.trim())
+        if (stderr.trim()) log.error(stderr.trim())
+      } catch (err) {
+        if (err instanceof UtilError && err.output) {
+          if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+          if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+        }
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
     }
 
-    await runCommand("go", ["work", "use", `${outputDir}/${name}`])
+    try {
+      const { stdout, stderr } = await runCommand("go", [
+        "work",
+        "use",
+        `${outputDir}/${name}`,
+      ])
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
   },
 }

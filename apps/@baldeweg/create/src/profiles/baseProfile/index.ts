@@ -1,5 +1,6 @@
 import { log, text } from "@clack/prompts"
 import { run as runCommand } from "../../utils/command.js"
+import { UtilError } from "../../utils/errors.js"
 import { create as createFile } from "../../utils/file.js"
 import { render as renderTemplate } from "../../utils/template.js"
 import type { Profile } from "../../types/types.js"
@@ -36,125 +37,218 @@ export const baseProfile: Profile = {
     return { name, description, license }
   },
   run: async (options) => {
-    await createFile(".", "README.md", `# ${options.name}`)
+    try {
+      await createFile(".", "README.md", `# ${options.name}`)
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(".", "LICENSE", "")
+    try {
+      await createFile(".", "LICENSE", "")
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
     log.info(
       "Created LICENSE file, please update it with the correct license text. https://opensource.org/licenses",
     )
 
-    await createFile(
-      ".",
-      "package.json",
-      JSON.stringify(
-        {
-          name: "root",
-          version: "0.0.0",
-          description: options.description,
-          type: "module",
-          license: options.license,
-        },
-        null,
-        2,
-      ) + "\n",
-    )
-
-    await runCommand("pnpm", [
-      "add",
-      "-D",
-      "@baldeweg/create",
-      "@eslint/js",
-      "@vitest/eslint-plugin",
-      "@vue/eslint-config-typescript",
-      "eslint",
-      "eslint-plugin-import",
-      "eslint-plugin-vue",
-      "globals",
-      "typescript-eslint",
-    ])
-
-    await createFile(
-      ".",
-      ".gitignore",
-      [
-        "node_modules/",
-        "dist/",
-        "test-results/",
-        "playwright-report/",
-        "__pycache__/",
-        ".venv/",
-      ].join("\n") + "\n",
-    )
-
-    await renderTemplate(
-      "baseProfile",
-      "eslint.config.ts.ejs",
-      "eslint.config.ts",
-    )
-
-    await createFile(
-      ".",
-      ".prettierignore",
-      ["pnpm-lock.yaml", "*.md", "dist/"].join("\n") + "\n",
-    )
-
-    await createFile(
-      ".",
-      ".prettierrc.json",
-      JSON.stringify(
-        {
-          $schema: "https://json.schemastore.org/prettierrc",
-          semi: false,
-        },
-        null,
-        2,
-      ) + "\n",
-    )
-
-    await createFile(
-      ".",
-      "knip.json",
-      JSON.stringify(
-        {
-          $schema: "https://unpkg.com/knip@5/schema.json",
-          workspaces: {
-            "apps/**": {},
-            "packages/**": {},
+    try {
+      await createFile(
+        ".",
+        "package.json",
+        JSON.stringify(
+          {
+            name: "root",
+            version: "0.0.0",
+            description: options.description,
+            type: "module",
+            license: options.license,
           },
-          ignoreDependencies: ["vue-tsc"],
-          ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      ".",
-      "renovate.json",
-      JSON.stringify(
-        {
-          $schema: "https://docs.renovatebot.com/renovate-schema.json",
-          extends: ["config:recommended", ":disableDependencyDashboard"],
-          platformAutomerge: false,
-          minimumReleaseAge: "1 day",
-          minimumReleaseAgeBehaviour: "timestamp-optional",
-          packageRules: [
-            {
-              matchUpdateTypes: ["patch"],
-              automerge: true,
+    try {
+      const { stdout, stderr } = await runCommand("pnpm", [
+        "add",
+        "-D",
+        "@baldeweg/create",
+        "@eslint/js",
+        "@vitest/eslint-plugin",
+        "@vue/eslint-config-typescript",
+        "eslint",
+        "eslint-plugin-import",
+        "eslint-plugin-vue",
+        "globals",
+        "typescript-eslint",
+      ])
+      if (stdout.trim()) log.info(stdout.trim())
+      if (stderr.trim()) log.error(stderr.trim())
+    } catch (err) {
+      if (err instanceof UtilError && err.output) {
+        if (err.output.stdout.trim()) log.info(err.output.stdout.trim())
+        if (err.output.stderr.trim()) log.error(err.output.stderr.trim())
+      }
+      log.error(err instanceof Error ? err.message : String(err))
+      throw err
+    }
+
+    try {
+      await createFile(
+        ".",
+        ".gitignore",
+        [
+          "node_modules/",
+          "dist/",
+          "test-results/",
+          "playwright-report/",
+          "__pycache__/",
+          ".venv/",
+        ].join("\n") + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await renderTemplate(
+        "baseProfile",
+        "eslint.config.ts.ejs",
+        "eslint.config.ts",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        ".",
+        ".prettierignore",
+        ["pnpm-lock.yaml", "*.md", "dist/"].join("\n") + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        ".",
+        ".prettierrc.json",
+        JSON.stringify(
+          {
+            $schema: "https://json.schemastore.org/prettierrc",
+            semi: false,
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        ".",
+        "knip.json",
+        JSON.stringify(
+          {
+            $schema: "https://unpkg.com/knip@5/schema.json",
+            workspaces: {
+              "apps/**": {},
+              "packages/**": {},
             },
-          ],
-        },
-        null,
-        2,
-      ) + "\n",
-    )
+            ignoreDependencies: ["vue-tsc"],
+            ignoreFiles: ["**/env.d.ts", "**/baldeweg-ui.d.ts"],
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
 
-    await createFile(
-      ".",
-      ".editorconfig",
-      `# editorconfig.org
+    try {
+      await createFile(
+        ".",
+        "renovate.json",
+        JSON.stringify(
+          {
+            $schema: "https://docs.renovatebot.com/renovate-schema.json",
+            extends: ["config:recommended", ":disableDependencyDashboard"],
+            platformAutomerge: false,
+            minimumReleaseAge: "1 day",
+            minimumReleaseAgeBehaviour: "timestamp-optional",
+            packageRules: [
+              {
+                matchUpdateTypes: ["patch"],
+                automerge: true,
+              },
+            ],
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
+
+    try {
+      await createFile(
+        ".",
+        ".editorconfig",
+        `# editorconfig.org
 root = true
 
 [*]
@@ -172,6 +266,14 @@ indent_size = 2
 indent_style = tab
 indent_size = 4
 `,
-    )
+      )
+    } catch (err) {
+      if (err instanceof UtilError && err.code === "EXISTS") {
+        log.info(`${err.message}. Skipping.`)
+      } else {
+        log.error(err instanceof Error ? err.message : String(err))
+        throw err
+      }
+    }
   },
 }

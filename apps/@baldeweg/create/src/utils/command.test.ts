@@ -1,4 +1,3 @@
-import { log } from "@clack/prompts"
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { run } from "./command.js"
 
@@ -8,12 +7,12 @@ describe("command.run", () => {
     vi.useRealTimers()
   })
 
-  it("resolves when the command exits with 0 and logs stdout", async () => {
-    const infoSpy = vi.spyOn(log, "info")
+  it("resolves with stdout and stderr when the command exits with 0", async () => {
     await expect(
       run("node", ["-e", 'console.log("ok")']),
-    ).resolves.toBeUndefined()
-    expect(infoSpy).toHaveBeenCalledWith("ok")
+    ).resolves.toMatchObject({
+      stdout: "ok\n",
+    })
   })
 
   it("throws COMMAND_FAILED on a non-zero exit code", async () => {
