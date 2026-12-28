@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/abaldeweg/services/packages/http_api v0.2.1
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 )
 
 require (
