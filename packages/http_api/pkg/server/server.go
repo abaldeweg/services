@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/abaldeweg/services/packages/http_api/pkg/middlewares/cors"
+	"github.com/abaldeweg/services/packages/http_api/pkg/mode"
 	"github.com/fatih/color"
 	"github.com/gin-gonic/gin"
 )
@@ -23,20 +24,22 @@ type Server struct {
 }
 
 // NewServer creates a new Server instance.
-func NewServer(port int, mode string) (*Server, error) {
+func NewServer(port int, m mode.Mode) (*Server, error) {
 	if port <= 0 || port > 65535 {
 		return nil, fmt.Errorf("invalid port: %d", port)
 	}
 
 	srv := &Server{}
 
-	switch mode {
-	case "prod":
+	switch m {
+	case mode.Dev:
+		gin.SetMode(gin.DebugMode)
+	case mode.Prod:
 		gin.SetMode(gin.ReleaseMode)
-	case "test":
+	case mode.Test:
 		gin.SetMode(gin.TestMode)
 	default:
-		gin.SetMode(gin.DebugMode)
+		return nil, fmt.Errorf("invalid mode: %q", m)
 	}
 
 	srv.router = gin.Default()
