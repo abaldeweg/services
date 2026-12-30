@@ -1,13 +1,25 @@
 import { constants } from "node:fs"
 import {
+  access,
   copyFile as copyFileAsync,
   readFile,
   writeFile,
 } from "node:fs/promises"
 import { join } from "path"
-import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getSourcePath, getTargetPath } from "./paths.js"
+
+/**
+ * Checks whether a file exists in `dir`.
+ */
+export const exists = async (dir: string, name: string): Promise<boolean> => {
+  try {
+    await access(getTargetPath(join(dir, name)))
+    return true
+  } catch {
+    return false
+  }
+}
 
 /**
  * Reads the content of a file.
@@ -52,8 +64,9 @@ export const create = async (
     await writeFile(target, content, { encoding: "utf8", flag })
   } catch (err) {
     if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
-      log.info(`File ${target} already exists. Skipping creation.`)
-      return
+      throw new UtilError("EXISTS", `File ${target} already exists`, {
+        cause: err,
+      })
     }
     const code =
       (err as NodeJS.ErrnoException | null)?.code === "ENOENT"
@@ -66,18 +79,23 @@ export const create = async (
 }
 
 /**
- * Copies a file from `templates/` to the target path. Useful for binaries and images.
+ * Copies a file from the `files/` directory of `profile` to the target path. Useful for binaries and images.
  */
-export const copy = async (source: string, target: string): Promise<void> => {
-  const absSource = getSourcePath(source)
+export const copy = async (
+  profile: string,
+  source: string,
+  target: string,
+): Promise<void> => {
+  const absSource = getSourcePath(profile, "files", source)
   const absTarget = getTargetPath(target)
 
   try {
     await copyFileAsync(absSource, absTarget, constants.COPYFILE_EXCL)
   } catch (err) {
     if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
-      log.info(`File ${absTarget} already exists. Skipping copy.`)
-      return
+      throw new UtilError("EXISTS", `File ${absTarget} already exists`, {
+        cause: err,
+      })
     }
     const code =
       (err as NodeJS.ErrnoException | null)?.code === "ENOENT"

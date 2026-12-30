@@ -1,18 +1,18 @@
 import { readFile, writeFile } from "node:fs/promises"
-import { log } from "@clack/prompts"
 import ejs from "ejs"
 import { UtilError } from "./errors.js"
 import { getSourcePath, getTargetPath } from "./paths.js"
 
 /**
- * Renders an EJS template from `templates/` into the target path and substitutes variables.
+ * Renders an EJS template from the `templates/` directory of `profile` into the target path and substitutes variables.
  */
 export const render = async (
+  profile: string,
   template: string,
   target: string,
   variables: Record<string, string | number | boolean> = {},
 ): Promise<void> => {
-  const absTemplate = getSourcePath(template)
+  const absTemplate = getSourcePath(profile, "templates", template)
   const absTarget = getTargetPath(target)
 
   let source: string
@@ -43,8 +43,9 @@ export const render = async (
     await writeFile(absTarget, rendered, { encoding: "utf8", flag: "wx" })
   } catch (err) {
     if ((err as NodeJS.ErrnoException | null)?.code === "EEXIST") {
-      log.info(`File ${absTarget} already exists. Skipping rendering.`)
-      return
+      throw new UtilError("EXISTS", `File ${absTarget} already exists`, {
+        cause: err,
+      })
     }
     const code =
       (err as NodeJS.ErrnoException | null)?.code === "ENOENT"

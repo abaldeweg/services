@@ -6,7 +6,6 @@ import {
   vueTsConfigs,
 } from "@vue/eslint-config-typescript";
 import { defineConfig } from "eslint/config";
-import eslintConfigPrettier from "eslint-config-prettier/flat";
 import eslintPluginImport from "eslint-plugin-import";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
@@ -40,16 +39,12 @@ export default defineConfig([
   {
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
-    extends: [
-      pluginVue.configs["flat/essential"],
-      eslintConfigPrettier,
-    ],
+    extends: [pluginVue.configs["flat/essential"]],
   },
   {
     files: ["src/**/*.test.ts"],
     extends: [pluginVitest.configs.recommended],
   },
-  eslintConfigPrettier,
   {
     files: ["apps/@baldeweg/ui/**/*.{js,mjs,cjs,ts,mts,cts,vue}"],
     extends: [...(storybook.configs["flat/recommended"] as any)],

@@ -18,7 +18,7 @@ describe("BAlert", () => {
         },
       },
     })
-    expect(wrapper.classes()).toContain("text-blue-900")
+    expect(wrapper.classes()).toContain("text-info")
   })
 
   it("sets alert_danger class", () => {
@@ -32,7 +32,9 @@ describe("BAlert", () => {
         },
       },
     })
-    expect(wrapper.classes()).toContain("text-red-900")
+    expect(wrapper.classes()).toContain("text-error")
+    expect(wrapper.classes()).toContain("border-error")
+    expect(wrapper.classes()).not.toContain("border-info")
   })
 
   it("sets alert_warning class", () => {
@@ -46,7 +48,7 @@ describe("BAlert", () => {
         },
       },
     })
-    expect(wrapper.classes()).toContain("text-yellow-900")
+    expect(wrapper.classes()).toContain("text-warning")
   })
 
   it("sets alert_success class", () => {
@@ -60,7 +62,7 @@ describe("BAlert", () => {
         },
       },
     })
-    expect(wrapper.classes()).toContain("text-green-900")
+    expect(wrapper.classes()).toContain("text-success")
   })
 
   it("uses info type by default", () => {
@@ -71,6 +73,6 @@ describe("BAlert", () => {
         },
       },
     })
-    expect(wrapper.classes()).toContain("text-blue-900")
+    expect(wrapper.classes()).toContain("text-info")
   })
 })

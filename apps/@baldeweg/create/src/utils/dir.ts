@@ -1,6 +1,5 @@
 import { mkdir, stat } from "node:fs/promises"
 import type { Stats } from "node:fs"
-import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getTargetPath } from "./paths.js"
 
@@ -23,8 +22,7 @@ export const create = async (
 
   if (stats) {
     if (stats.isDirectory()) {
-      log.info(`Directory ${target} already exists. Skipping creation.`)
-      return
+      throw new UtilError("EXISTS", `Directory ${target} already exists`)
     }
     throw new UtilError(
       "IO_ERROR",

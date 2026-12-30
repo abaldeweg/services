@@ -3,10 +3,23 @@ import { describe, it, expect } from "vitest"
 import { getSourcePath, getTargetPath } from "./paths.js"
 
 describe("shared/paths", () => {
-  it("getSourcePath resolves inside templates", () => {
-    const rel = "base/file.txt"
-    const expected = join(process.cwd(), "templates", rel)
-    expect(getSourcePath(rel)).toBe(expected)
+  it("getSourcePath resolves inside the templates directory of a profile", () => {
+    const rel = "index.html.ejs"
+    const expected = join(
+      import.meta.dirname,
+      "..",
+      "profiles",
+      "tsVueProfile",
+      "templates",
+      rel,
+    )
+    expect(getSourcePath("tsVueProfile", "templates", rel)).toBe(expected)
+  })
+
+  it("getSourcePath rejects a profile name that is not a single path segment", () => {
+    expect(() => getSourcePath("../utils", "templates", "x")).toThrow(
+      expect.objectContaining({ code: "PATH_TRAVERSAL" }),
+    )
   })
 
   it("getTargetPath resolves inside the working directory", () => {
@@ -22,17 +35,17 @@ describe("shared/paths", () => {
     expect(() => getTargetPath("../outside")).toThrow(
       expect.objectContaining({ code: "PATH_TRAVERSAL" }),
     )
-    expect(() => getSourcePath("../../../../etc/passwd")).toThrow(
-      expect.objectContaining({ code: "PATH_TRAVERSAL" }),
-    )
+    expect(() =>
+      getSourcePath("baseProfile", "templates", "../../../../etc/passwd"),
+    ).toThrow(expect.objectContaining({ code: "PATH_TRAVERSAL" }))
   })
 
   it("rejects absolute paths", () => {
     expect(() => getTargetPath("/etc/passwd")).toThrow(
       expect.objectContaining({ code: "PATH_TRAVERSAL" }),
     )
-    expect(() => getSourcePath("/etc/passwd")).toThrow(
-      expect.objectContaining({ code: "PATH_TRAVERSAL" }),
-    )
+    expect(() =>
+      getSourcePath("baseProfile", "templates", "/etc/passwd"),
+    ).toThrow(expect.objectContaining({ code: "PATH_TRAVERSAL" }))
   })
 })

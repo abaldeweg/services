@@ -32,26 +32,26 @@ describe("BNavigationItem", () => {
       props: { border: "none" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).not.toContain("border-primary-100")
-    expect(wrapper.classes()).not.toContain("border-neutral-200")
+    expect(wrapper.classes()).not.toContain("border-primary-container")
+    expect(wrapper.classes()).not.toContain("border-outline-low")
   })
 
-  it("applies border-primary-100 class", async () => {
+  it("applies border-primary-container class", async () => {
     const router = await createTestRouter()
     const wrapper = mount(BNavigationItem, {
       props: { border: "primary" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).toContain("border-primary-100")
+    expect(wrapper.classes()).toContain("border-primary-container")
   })
 
-  it("applies border-neutral-200 class", async () => {
+  it("applies border-outline-low class", async () => {
     const router = await createTestRouter()
     const wrapper = mount(BNavigationItem, {
       props: { border: "neutral" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).toContain("border-neutral-200")
+    expect(wrapper.classes()).toContain("border-outline-low")
   })
 
   // background
@@ -61,26 +61,26 @@ describe("BNavigationItem", () => {
       props: { background: "none" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).not.toContain("bg-primary-100")
-    expect(wrapper.classes()).not.toContain("bg-neutral-200")
+    expect(wrapper.classes()).not.toContain("bg-primary-container")
+    expect(wrapper.classes()).not.toContain("bg-surface-container")
   })
 
-  it("applies bg-primary-100 class", async () => {
+  it("applies bg-primary-container class", async () => {
     const router = await createTestRouter()
     const wrapper = mount(BNavigationItem, {
       props: { background: "primary" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).toContain("bg-primary-100")
+    expect(wrapper.classes()).toContain("bg-primary-container")
   })
 
-  it("applies bg-neutral-200 class", async () => {
+  it("applies bg-surface-container class", async () => {
     const router = await createTestRouter()
     const wrapper = mount(BNavigationItem, {
       props: { background: "neutral" },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).toContain("bg-neutral-200")
+    expect(wrapper.classes()).toContain("bg-surface-container")
   })
 
   // direction
@@ -121,23 +121,23 @@ describe("BNavigationItem", () => {
     expect(wrapper.find("a").attributes("href")).toBe("https://localhost")
   })
 
-  it("applies bg-neutral-200 class when the route matches the current path", async () => {
+  it("applies bg-surface-container class when the route matches the current path", async () => {
     const router = await createTestRouter("/inbox")
     const wrapper = mount(BNavigationItem, {
       props: { route: { path: "/inbox" } },
       global: { plugins: [router] },
     })
-    expect(wrapper.classes()).toContain("bg-neutral-200")
+    expect(wrapper.classes()).toContain("bg-surface-container")
   })
 
-  it("does not apply bg-neutral-200 class when the route does not match", async () => {
+  it("does not apply bg-surface-container class when the route does not match", async () => {
     const router = await createTestRouter("/")
     const wrapper = mount(BNavigationItem, {
       props: { route: { path: "/inbox" } },
       global: { plugins: [router] },
     })
     const classes = wrapper.classes().join(" ")
-    const hasActiveBg = /\sbg-neutral-200(?:\s|$)/.test(" " + classes)
+    const hasActiveBg = /\sbg-surface-container(?:\s|$)/.test(" " + classes)
     expect(hasActiveBg).toBe(false)
   })
 

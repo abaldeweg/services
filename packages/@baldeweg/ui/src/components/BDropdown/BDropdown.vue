@@ -125,7 +125,7 @@ const showDropdown = (event: MouseEvent): void => {
 
   <!-- dropdown -->
   <ul
-    class="dropdown m-none p-none rounded-m fixed box-border max-h-[300px] w-[200px] max-w-[90%] list-none overflow-auto border border-neutral-200 bg-neutral-100 text-left"
+    class="dropdown m-none p-none rounded-m border-outline-low bg-surface fixed box-border max-h-[300px] w-[200px] max-w-[90%] list-none overflow-auto border text-left"
     :class="{
       block: show,
       hidden: !show,

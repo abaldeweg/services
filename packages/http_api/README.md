@@ -2,13 +2,23 @@
 
 `http_api` offers a thin abstraction around existing tools to run an HTTP API server with router, CORS, validation, database access and optional API documentation.
 
-## App-Structure
+## Mode
 
 Always set `MODE=prod` in production environments for best performance and security.
 
-You can set the mode ("prod", "dev", "test") via the environment variable `MODE`. If not set, it defaults to `dev`.
+The mode is set via the environment variable `MODE`. Accepted values are `dev`, `prod` and `test`. Case and surrounding whitespace are ignored.
 
-If no mode is set, the app defaults to `dev` mode. This is not intended for production use!
+If `MODE` is not set, it defaults to `dev`. This is not intended for production use!
+
+| `MODE`         | Gin mode  | Swagger |
+|----------------|-----------|---------|
+| `dev` or empty | Debug     | on      |
+| `prod`         | Release   | off     |
+| `test`         | Test      | off     |
+
+Any other value (for example `production` or a typo) causes `mode.Parse` to return an error, so the app fails at startup instead of silently running in an unintended mode.
+
+## App-Structure
 
 ### main.go (Example)
 
@@ -83,13 +93,17 @@ func NewApp() (*App, error) {
  // Config
  cfg := config.NewConfig()
  cfg.LoadEnv()
+ cfg.Viper.SetDefault("CORS_ALLOW_ORIGIN", "*")
  a.Config = cfg.Viper
 
  // Mode
- mode := a.Config.GetString("MODE")
+ m, err := mode.Parse(a.Config.GetString("MODE"))
+ if err != nil {
+  return nil, err
+ }
 
  // Doc
- a.Doc = doc.NewDoc(mode)
+ a.Doc = doc.NewDoc(m)
 
  // DB
  a.DB = sqlite.NewSQLite("file:app.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)")
@@ -98,7 +112,7 @@ func NewApp() (*App, error) {
  }
 
  // Server
- srv, err := server.NewServer(8080, mode)
+ srv, err := server.NewServer(8080, m)
  if err != nil {
   _ = a.DB.Close()
   return nil, fmt.Errorf("failed to initialize server: %w", err)
@@ -386,9 +400,12 @@ if err := db.Connect(ctx); err != nil {
 For using the swagger documentation, install the module `go install github.com/swaggo/swag/cmd/swag@latest` and then run `swag init -o ./internal/docs` in your project root to generate the Swagger docs.
 
 ```go
-import "github.com/abaldeweg/services/packages/http_api/pkg/doc"
+import (
+    "github.com/abaldeweg/services/packages/http_api/pkg/doc"
+    "github.com/abaldeweg/services/packages/http_api/pkg/mode"
+)
 
-d := doc.NewDoc("dev")
+d := doc.NewDoc(mode.Dev)
 
 // Register the routes for the Swagger documentation
 d.RegisterRoutes(router)
@@ -410,10 +427,11 @@ import (
     "context"
     "log"
 
+    "github.com/abaldeweg/services/packages/http_api/pkg/mode"
     "github.com/abaldeweg/services/packages/http_api/pkg/server"
 )
 
-s, err := server.NewServer(8080, "dev")
+s, err := server.NewServer(8080, mode.Dev)
 if err != nil {
     log.Fatalf("Failed to create server: %v", err)
 }
@@ -484,6 +502,19 @@ import (
 r := gin.Default()
 
 // Pass allowed origins and allowed headers as comma-separated strings.
-// An empty origin string allows all origins ("*").
-r.Use(cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type"))
+// Use "*" to allow all origins. An empty origin string returns an error.
+corsHandler, err := cors.CORS("http://localhost:3000, https://localhost", "Authorization, Content-Type")
+if err != nil {
+    return err
+}
+r.Use(corsHandler)
+```
+
+`CORS` returns an error for an empty or invalid origin list (e.g. origins without an `http://` or `https://` scheme). Call it before registering routes.
+
+Used in `NewApp`, the default for `CORS_ALLOW_ORIGIN` is `*` if the variable is not set:
+
+```go
+cfg.LoadEnv()
+cfg.Viper.SetDefault("CORS_ALLOW_ORIGIN", "*")
 ```

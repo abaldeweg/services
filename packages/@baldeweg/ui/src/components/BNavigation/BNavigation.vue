@@ -17,10 +17,10 @@ withDefaults(defineProps<Props>(), {
     class="gap-s p-xl rounded-m m-0 flex list-none flex-col"
     :class="{
       border: border !== 'none',
-      'border-primary-100': border === 'primary',
-      'border-neutral-200': border === 'neutral',
-      'bg-primary-100': background === 'primary',
-      'bg-neutral-200': background === 'neutral',
+      'border-primary-container': border === 'primary',
+      'border-outline-low': border === 'neutral',
+      'bg-primary-container': background === 'primary',
+      'bg-surface-container': background === 'neutral',
       'navigation_horizontal small:flex-row small:p-none small:px-xl small:overflow-x-auto':
         direction === 'horizontal',
     }"

@@ -1,6 +1,5 @@
 import { spawn } from "node:child_process"
 import { stat } from "node:fs/promises"
-import { log } from "@clack/prompts"
 import { UtilError } from "./errors.js"
 import { getTargetPath } from "./paths.js"
 
@@ -13,7 +12,7 @@ export const run = async (
   command: string,
   args: string[] = [],
   workingDir = ".",
-): Promise<void> => {
+): Promise<{ stdout: string; stderr: string }> => {
   const cwd = getTargetPath(workingDir)
 
   await stat(cwd).catch((err: unknown) => {
@@ -65,7 +64,6 @@ export const run = async (
     })
 
     proc.on("error", (err: NodeJS.ErrnoException) => {
-      if (stderr) log.error(stderr.trim())
       settle(() =>
         reject(
           err.code === "ENOENT"
@@ -84,16 +82,15 @@ export const run = async (
     })
 
     proc.on("close", (code: number | null) => {
-      if (stdout) log.info(stdout.trim())
-      if (stderr) log.error(stderr.trim())
       settle(() => {
         if (code === 0) {
-          resolvePromise()
+          resolvePromise({ stdout, stderr })
         } else {
           reject(
             new UtilError(
               "COMMAND_FAILED",
               `Command "${command}" failed with exit code ${code}`,
+              { output: { stdout, stderr } },
             ),
           )
         }

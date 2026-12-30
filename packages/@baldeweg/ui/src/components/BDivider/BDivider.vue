@@ -1,3 +1,3 @@
 <template>
-  <hr class="border-0 border-t border-neutral-200" />
+  <hr class="border-outline-low border-0 border-t" />
 </template>

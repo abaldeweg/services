@@ -1,6 +1,6 @@
 <template>
   <pre
-    class="p-xl rounded-m overflow-auto bg-neutral-200"
-  ><code class="font-mono"><slot/></code>
+    class="p-xl rounded-m bg-surface-container overflow-auto"
+  ><code class="font-code"><slot/></code>
   </pre>
 </template>

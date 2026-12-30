@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/abaldeweg/services/packages/http_api/pkg/doc"
+	"github.com/abaldeweg/services/packages/http_api/pkg/mode"
 	"github.com/gin-gonic/gin"
 )
 
@@ -14,35 +15,44 @@ func init() {
 
 func TestNewDoc(t *testing.T) {
 	tests := []struct {
-		name string
-		mode string
+		name     string
+		input    string
+		expected mode.Mode
 	}{
 		{
-			name: "debug mode",
-			mode: "dev",
+			name:     "dev mode",
+			input:    "dev",
+			expected: mode.Dev,
 		},
 		{
-			name: "release mode",
-			mode: "prod",
+			name:     "prod mode",
+			input:    "prod",
+			expected: mode.Prod,
 		},
 		{
-			name: "test mode",
-			mode: "test",
+			name:     "test mode",
+			input:    "test",
+			expected: mode.Test,
 		},
 		{
-			name: "empty mode",
-			mode: "",
+			name:     "empty mode",
+			input:    "",
+			expected: mode.Default,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			d := doc.NewDoc(tt.mode)
+			m, err := mode.Parse(tt.input)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			d := doc.NewDoc(m)
 			if d == nil {
 				t.Fatal("expected NewDoc to return a non-nil Doc instance")
 			}
-			if d.Mode != tt.mode {
-				t.Errorf("expected Mode %q, got %q", tt.mode, d.Mode)
+			if d.Mode != tt.expected {
+				t.Errorf("expected Mode %q, got %q", tt.expected, d.Mode)
 			}
 		})
 	}
@@ -51,31 +61,37 @@ func TestNewDoc(t *testing.T) {
 func TestGenerateCLIMessage(t *testing.T) {
 	tests := []struct {
 		name     string
-		mode     string
+		input    string
 		port     int
 		expected string
 	}{
 		{
 			name:     "dev mode returns message",
-			mode:     "dev",
+			input:    "dev",
 			port:     8080,
 			expected: "Swagger-Docs available at http://127.0.0.1:8080/swagger/index.html",
 		},
 		{
 			name:     "empty mode is treated as dev and returns message",
-			mode:     "",
+			input:    "",
 			port:     3000,
 			expected: "Swagger-Docs available at http://127.0.0.1:3000/swagger/index.html",
 		},
 		{
 			name:     "prod mode returns empty string",
-			mode:     "prod",
+			input:    "prod",
 			port:     8080,
 			expected: "",
 		},
 		{
 			name:     "test mode returns empty string",
-			mode:     "test",
+			input:    "test",
+			port:     8080,
+			expected: "",
+		},
+		{
+			name:     "unknown mode returns empty string",
+			input:    "production",
 			port:     8080,
 			expected: "",
 		},
@@ -83,7 +99,11 @@ func TestGenerateCLIMessage(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			d := doc.NewDoc(tt.mode)
+			m, err := mode.Parse(tt.input)
+			if err != nil {
+				m = mode.Mode(tt.input)
+			}
+			d := doc.NewDoc(m)
 			got := d.GenerateCLIMessage(tt.port)
 			if got != tt.expected {
 				t.Errorf("expected %q, got %q", tt.expected, got)
@@ -95,27 +115,32 @@ func TestGenerateCLIMessage(t *testing.T) {
 func TestRegisterRoutes(t *testing.T) {
 	tests := []struct {
 		name          string
-		mode          string
+		input         string
 		routeExpected bool
 	}{
 		{
 			name:          "dev mode registers swagger route",
-			mode:          "dev",
+			input:         "dev",
 			routeExpected: true,
 		},
 		{
 			name:          "empty mode registers swagger route",
-			mode:          "",
+			input:         "",
 			routeExpected: true,
 		},
 		{
 			name:          "prod mode does not register swagger route",
-			mode:          "prod",
+			input:         "prod",
 			routeExpected: false,
 		},
 		{
 			name:          "test mode does not register swagger route",
-			mode:          "test",
+			input:         "test",
+			routeExpected: false,
+		},
+		{
+			name:          "unknown mode does not register swagger route",
+			input:         "production",
 			routeExpected: false,
 		},
 	}
@@ -123,7 +148,11 @@ func TestRegisterRoutes(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			router := gin.New()
-			d := doc.NewDoc(tt.mode)
+			m, err := mode.Parse(tt.input)
+			if err != nil {
+				m = mode.Mode(tt.input)
+			}
+			d := doc.NewDoc(m)
 			d.RegisterRoutes(router)
 
 			hasRoute := false

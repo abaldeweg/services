@@ -18,7 +18,9 @@ const mockRouter = createRouter({
 
 setup((app) => {
   registerPlugins(app)
-  app.use(mockRouter)
+  if (!app.config.globalProperties.$router) {
+    app.use(mockRouter)
+  }
 })
 
 export default definePreview({

@@ -28,12 +28,34 @@ const resolveWithin = (baseDir: string, path: string): string => {
 }
 
 /**
- * Get the absolute path to a source file in `templates/`.
+ * Ensures a profile name is a single path segment.
  */
-export const getSourcePath = (path: string): string => {
+const assertProfileSegment = (profile: string): void => {
+  if (profile.length === 0) {
+    throw new UtilError("INVALID_INPUT", "Profile name must not be empty")
+  }
+  if (
+    isAbsolute(profile) ||
+    /[\\/]/.test(profile) ||
+    profile === "." ||
+    profile === ".."
+  ) {
+    throw new UtilError("PATH_TRAVERSAL", `Invalid profile name: "${profile}"`)
+  }
+}
+
+/**
+ * Get the absolute path to a source file in `profiles/<profile>/<kind>/`.
+ */
+export const getSourcePath = (
+  profile: string,
+  kind: "files" | "templates",
+  path: string,
+): string => {
+  assertProfileSegment(profile)
   const currentDir = dirname(fileURLToPath(import.meta.url))
-  const templatesDir = join(currentDir, "..", "..", "templates")
-  return resolveWithin(templatesDir, path)
+  const profilesDir = join(currentDir, "..", "profiles")
+  return resolveWithin(join(profilesDir, profile, kind), path)
 }
 
 /**
