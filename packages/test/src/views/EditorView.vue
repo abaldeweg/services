@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import Editor from '@/components/editor/Editor.vue'
+    import ViewEditor from '@/components/editor/ViewEditor.vue'
     import { ref } from 'vue'
     import { useI18n } from 'vue-i18n'
     import { useHead } from '@unhead/vue'
@@ -15,7 +15,7 @@
 
 <template>
     <BContainer size="m">
-        <Editor v-model="markdown" />
+        <ViewEditor v-model="markdown" />
         <h2>{{ t('markdown') }}</h2>
         <pre>{{ markdown }}</pre>
     </BContainer>
