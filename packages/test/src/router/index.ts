@@ -11,6 +11,11 @@ const router = createRouter({
       component: () => import('../views/HomeView.vue'),
     },
     {
+      path: '/editor',
+      name: 'editor',
+      component: () => import('../views/EditorView.vue'),
+    },
+    {
       path: '/:pathMatch(.*)',
       redirect: { name: 'home' },
     },
