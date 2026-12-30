@@ -4,3 +4,4 @@ packages:
     - packages/test/
 allowBuilds:
     esbuild: true
+    vue-demi: false

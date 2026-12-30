@@ -1,7 +1,9 @@
 import { createUi } from '@baldeweg/ui'
 import i18n from './i18n/index.js'
 import '@baldeweg/ui/styles'
+import './assets/main.css'
 import { createHead } from '@unhead/vue/client'
+import nuxtUi from '@nuxt/ui/vue-plugin'
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router/index.js'
@@ -19,6 +21,7 @@ const head = createHead({
 })
 
 app.use(ui)
+app.use(nuxtUi)
 app.use(i18n)
 app.use(router)
 app.use(head)
