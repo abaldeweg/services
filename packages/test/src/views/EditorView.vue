@@ -16,7 +16,7 @@
 <template>
     <BContainer size="m">
         <ViewEditor v-model="markdown" />
-        <h2>{{ t('markdown') }}</h2>
+        <h2 class="h2">{{ t('markdown') }}</h2>
         <pre>{{ markdown }}</pre>
     </BContainer>
 </template>
