@@ -29,7 +29,8 @@
     "vue-router": "4.6.3"
   },
   "devDependencies": {
-    "@baldeweg/ui": "0.18.1",
+    "@baldeweg/ui": "0.22.0",
+    "@tailwindcss/vite": "4.3.5",
     "@tsconfig/node24": "24.0.1",
     "@types/ejs": "3.1.5",
     "@types/js-yaml": "4.0.9",

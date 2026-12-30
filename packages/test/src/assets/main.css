@@ -1,2 +1,4 @@
 @import "tailwindcss";
+@import "@baldeweg/ui/globals";
 @import "@nuxt/ui";
+@source "../../node_modules/@baldeweg/ui/dist/ui.es.js";
