@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import ui from '@nuxt/ui/vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { ViteWebfontDownload } from 'vite-plugin-webfont-dl'
+import uiVariants from './src/config/variants.json'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -13,7 +14,11 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       vue(),
-      ui({ components: false, autoImport: false }),
+      ui({
+        components: false,
+        autoImport: false,
+        ui: uiVariants,
+      }),
       vueDevTools(),
       VitePWA({
         includeAssets: ['favicon.svg', 'favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
