@@ -7,6 +7,6 @@ const text = ref('')
 
 <template>
   <div class="p-6 max-w-xl">
-    <UTextarea v-model="text" placeholder="Text eingeben..." :rows="5" class="w-full" />
+    <UTextarea v-model="text" placeholder="Text eingeben..." :rows="5" />
   </div>
 </template>
