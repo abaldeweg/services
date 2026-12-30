@@ -1,3 +1,8 @@
 {
-  "welcome": "Willkommen"
+  "welcome": "Willkommen",
+  "text_editor": "Texteditor",
+  "text_formatting": "Textformatierung",
+  "bold": "Fett",
+  "italic": "Kursiv",
+  "markdown": "Markdown"
 }
