@@ -10,6 +10,8 @@ const PACKAGE_DIR_PATTERN = /^packages-.+$/
 /**
  * Lists all package directories in the root directory.
  */
+const PATH_SEPARATOR_PATTERN = /[\\/]/
+
 export const dirs = async (rootDir: string): Promise<string[]> => {
   const base = getTargetPath(rootDir)
 
@@ -46,7 +48,10 @@ export const exists = async (
     throw new UtilError("INVALID_INPUT", "Package name must not be empty")
   }
 
-  if (isAbsolute(packageName) || packageName.split(/[\\/]/).includes("..")) {
+  if (
+    isAbsolute(packageName) ||
+    packageName.split(PATH_SEPARATOR_PATTERN).includes("..")
+  ) {
     throw new UtilError(
       "PATH_TRAVERSAL",
       `Package name leaves the package directory: "${packageName}"`,

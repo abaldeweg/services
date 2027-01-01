@@ -36,7 +36,7 @@ const assertProfileSegment = (profile: string): void => {
   }
   if (
     isAbsolute(profile) ||
-    /[\\/]/.test(profile) ||
+    PATH_SEPARATOR_PATTERN.test(profile) ||
     profile === "." ||
     profile === ".."
   ) {
@@ -47,6 +47,8 @@ const assertProfileSegment = (profile: string): void => {
 /**
  * Get the absolute path to a source file in `profiles/<profile>/<kind>/`.
  */
+const PATH_SEPARATOR_PATTERN = /[\\/]/
+
 export const getSourcePath = (
   profile: string,
   kind: "files" | "templates",

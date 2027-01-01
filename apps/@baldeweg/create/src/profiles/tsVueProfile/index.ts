@@ -17,6 +17,10 @@ import type { Profile } from "../../types/types.js"
 /**
  * Creates a Vue 3 + Vite app in apps/.
  */
+const SCOPED_NAME_PATTERN = /^[a-zA-Z0-9_@/-]+$/
+const NAME_PATTERN = /^[a-zA-Z0-9_-]+$/
+const HEX_COLOR_PATTERN = /^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/
+
 export const tsVueProfile: Profile = {
   id: "tsVueProfile",
   name: "TypeScript Vue App",
@@ -28,7 +32,7 @@ export const tsVueProfile: Profile = {
       initialValue: "ts_vue",
       validate(value) {
         if (!value || value.length === 0) return `Value is required!`
-        if (!/^[a-zA-Z0-9_@/-]+$/.test(value)) {
+        if (!SCOPED_NAME_PATTERN.test(value)) {
           return "Name must only contain letters, numbers, hyphens (-), underscores (_), at (@), and slash (/)."
         }
       },
@@ -41,7 +45,7 @@ export const tsVueProfile: Profile = {
       initialValue: "ts_vue",
       validate(value) {
         if (!value || value.length === 0) return `Value is required!`
-        if (!/^[a-zA-Z0-9_-]+$/.test(value)) {
+        if (!NAME_PATTERN.test(value)) {
           return "Name must only contain letters, numbers, hyphens (-) and underscores (_)."
         }
       },
@@ -74,7 +78,7 @@ export const tsVueProfile: Profile = {
       initialValue: "#d31e27",
       validate(value) {
         if (!value || value.length === 0) return `Value is required!`
-        if (!/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/.test(value)) {
+        if (!HEX_COLOR_PATTERN.test(value)) {
           return "Enter a valid hex color (e.g. #d31e27 or #f00)"
         }
       },

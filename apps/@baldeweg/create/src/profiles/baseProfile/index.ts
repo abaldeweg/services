@@ -92,6 +92,7 @@ export const baseProfile: Profile = {
         "add",
         "-D",
         "@baldeweg/create",
+        "@e18e/eslint-plugin",
         "@eslint/js",
         "@vitest/eslint-plugin",
         "@vue/eslint-config-typescript",
