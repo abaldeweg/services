@@ -12,6 +12,8 @@ import { getSourcePath, getTargetPath } from "./paths.js"
 /**
  * Checks whether a file exists in `dir`.
  */
+const PATH_SEPARATOR_PATTERN = /[\\/]/
+
 export const exists = async (dir: string, name: string): Promise<boolean> => {
   try {
     await access(getTargetPath(join(dir, name)))
@@ -52,7 +54,7 @@ export const create = async (
     name.length === 0 ||
     name === "." ||
     name === ".." ||
-    /[\\/]/.test(name)
+    PATH_SEPARATOR_PATTERN.test(name)
   ) {
     throw new UtilError("INVALID_INPUT", `Invalid file name: "${name}"`)
   }

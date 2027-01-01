@@ -9,6 +9,8 @@ import type { Profile } from "../../types/types.js"
 /**
  * Creates a notebook in notebooks/.
  */
+const NAME_PATTERN = /^[a-zA-Z0-9_-]+$/
+
 export const notebookProfile: Profile = {
   id: "notebookProfile",
   name: "Notebook",
@@ -20,7 +22,7 @@ export const notebookProfile: Profile = {
       initialValue: "notebook",
       validate(value) {
         if (!value || value.length === 0) return `Value is required!`
-        if (!/^[a-zA-Z0-9_-]+$/.test(value)) {
+        if (!NAME_PATTERN.test(value)) {
           return "Name must only contain letters, numbers, hyphens (-), and underscores (_)."
         }
       },

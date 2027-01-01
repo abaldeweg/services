@@ -8,6 +8,7 @@ import {
     vueTsConfigs,
 } from "@vue/eslint-config-typescript";
 import pluginVitest from "@vitest/eslint-plugin";
+import e18e from "@e18e/eslint-plugin";
 
 export default defineConfig([
     {
@@ -33,4 +34,5 @@ export default defineConfig([
             },
         ],
     },
+    e18e.configs.recommended,
 ]);

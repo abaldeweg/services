@@ -16,6 +16,8 @@ import type { Profile } from "../../types/types.js"
 /**
  * Create a typescript library.
  */
+const SCOPED_NAME_PATTERN = /^[a-zA-Z0-9_@/-]+$/
+
 export const tsLibProfile: Profile = {
   id: "tsLibProfile",
   name: "TypeScript Library",
@@ -27,7 +29,7 @@ export const tsLibProfile: Profile = {
       initialValue: "ts_library",
       validate(value) {
         if (!value || value.length === 0) return `Value is required!`
-        if (!/^[a-zA-Z0-9_@/-]+$/.test(value)) {
+        if (!SCOPED_NAME_PATTERN.test(value)) {
           return "Name must only contain letters, numbers, hyphens (-), underscores (_), at (@), and slash (/)."
         }
       },
