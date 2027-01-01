@@ -99,6 +99,7 @@ export const baseProfile: Profile = {
         "eslint",
         "eslint-plugin-import",
         "eslint-plugin-vue",
+        "eslint-plugin-vuejs-accessibility",
         "globals",
         "typescript-eslint",
       ])
