@@ -154,6 +154,16 @@ The defaults for CSS properties can be overridden.
     --blur-m: 10px;
     --blur-l: 20px;
 
+    --backdrop-brightness-s: 0.9;
+    --backdrop-brightness-m: 0.75;
+    --backdrop-brightness-l: 0.5;
+    --backdrop-contrast-s: 1.1;
+    --backdrop-contrast-m: 1.25;
+    --backdrop-contrast-l: 1.5;
+    --backdrop-saturate-s: 1.25;
+    --backdrop-saturate-m: 1.5;
+    --backdrop-saturate-l: 2;
+
     --ease-in: cubic-bezier(0.3, 0, 1, 1);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.3, 0, 0.2, 1);
@@ -372,6 +382,9 @@ Some class names support arbitrary values, which can be used by wrapping the val
 - Brightness: `brightness-s`, `brightness-m`, `brightness-l`, `brightness-none`
 - Contrast: `contrast-s`, `contrast-m`, `contrast-l`, `contrast-none`
 - Saturate: `saturate-s`, `saturate-m`, `saturate-l`, `saturate-none`
+- Backdrop Brightness: `backdrop-brightness-s`, `backdrop-brightness-m`, `backdrop-brightness-l`, `backdrop-brightness-none`
+- Backdrop Contrast: `backdrop-contrast-s`, `backdrop-contrast-m`, `backdrop-contrast-l`, `backdrop-contrast-none`
+- Backdrop Saturate: `backdrop-saturate-s`, `backdrop-saturate-m`, `backdrop-saturate-l`, `backdrop-saturate-none`
 - Opacity: `opacity-0`, `opacity-5`, `opacity-10`, `opacity-15`, `opacity-20`, `opacity-25`, `opacity-30`, `opacity-35`, `opacity-40`, `opacity-45`, `opacity-50`, `opacity-55`, `opacity-60`, `opacity-65`, `opacity-70`, `opacity-75`, `opacity-80`, `opacity-85`, `opacity-90`, `opacity-95`, `opacity-100`
 - Mix Blend Mode: `mix-blend-normal`, `mix-blend-multiply`, `mix-blend-screen`, `mix-blend-overlay`, `mix-blend-darken`, `mix-blend-lighten`, `mix-blend-color-dodge`, `mix-blend-color-burn`, `mix-blend-hard-light`, `mix-blend-soft-light`, `mix-blend-difference`, `mix-blend-exclusion`, `mix-blend-hue`, `mix-blend-saturation`, `mix-blend-color`, `mix-blend-luminosity`
 
