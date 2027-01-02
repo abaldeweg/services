@@ -3,6 +3,8 @@ import { mount } from "@vue/test-utils"
 import { createRouter, createMemoryHistory } from "vue-router"
 import BNavigationItem from "./BNavigationItem.vue"
 
+const ACTIVE_BG_CLASS = /\sbg-surface-container(?:\s|$)/
+
 /**
  * Creates a fresh in-memory router with common test routes.
  */
@@ -137,7 +139,7 @@ describe("BNavigationItem", () => {
       global: { plugins: [router] },
     })
     const classes = wrapper.classes().join(" ")
-    const hasActiveBg = /\sbg-surface-container(?:\s|$)/.test(" " + classes)
+    const hasActiveBg = ACTIVE_BG_CLASS.test(" " + classes)
     expect(hasActiveBg).toBe(false)
   })
 

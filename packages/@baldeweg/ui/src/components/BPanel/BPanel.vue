@@ -23,8 +23,11 @@ const slots = useSlots()
 
 <template>
   <Transition name="panel_overlay" v-if="!props.permanent">
-    <div
-      class="panel_overlay top-none bottom-none left-none right-none bg-surface absolute z-3 opacity-70 print:hidden"
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label="Close panel"
+      class="panel_overlay top-none bottom-none left-none right-none bg-surface absolute z-3 cursor-default border-0 p-0 opacity-70 print:hidden"
       @click="emit('update:modelValue', false)"
       v-if="modelValue"
     />
