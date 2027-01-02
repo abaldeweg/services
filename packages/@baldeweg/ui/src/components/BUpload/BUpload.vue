@@ -25,30 +25,26 @@ const isDragging = ref<boolean>(false)
     <p class="absolute top-[50%] w-full -translate-y-1/2 text-center">
       {{ text }}
     </p>
-    <div
-      class="absolute h-full w-full"
+    <BInput
+      type="file"
+      class="absolute h-full w-full cursor-pointer opacity-0"
+      event
+      :id="id"
+      :accept="accept"
       @dragover="isDragging = true"
       @dragenter="isDragging = true"
       @dragleave="isDragging = false"
       @dragend="isDragging = false"
       @drop="isDragging = false"
-    >
-      <BInput
-        type="file"
-        class="absolute h-full w-full cursor-pointer opacity-0"
-        event
-        :id="id"
-        :accept="accept"
-        @change="
-          emit(
-            'update:modelValue',
-            $event.target.files && $event.target.files.length
-              ? $event.target.files[0]
-              : null,
-          )
-        "
-        aria-label="Upload"
-      />
-    </div>
+      @change="
+        emit(
+          'update:modelValue',
+          $event.target.files && $event.target.files.length
+            ? $event.target.files[0]
+            : null,
+        )
+      "
+      aria-label="Upload"
+    />
   </div>
 </template>

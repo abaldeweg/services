@@ -23,24 +23,24 @@ const emit = defineEmits<{
 
 <template>
   <div class="mb-xl">
-    <div :class="['py-m', { 'sr-only': hideLabel }]">
-      <label :for="id">{{ label }}</label>
-    </div>
-    <div class="py-m">
-      <textarea
-        class="p-l text-body rounded-m focus:border-primary border-outline bg-surface text-on-surface m-0 box-border w-full resize-y border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] focus:outline-none"
-        v-bind="$attrs"
-        :value="modelValue"
-        :name="name"
-        :id="id"
-        @input="
-          emit(
-            'update:modelValue',
-            ($event.target as HTMLTextAreaElement).value,
-          )
-        "
-      />
-    </div>
+    <label :for="id" class="block">
+      <span :class="['py-m block', { 'sr-only': hideLabel }]">{{ label }}</span>
+      <span class="py-m block">
+        <textarea
+          class="p-l text-body rounded-m focus:border-primary border-outline bg-surface text-on-surface m-0 box-border w-full resize-y border hover:border-[color:light-dark(color-mix(in_oklch,var(--color-primary)_80%,black),color-mix(in_oklch,var(--color-primary)_80%,white))] focus:outline-none"
+          v-bind="$attrs"
+          :value="modelValue"
+          :name="name"
+          :id="id"
+          @input="
+            emit(
+              'update:modelValue',
+              ($event.target as HTMLTextAreaElement).value,
+            )
+          "
+        />
+      </span>
+    </label>
     <p v-if="help" class="text-label text-on-surface-high">
       {{ help }}
     </p>

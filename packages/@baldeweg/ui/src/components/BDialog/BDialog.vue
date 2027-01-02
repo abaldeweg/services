@@ -20,8 +20,11 @@ const close = () => {
 
 <template>
   <div v-if="props.modelValue" class="top-none left-none fixed z-5 w-full">
-    <div
-      class="top-none left-none bg-surface fixed h-full w-full opacity-80"
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label="Close dialog"
+      class="top-none left-none bg-surface fixed h-full w-full cursor-default border-0 p-0 opacity-80"
       @click="close"
     />
 

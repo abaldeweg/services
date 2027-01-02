@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onMounted, ref } from "vue"
+
 interface Props {
   modelValue: string
   placeholder?: string
@@ -11,7 +13,7 @@ interface Props {
   searchLabel?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   placeholder: "",
   filter: false,
   branded: false,
@@ -29,6 +31,12 @@ const emit = defineEmits<{
   submit: [event: SubmitEvent]
   filter: []
 }>()
+
+const searchInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  if (props.focus) searchInput.value?.focus()
+})
 </script>
 
 <template>
@@ -38,11 +46,11 @@ const emit = defineEmits<{
     @submit.prevent="emit('submit', $event)"
   >
     <input
+      ref="searchInput"
       type="search"
       class="search_input small:w-auto p-m pl-l m-none text-body rounded-m bg-surface text-on-surface font-body w-full grow border-none outline-none"
       :placeholder="placeholder"
       :value="modelValue"
-      :autofocus="focus"
       @input="
         emit('update:modelValue', ($event.target as HTMLInputElement).value)
       "

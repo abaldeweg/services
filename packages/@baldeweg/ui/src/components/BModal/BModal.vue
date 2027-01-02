@@ -48,8 +48,11 @@ onBeforeUnmount((): void => {
 
 <template>
   <div v-if="modelValue" class="top-none left-none fixed z-4 w-full">
-    <div
-      class="top-none left-none bg-surface fixed h-full w-full opacity-80"
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label="Close modal"
+      class="top-none left-none bg-surface fixed h-full w-full cursor-default border-0 p-0 opacity-80"
       @click="close"
     />
 
@@ -64,9 +67,15 @@ onBeforeUnmount((): void => {
         >
           <slot name="title" />
         </h2>
-        <span class="float-right" @click="close" v-if="closeButton">
+        <button
+          type="button"
+          class="float-right cursor-pointer border-0 bg-transparent p-0"
+          aria-label="Close modal"
+          @click="close"
+          v-if="closeButton"
+        >
           <BMaterialIcon :size="26" hover>close</BMaterialIcon>
-        </span>
+        </button>
       </div>
 
       <div class="h-[calc(100vh-90px)] grow overflow-y-auto">

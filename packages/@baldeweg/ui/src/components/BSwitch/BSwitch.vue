@@ -12,21 +12,21 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="flex items-center">
-    <button
-      class="after:top-m after:left-m after:h-xl bg-on-surface-high after:bg-surface relative h-[30px] w-[50px] cursor-pointer rounded-full border-0 p-0 transition duration-200 after:absolute after:w-xl after:rounded-full"
+  <button
+    type="button"
+    role="switch"
+    :aria-checked="modelValue"
+    class="flex cursor-pointer items-center border-0 bg-transparent p-0 text-left"
+    @click="emit('update:modelValue', !modelValue)"
+  >
+    <span
+      class="after:top-m after:left-m after:h-xl bg-on-surface-high after:bg-surface relative block h-[30px] w-[50px] rounded-full p-0 transition duration-200 after:absolute after:w-xl after:rounded-full"
       :class="{
         'bg-primary after:left-[calc(100%-5px)] after:translate-x-full':
           modelValue,
       }"
-      @click="emit('update:modelValue', !modelValue)"
-      :aria-label="label"
+      aria-hidden="true"
     />
-    <div
-      class="ml-l block cursor-pointer"
-      @click="emit('update:modelValue', !modelValue)"
-    >
-      {{ label }}
-    </div>
-  </div>
+    <span class="ml-l block">{{ label }}</span>
+  </button>
 </template>

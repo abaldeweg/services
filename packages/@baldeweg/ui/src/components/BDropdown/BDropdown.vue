@@ -109,13 +109,22 @@ const showDropdown = (event: MouseEvent): void => {
 
 <template>
   <!-- selector -->
-  <span @click="showDropdown" v-if="slots.selector" ref="selector">
+  <button
+    type="button"
+    class="cursor-pointer border-0 bg-transparent p-0 text-inherit"
+    @click="showDropdown"
+    v-if="slots.selector"
+    ref="selector"
+  >
     <slot name="selector" />
-  </span>
+  </button>
 
   <!-- overlay -->
-  <div
-    class="top-none left-none fixed h-full w-full"
+  <button
+    type="button"
+    tabindex="-1"
+    aria-label="Close dropdown"
+    class="top-none left-none fixed h-full w-full cursor-default border-0 p-0"
     :class="{
       block: show,
       hidden: !show,
@@ -126,6 +135,8 @@ const showDropdown = (event: MouseEvent): void => {
   <!-- dropdown -->
   <ul
     class="dropdown m-none p-none rounded-m border-outline-low bg-surface fixed box-border max-h-[300px] w-[200px] max-w-[90%] list-none overflow-auto border text-left"
+    role="menu"
+    tabindex="-1"
     :class="{
       block: show,
       hidden: !show,
@@ -137,6 +148,7 @@ const showDropdown = (event: MouseEvent): void => {
       right: right,
     }"
     @click="!keepOpen ? (show = false) : null"
+    @keydown.esc="show = false"
     ref="dropdown"
   >
     <slot />
