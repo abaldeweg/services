@@ -43,6 +43,7 @@ export default defineConfig(({ command }) => {
     },
     build: {
       copyPublicDir: false,
+      cssTarget: ["chrome123", "firefox120"],
       lib: {
         entry: path.resolve(import.meta.dirname, "src/ui.js"),
         name: "ui",
